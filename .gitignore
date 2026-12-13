@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.DS_Store
+.env*
+.claude/settings.local.json
+test-inbox/
+looks/node_modules/
