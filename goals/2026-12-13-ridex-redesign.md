@@ -111,7 +111,7 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
   9. Care sunt datele 2027? Toate datele 2026 (Off-Road 29 - 31 Mai, 26 - 28 Iunie; Cornering 19 Mai - 30 Iunie) au trecut.
   10. Cine semnează cele 5 articole? Toate au author: null; markup-ul pune RideX ca autor.
 
-- OPEN 2026-12-13, stage 6 blocked on 2 off-sheet steps (RIDEX 6, code f722af2 ready, local G2-G8 pass, nothing deployed):
+- ANSWERED 2026-12-13, user: "Da la ambele" (yes to Q1 and Q2 as written below). Vercel CLI checked: "Logged out", so the user still runs the login once; RIDEX 6 waits for it. Was: stage 6 blocked on 2 off-sheet steps (RIDEX 6, code f722af2 ready, local G2-G8 pass, nothing deployed):
   Q1. Vercel sign-in: no CLI login exists and the Vercel connector cannot carry the ~10 MB build. Today: nothing on Vercel -> After: the user runs `npx vercel login` once in their own terminal; RIDEX 6 then deploys a preview only (no --prod, no domain, no DNS) to a new project ridex-preview (account vladizaur, Hobby, personal team).
   Q2. Protection bypass secret: needed so the checks can reach the protected preview. Today: none -> After: one "Protection Bypass for Automation" secret on ridex-preview only, kept only in the shell, sent only as a header, revoked at the end of stage 6. Alternative: skip checks on the preview (G9 cannot fully pass).
 
