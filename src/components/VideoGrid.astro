@@ -1,0 +1,29 @@
+---
+// The 14 RideX training videos. Nothing loads from YouTube until a video is clicked
+// (src/scripts/site.ts swaps the button for a youtube-nocookie player).
+import { videos } from '../lib/content';
+interface Props { id?: string }
+const { id = 'video' } = Astro.props;
+const list = (videos as any[])[0];
+---
+<section class="section band" id={id} data-reveal aria-labelledby={`${id}-title`}>
+  <div class="wrap">
+    <div class="section-title">
+      <p class="label">RideX Fun</p>
+      <h2 id={`${id}-title`}>{list.title}</h2>
+    </div>
+    <ul class="videos">
+      {list.videos.map((v: any) => (
+        <li class="vid">
+          <button type="button" data-id={v.id} data-title={v.title} aria-label={`Pornește video: ${v.title}`}>
+            <span class="play" aria-hidden="true"></span>
+            <span class="t">{v.title}</span>
+            <span class="d">{v.duration}</span>
+          </button>
+          <a class="sr-only" href={v.url} rel="noopener" target="_blank">{v.title} pe YouTube</a>
+        </li>
+      ))}
+    </ul>
+    <p class="vid-note">Videoclipurile se încarcă de pe YouTube doar când apeși pe unul.</p>
+  </div>
+</section>

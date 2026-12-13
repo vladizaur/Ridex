@@ -1,0 +1,5 @@
+---
+import DonePage from '../components/DonePage.astro';
+import { forms } from '../lib/content';
+---
+<DonePage title="Abonare trimisă" text={(forms as any).newsletter.texts[1]} back={{ href: '/news/', text: 'Citește articolele' }} />

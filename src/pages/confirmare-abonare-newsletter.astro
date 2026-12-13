@@ -1,0 +1,18 @@
+---
+// The page Brevo's confirmation e-mail links to.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { page } from '../lib/content';
+import { parse, render } from '../lib/md';
+const doc = page('confirmare-abonare-newsletter');
+const blocks = parse(doc.body).filter((b) => b.t !== 'img');
+---
+<Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description} newsletter={false}>
+  <PageHead title={doc.data.title} kicker="RideX" />
+  <div class="section">
+    <div class="wrap">
+      <div class="done-box prose" set:html={render(blocks)} />
+      <p class="more-link"><a class="btn btn-primary" href="/"><span>Înapoi acasă</span></a></p>
+    </div>
+  </div>
+</Base>

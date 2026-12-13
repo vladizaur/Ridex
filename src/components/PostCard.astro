@@ -1,0 +1,19 @@
+---
+// A news card. The date shows as dd/mm/yyyy, the way the old site printed it.
+import type { Doc } from '../lib/content';
+import { cardImage, ddmmyyyy } from '../lib/posts';
+interface Props { p: Doc; tag?: 'h2' | 'h3'; dateKey?: 'date' | 'modified' }
+const { p, tag = 'h3', dateKey = 'date' } = Astro.props;
+const T = tag;
+const href = `/${p.data.slug}/`;
+const img = cardImage(p);
+---
+<li class="card">
+  <div class="card-img">{img && <img src={img} alt="" loading="lazy" decoding="async">}</div>
+  <div class="card-body">
+    <p class="when"><time datetime={String(p.data[dateKey]).slice(0, 10)}>{ddmmyyyy(p.data[dateKey])}</time></p>
+    <T><a href={href}>{p.data.title}</a></T>
+    {p.data.excerpt && <p>{p.data.excerpt}</p>}
+    <span class="more" aria-hidden="true">Citește articolul</span>
+  </div>
+</li>

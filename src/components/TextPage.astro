@@ -1,0 +1,20 @@
+---
+// A plain text page (GDPR, terms): the old text as prose, without its own h1 and footer tail.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import { page } from '../lib/content';
+import { parse, render, stripTail } from '../lib/md';
+
+interface Props { name: string }
+const doc = page(Astro.props.name);
+const blocks = stripTail(parse(doc.body));
+if (blocks[0]?.t === 'h' && blocks[0].level === 1) blocks.shift();
+---
+<Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
+  <PageHead title={doc.data.title} kicker="RideX" />
+  <div class="section">
+    <div class="wrap">
+      <div class="prose legal" set:html={render(blocks)} />
+    </div>
+  </div>
+</Base>

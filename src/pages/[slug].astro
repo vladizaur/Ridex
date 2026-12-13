@@ -1,0 +1,35 @@
+---
+// An article: title, date, photo, the text, and its categories and tags.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { posts, categories } from '../lib/content';
+import { parse, render, stripTail } from '../lib/md';
+import { ddmmyyyy, cardImage } from '../lib/posts';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.data.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const img = cardImage(p);
+const cats = ((categories as any).categories as any[]).filter((c) => (d.categories ?? []).includes(c.name));
+const tags = ((categories as any).tags as any[]).filter((t) => t.posts.includes(d.slug));
+const body = render(stripTail(parse(p.body)), { shift: 0 });
+---
+<Base title={d.title} seoTitle={d.seo?.title} description={d.seo?.description}>
+  <article>
+    <PageHead title={d.title} kicker="RideX news">
+      <p class="meta"><time datetime={String(d.date).slice(0, 10)}>{ddmmyyyy(d.date)}</time>{cats.map((c) => <> · <a href={`/${c.slug}/`}>{c.name}</a></>)}</p>
+    </PageHead>
+    <div class="section">
+      <div class="wrap post">
+        {img && <figure class="post-fig"><img src={img} alt="" width="1200" height="800" decoding="async"></figure>}
+        <div class="prose" set:html={body} />
+        {tags.length > 0 && (
+          <ul class="chips" aria-label="Etichete">{tags.map((t) => <li><span>#{t.name}</span></li>)}</ul>
+        )}
+        <p class="more-link"><a class="btn btn-ghost" href="/news/"><span>Toate articolele</span></a></p>
+      </div>
+    </div>
+  </article>
+</Base>
