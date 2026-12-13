@@ -1,0 +1,1999 @@
+{
+  "note": "Field lists of every form on the old site. The old forms posted to WordPress (WPForms) and Brevo; the new site must not send to either without a yes. Left out: the hidden anti-spam decoy fields WPForms and Brevo add to each form. conditional = shown only after a choice; calculated = filled in by the form.",
+  "wpforms": [
+    {
+      "fields": [
+        {
+          "id": 2,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 3,
+          "type": "text",
+          "label": "PRENUME",
+          "required": true,
+          "parent": 2,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][3]",
+              "type": "text",
+              "placeholder": "PRENUMELE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "type": "text",
+          "label": "NUMELE DE FAMILIE",
+          "required": true,
+          "parent": 2,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][28]",
+              "type": "text",
+              "placeholder": "NUMELE DE FAMILIE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 119,
+          "type": "text",
+          "label": "LOCALITATE",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][119]",
+              "type": "text",
+              "placeholder": "LOCALITATE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "type": "text",
+          "label": "STRADĂ",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][60]",
+              "type": "text",
+              "placeholder": "STRADĂ *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "type": "text",
+          "label": "NUMĂR STRADĂ",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][102]",
+              "type": "text",
+              "placeholder": "NUMĂR STRADĂ *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "type": "text",
+          "label": "COD POȘTAL",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][120]",
+              "type": "text",
+              "placeholder": "COD POȘTAL",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 5,
+          "type": "email",
+          "label": "E-MAIL",
+          "required": true,
+          "parent": 118,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][5]",
+              "type": "email",
+              "placeholder": "E-MAIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "type": "phone",
+          "label": "TELEFON MOBIL",
+          "required": true,
+          "parent": 118,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][29]",
+              "type": "tel",
+              "placeholder": "TELEFON MOBIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 33,
+          "type": "select",
+          "label": "MODULE DE TRAINING",
+          "required": true,
+          "parent": 51,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][33]",
+              "type": "select",
+              "required": true
+            }
+          ],
+          "placeholder": "SELECTEAZĂ MODUL",
+          "options": [
+            "Off-Road Camp 2026 Level 1 (Basic)"
+          ]
+        },
+        {
+          "id": 128,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 129,
+          "type": "radio",
+          "label": "DATA MODUL BASIC",
+          "required": true,
+          "parent": 128,
+          "conditional": true,
+          "labelHidden": true,
+          "options": [
+            "29 - 31 Mai",
+            "26 - 28 Iunie"
+          ]
+        },
+        {
+          "id": 130,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 131,
+          "type": "radio",
+          "label": "DATA MODUL ADVANCED",
+          "required": true,
+          "parent": 130,
+          "conditional": true,
+          "labelHidden": true,
+          "options": [
+            "3 - 5 Iulie"
+          ]
+        },
+        {
+          "id": 89,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 53,
+          "type": "checkbox",
+          "label": "FACTURARE PJ",
+          "required": false,
+          "parent": 89,
+          "labelHidden": true,
+          "options": [
+            "DA"
+          ]
+        },
+        {
+          "id": 40,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 38,
+          "type": "text",
+          "label": "DENUMIRE FIRMĂ",
+          "required": false,
+          "parent": 40,
+          "conditional": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][38]",
+              "type": "text",
+              "placeholder": "DENUMIRE FIRMĂ"
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "type": "text",
+          "label": "CUI",
+          "required": false,
+          "parent": 40,
+          "conditional": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][39]",
+              "type": "text",
+              "placeholder": "CUI"
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 44,
+          "type": "text",
+          "label": "MODELUL",
+          "required": true,
+          "parent": 42,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][44]",
+              "type": "text",
+              "placeholder": "MARCA ȘI MODELUL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "type": "text",
+          "label": "ANUL FABRICAȚIEI",
+          "required": true,
+          "parent": 42,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][123]",
+              "type": "text",
+              "placeholder": "ANUL FABRICAȚIEI",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 124,
+          "type": "content",
+          "label": "",
+          "required": false,
+          "parent": 125,
+          "text": "1. OBIECTUL CONTRACTULUI 1.1. Prezentul Contract are ca obiect prestarea de către Organizator a serviciilor constând în organizarea unui eveniment de instruirea teoretică şi practică a Participantului (“Evenimentul”), prin instructori specializaţi (“Instructorii”), în scopul îmbunătăţirii abilităţilor şi competenţelor Participantului de conducere a motocicletelor în diferite condiții de teren, în schimbul unei remunerații. Activitatea de perfecționare nu constituie antrenament în sensul art. 52 din OUG 195/2002, nefiind o activitate sportivă sau competiție. 2. REMUNERAȚIE ȘI PLATĂ 2.1. Pentru participarea la Eveniment Participantul datorează Organizatorului o remuneraţie în valoarea indicată pe website-ul Evenimentului, care va fi achitată integral cu cel puțin 14 zile calendaristice înainte de începerea Evenimentului. Participantul poate beneficia de reducerea remunerației, în cazul în care a primit un cod de reducere și l-a aplicat în procesul de înscriere conform instrucțiunilor. Participarea la Eveniment este garantată numai după a) confirmarea scrisă a locului în urma înscrierii și b) încasarea de către Organizator a remunerației pentru Eveniment. Ocuparea locurilor disponibile la Eveniment se face in ordinea îndeplinirii cumulative a celor două condiții de mai sus. 2.2. În cazul în care Participantul dorește retragerea de la Eveniment, notificând Organizatorul în acest sens în scris cu cel puțin 14 zile calendaristice înainte de data Evenimentului, remunerația achitată îi va fi returnată. În cazul în care Participantul nu notifică neparticiparea în termenul menționat mai sus, remunerația nu se returnează. Excepție fac cazurile de boală sau accident dovedite în scris, cu documente justificative, care fac fizic imposibilă participarea la Eveniment, pentru care se Organizatorul va returna orice parte a remunerației ce nu a fost deja utilizată la momentul notificării pentru achitarea costurilor aferente Evenimentului. 3. DECLARAŢII ŞI OBLIGAȚII ALE PARTICIPANTULUI 3.1. Participantul se obligă să deţină asupra sa pe parcursul Evenimentului un act de identitate valabil, asigurare de răspundere civilă obligatorie și ITP valabile pentru motocicleta cu care participă la Eveniment şi permis de conducere categoria A, A1 sau A2, în funcție de motocicleta cu care participă la Eveniment, ambele în termenul de valabilitate şi care să nu facă obiectul vreunei măsuri de suspendare şi să le prezinte la orice solicitare a Organizatorului. 3.2. Participantul declară şi garantează că este apt din punct de vedere medical pentru efort fizic susţinut şi pentru concentrare mentală intensă şi că nu suferă de niciun fel de afecţiuni sau dizabilităţi care ar putea aduce atingere în orice mod capacităţii de a controla un vehicul sau care i-ar putea pune în pericol sănătatea, integritatea fizică sau psihică în timpul defăşurării Evenimentului. 3.3. Pe parcursul Evenimentului Participantul nu va conduce vehicule sub influenţa băuturilor alcoolice, a substanţelor psihoactive sau a medicamentelor care i-ar putea afecta în orice mod abilităţile de conducere a vehiculelor şi/sau performanţele psiho-motorii. Orice suspiciune a Organizatorului cu privire la încălcarea acestei obligaţii va determina excluderea Participantului de la Eveniment fără returnarea remunerației, luarea unei asemenea măsuri fiind lăsată la aprecierea exclusivă a Organizatorului. 3.4. Participantul declară şi garantează că motocicleta pe care o va utiliza pe parcursul Evenimentului corespunde normelor tehnice privind siguranţa circulaţiei rutiere şi protecţia mediului, este utilizată conform destinaţiei şi îndeplineşte toate condiţiile pentru a circula pe drumurile publice, precum și pe teren accidentat (de ex. drumuri forestiere). Participantul declară că a luat la cunoștință informațiile transmise de Organizator cu privire la echiparea recomandată a motocicletei pentru participarea la Eveniment. 3.5. Participantul nu va pune în pericol în niciun mod, prin niciun fel de acţiuni sau inacţiuni, siguranţa Instructorilor, a altor participanți sau a oricăror persoane care participă la Eveniment. Încălcarea acestei obligaţii va determina excluderea Participantului de la Eveniment fără returnarea remunerației, luarea unei asemenea măsuri fiind lăsată la aprecierea exclusivă a Instructorilor. 3.6. Participantul va lua la cunoștință recomandările Organizatorului cu privire la traseu. Participantul va respecta toate normele de circulație și de protecția mediului înconjurător aplicabile traseului pe tot parcursul Evenimentului. 3.7. Participantul declară că acceptă necondiţionat şi irevocabil riscul suportării oricăror prejudicii apărute ca urmare a participării la Eveniment, inclusiv cele apărute ca urmare a alegerii traseului. Participantul declară că îşi asumă integral răspunderea pentru participarea sa la Eveniment, renunţând astfel la orice fel de pretenţii, solicitări de despăgubire împotriva Organizatorului și Instructorilor în legătură cu modul de desfăşurare a Evenimentului sau pentru repararea oricăror prejudicii suportate în urma participării la Eveniment sau în legătură cu acesta. 4. OBLIGAŢIILE ORGANIZATORULUI 4.1. Organizatorul se obligă să depună toate diligenţele pentru desfăşurarea Evenimentului în condiţii optime şi sub îndrumarea unor Instructori având competenţele şi pregătirea necesară. 4.2. Organizatorul este exonerat de orice răspundere pentru orice fel de prejudicii directe sau indirecte, previzibile sau imprevizibile suportate de Participant sau de orice alte persoane în urma sau în legătură cu derularea Evenimentului. Societatea nu răspunde în nicio situaţie pentru distrugeri sau degradări de orice natură ale echipamentului de protecţie sau ale motocicletei Participantului, ale oricăror bunuri aparţinând terţilor şi nici pentru vătămări corporale sau suferinţe fizice sau psihice suportate de Participant sau de orice terţi pe parcursul sau în urma ori în legătură cu derularea Evenimentului. 5. DESFĂŞURAREA EVENIMENTULUI 5.1. Desfăşurarea Evenimentului nu este, în principiu, împiedicată de eventuale condiţii meteo nefavorabile (cum ar fi vânt, ploaie). Cu toate acestea, Instructorii pot decide unilateral modificarea traseului, precum și suspendarea, întreruperea sau amânarea Evenimentului, inclusiv în caz de condiţii meteo nefavorabile, fără returnarea remunerației. 5.2. Organizatorul nu va avea niciun fel de obligaţii şi va fi exonerat de orice răspundere faţă de Participant pentru orice suspendări, întreruperi sau amânări ale Evenimentului cauzate de acţiuni sau inacţiuni ale terţilor sau din culpa Participantului. 5.3. Organizatorul nu este obligat să țină cont de nici o întârziere a Participantului faţă de programul comunicat de Organizator. 5.4. Înainte de începerea Evenimentului, echipamentul de protecţie şi motocicleta Participantului pot fi supuse verificării de către Instructori cu scopul depistării unor eventuale disfuncţionalităţi şi/sau defecte care ar putea pune în pericol desfăşurarea în condiţii optime a Evenimentului, siguranţa Participantului, a Instructorilor sau a altor persoane participante ori integritatea echipamentelor utilizate pentru desfăşurarea Evenimentului. 6. DISPOZIȚII FINALE 6.1. Litigiile care se vor naște din prezentul Contract sau în legătură cu acesta vor fi soluționate pe cale amiabilă sau, în cazul în care acest lucru nu este posibil, vor fi deduse spre soluționare instanțelor de drept comun competente pentru sediul Societății. 6.2. Părţile declară şi agreează că acest Contract a fost prezentat fiecăreia dintre Părti, a fost în mod atent şi detaliat analizat şi evaluat de fiecare Parte şi toate Părţile au agreat cu privire la fiecare dintre aceste clauze înainte de semnarea acestuia. Părţile declară şi agreează că acest Contract nu include clauze standard sau neuzuale. Fiecare Parte agreează şi acceptă în mod irevocabil, de la semnarea Contractului de fiecare Parte, toate clauzele Contractului. În mod special, Cursantul declară că acceptă expres următoarele clauze: art. 2.1, 2.2, 3.1., 3.2., 3.3., 3.4., 3.5., 3.6., 3.7., 4.2., 5.1., 5.2., 6.1.."
+        },
+        {
+          "id": 90,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 117,
+          "type": "content",
+          "label": "",
+          "required": false,
+          "parent": 90,
+          "text": "Datele personale pe care le specificați în formularul de înscriere sunt colectate și prelucrate de către operatorul de date personale Red Garage SRL, cu sediul în Strada Cerului Nr. 2, Sat Ostratu, Comuna Corbeanca, Judeţul Ilfov, înregistrată în Registrul Comerţului sub nr. J23/486/2015, având Cod Unic de Înregistrare 32761921 (\"RED GARAGE\"). Această informare privește toate datele personale colectate prin formularul de înscriere la evenimentele organizate de RED GARAGE și prin contractele încheiate cu dvs. pentru desfășurarea acestor evenimente (\"Evenimentele\"), iar acestea sunt enumerate mai jos. DATELE PERSONALE PE CARE LE PRELUCRĂM Prin completarea formularului de înscriere disponibil în format online, colectăm de la dvs. următoarele date personale: numele complet, data nașterii, adresa completă, numărul și seria actului dvs. de identitate, data emiterii și autoritatea emitentă, numărul de telefon și adresa de e-mail, marca, modelul și anul fabricației motocicletei dvs. CUM COLECTĂM DATELE PERSONALE Colectăm doar acele date personale pe care ni le furnizați în mod voluntar, prin intermediul formularului de înscriere, precum și din cadrul materialelor foto-video realizate de noi pe parcursul desfășurării Evenimentelor, dacă v-ați dat acordul în acest sens. Vă informăm că sunteți liber(ă) să decideți dacă să ne furnizați aceste date personale. Cu toate acestea participarea la Evenimente nu este posibilă în lipsa furnizării datelor personale din formularul de înscriere. SCOPURILE ȘI TEMEIURILE LEGALE ALE PRELUCRĂRII Datele personale colectate sunt prelucrate pe baza consimțământului expres obținut de la dvs. prin intermediul formularului de înscriere în format online, consimțământ colectat la momentul înscrierii la Eveniment. Datele personale colectate de noi vor fi folosite exclusiv în vederea organizării si desfășurării în condiții optime a Evenimentelor. Astfel: Avem nevoie de marca, modelul și anul fabricației motocicletei dvs. pentru a ne asigura că aceasta corespunde cerințelor de participare la Eveniment; Folosim numele dvs., data dvs. de naștere, adresa dvs., numărul și seria actului dvs. de identitate, data emiterii și autoritatea emitentă, pentru încheierea valabilă a contractului de training și pentru emiterea facturii fiscale pentru prețul Evenimentului, conform obligațiilor noastre legale. Folosim numărul dvs. de telefon și adresa dvs. de email pentru a vă informa cu privire la detaliile participării dvs. la Eveniment; În cazul în care sunteți de acord, vom folosi imaginea dvs. așa cum apare în materialele foto-video surprinse în cadrul Evenimentului, în scopuri de marketing, pentru a promova Evenimentul, inclusiv prin publicarea pe canalele de social media; În cazul în care sunteți de acord, vom folosi datele dvs. de contact pentru a vă contacta ulterior Evenimentului în scopul de a vă transmite informații cu privire la alte Evenimente organizate de noi. Colectarea datelor dvs. personale este strict limitată la ceea ce este necesar pentru organizarea, desfășurarea și promovarea Evenimentului, precum și la informarea dvs. cu privire la alte Evenimente organizate de noi. DURATA DE STOCARE Datele dvs. personale prelucrate în scopul încheierii contractului și în scopul emiterii facturii fiscale vor fi stocate pentru o perioadă de 10 ani. Celelalte date vor fi stocate pentru o perioadă de 2 ani. În același sens, dacă stocarea altor date personale este necesară în temeiul unor dispoziții legale exprese, putem să vă stocăm datele personale în continuare, pe durata prevăzută de acele dispoziții legale. Daca vă retrageți consimțământul pentru prelucrarea datelor personale colectate sau ne solicitați în orice alt mod să ștergem datele personale colectate, vom proceda la ștergerea acestora în cel mai scurt timp posibil, dar nu mai târziu de 30 de zile, cu excepția acelora menționate mai sus pe care trebuie să le păstrăm pentru respectarea obligațiilor noastre legale. PERSOANE TERȚE Ca regulă, nu divulgăm sau transferăm datele dvs. personale către terți. Cu toate acestea, în măsura în care divulgarea sau transferul acestora sunt obligatorii prin lege, vă vom informa în cel mai scurt timp posibil cu privire la acest transfer. SECURITATEA DATELOR PERSONALE Pentru noi securitatea și confidențialitatea datelor dvs. cu caracter personal sunt foarte importante. Ca atare, vom lua toate măsurile necesare în vederea asigurării securității și confidențialității datelor personale prelucrate. Dacă descoperim un incident cu privire la securitatea datelor personale care prezintă un risc pentru drepturile și libertățile dvs. vom notifica Autoritatea Națională de Supraveghere privind Prelucrarea Datelor cu Caracter Personale (ANSPDCP) în termen de 72 de ore. Veți fi, de asemenea, informat(ă) personal cu privire la incidentul de securitate dacă acesta este de natură să prezinte un risc ridicat pentru drepturile și libertățile dvs. CUNOAȘTEȚI-VĂ DREPTURILE Aveţi următoarele drepturi cu privire la prelucrarea datelor dvs. cu caracter personal: (1) dreptul de acces la datele personale; (2) dreptul de a obține rectificarea sau ștergerea datelor personale; (3) dreptul de a obține restricționarea prelucrării datelor personale; (4) dreptul la portabilitatea datelor dvs. personale; (5) dreptul de a obiecta cu privire la prelucrarea datelor dvs. personale. EXERCITAȚI-VĂ DREPTURILE Dacă aveţi orice întrebări cu privire la prelucrarea datelor dvs. personale sau dacă doriți să ne adresați vreo solicitare, precum şi să vă exercitaţi oricare din drepturile dvs. cu privire la prelucrarea datelor personale, vă rugăm să ne contactați la: adresa de e-mail: office@ridex.ro. Vom analiza fiecare solicitare în cel mai scurt timp posibil, dar nu mai târziu de o lună. În cazul în care consideraţi că nu am soluționat toate cererile dvs. sau sunteți nemulțumit(ă) de răspunsurile noastre, puteți formula o plângere împotriva noastră către ANSPDCP. Autoritatea de supraveghere vă va informa cu privire la stadiul şi la soluţia plângerii, într-o perioadă rezonabilă de timp. De asemenea, puteţi să vă adresați împotriva noastră și direct instanțelor de judecată competente. Vă mulţumim că ne-aţi încredinţat datele dvs. personale şi că ne-ați acordat timpul necesar pentru a citi informarea cu privire la modul în care le prelucrăm. Va rugăm nu ezitați să ne contactați pentru orice nelămuriri."
+        },
+        {
+          "id": 48,
+          "type": "gdpr-checkbox",
+          "label": "ACORD GDPR",
+          "required": true,
+          "parent": 90,
+          "labelHidden": true,
+          "options": [
+            "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+          ]
+        },
+        {
+          "id": 121,
+          "type": "checkbox",
+          "label": "ACORD MARKETING",
+          "required": false,
+          "parent": 90,
+          "labelHidden": true,
+          "options": [
+            "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+          ]
+        },
+        {
+          "id": 71,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 68,
+          "type": "text",
+          "label": "VOUCHER",
+          "required": false,
+          "parent": 71,
+          "inputs": [
+            {
+              "name": "wpforms[fields][68]",
+              "type": "text",
+              "placeholder": "COD VOUCHER"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "type": "text",
+          "label": "",
+          "required": false,
+          "parent": 71,
+          "calculated": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][105]",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "type": "text",
+          "label": "PREȚ FINAL CU TVA",
+          "required": false,
+          "parent": 71,
+          "calculated": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][126]",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "type": "hidden",
+          "label": "",
+          "required": false,
+          "parent": 71,
+          "inputs": [
+            {
+              "name": "wpforms[fields][70]",
+              "type": "hidden",
+              "value": "1950"
+            }
+          ]
+        },
+        {
+          "id": 136,
+          "type": "checkbox",
+          "label": "Vrei sa adaugi comentarii / sugestii / informatii ?",
+          "required": false,
+          "options": [
+            "DA"
+          ]
+        },
+        {
+          "id": 133,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 135,
+          "type": "textarea",
+          "label": "Adauga comentarii / sugestii / informatii",
+          "required": false,
+          "parent": 133,
+          "conditional": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][135]",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 25,
+          "type": "signature",
+          "label": "SEMNĂTURA",
+          "required": true,
+          "parent": 99,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][25]",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "submit": {
+        "text": "ÎNSCRIERE",
+        "altText": "procesare..."
+      },
+      "id": "wpforms-537",
+      "usedOn": [
+        "/off-road-camp/",
+        "/formular-inscriere-off-road-camp/"
+      ]
+    },
+    {
+      "fields": [
+        {
+          "id": 2,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 3,
+          "type": "text",
+          "label": "PRENUME",
+          "required": true,
+          "parent": 2,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][3]",
+              "type": "text",
+              "placeholder": "PRENUMELE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "type": "text",
+          "label": "NUMELE DE FAMILIE",
+          "required": true,
+          "parent": 2,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][28]",
+              "type": "text",
+              "placeholder": "NUMELE DE FAMILIE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 119,
+          "type": "text",
+          "label": "LOCALITATE",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][119]",
+              "type": "text",
+              "placeholder": "LOCALITATE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "type": "text",
+          "label": "STRADĂ",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][60]",
+              "type": "text",
+              "placeholder": "STRADĂ *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "type": "text",
+          "label": "NUMĂR STRADĂ",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][102]",
+              "type": "text",
+              "placeholder": "NUMĂR STRADĂ *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "type": "text",
+          "label": "COD POȘTAL",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][120]",
+              "type": "text",
+              "placeholder": "COD POȘTAL",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 5,
+          "type": "email",
+          "label": "E-MAIL",
+          "required": true,
+          "parent": 118,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][5]",
+              "type": "email",
+              "placeholder": "E-MAIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "type": "phone",
+          "label": "TELEFON MOBIL",
+          "required": true,
+          "parent": 118,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][29]",
+              "type": "tel",
+              "placeholder": "TELEFON MOBIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 33,
+          "type": "select",
+          "label": "TURUL",
+          "required": true,
+          "parent": 51,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][33]",
+              "type": "select",
+              "required": true
+            }
+          ],
+          "placeholder": "SELECTEAZĂ TUR",
+          "options": [
+            "Classic Tour 2025"
+          ]
+        },
+        {
+          "id": 128,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 129,
+          "type": "radio",
+          "label": "DATA TUR",
+          "required": true,
+          "parent": 128,
+          "conditional": true,
+          "labelHidden": true,
+          "options": [
+            "Mai 8 - 11 [ LOCURI EPUIZATE ]"
+          ]
+        },
+        {
+          "id": 130,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 133,
+          "type": "radio",
+          "label": "CAMERĂ",
+          "required": true,
+          "parent": 130,
+          "labelHidden": true,
+          "options": [
+            "Cameră Dublă - 1.990 RON",
+            "Cameră Single - 2.450 RON"
+          ]
+        },
+        {
+          "id": 89,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 53,
+          "type": "checkbox",
+          "label": "FACTURARE PJ",
+          "required": false,
+          "parent": 89,
+          "labelHidden": true,
+          "options": [
+            "DA"
+          ]
+        },
+        {
+          "id": 40,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 38,
+          "type": "text",
+          "label": "DENUMIRE FIRMĂ",
+          "required": false,
+          "parent": 40,
+          "conditional": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][38]",
+              "type": "text",
+              "placeholder": "DENUMIRE FIRMĂ"
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "type": "text",
+          "label": "CUI",
+          "required": false,
+          "parent": 40,
+          "conditional": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][39]",
+              "type": "text",
+              "placeholder": "CUI"
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 44,
+          "type": "text",
+          "label": "MODELUL",
+          "required": true,
+          "parent": 42,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][44]",
+              "type": "text",
+              "placeholder": "MODELUL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "type": "text",
+          "label": "ANUL FABRICAȚIEI",
+          "required": true,
+          "parent": 42,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][123]",
+              "type": "text",
+              "placeholder": "ANUL FABRICAȚIEI",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 124,
+          "type": "content",
+          "label": "",
+          "required": false,
+          "parent": 125,
+          "text": "1. OBIECTUL CONTRACTULUI 1.1. Prezentul Contract are ca obiect prestarea de către Organizator a serviciilor constând în organizarea unui eveniment de instruirea teoretică şi practică a Participantului (“Evenimentul”), prin instructori specializaţi (“Instructorii”), în scopul îmbunătăţirii abilităţilor şi competenţelor Participantului de conducere a motocicletelor în diferite condiții de teren, în schimbul unei remunerații. Activitatea de perfecționare nu constituie antrenament în sensul art. 52 din OUG 195/2002, nefiind o activitate sportivă sau competiție. 2. REMUNERAȚIE ȘI PLATĂ 2.1. Pentru participarea la Eveniment Participantul datorează Organizatorului o remuneraţie în valoarea indicată pe website-ul Evenimentului, care va fi achitată integral cu cel puțin 14 zile calendaristice înainte de începerea Evenimentului. Participantul poate beneficia de reducerea remunerației, în cazul în care a primit un cod de reducere și l-a aplicat în procesul de înscriere conform instrucțiunilor. Participarea la Eveniment este garantată numai după a) confirmarea scrisă a locului în urma înscrierii și b) încasarea de către Organizator a remunerației pentru Eveniment. Ocuparea locurilor disponibile la Eveniment se face in ordinea îndeplinirii cumulative a celor două condiții de mai sus. 2.2. În cazul în care Participantul dorește retragerea de la Eveniment, notificând Organizatorul în acest sens în scris cu cel puțin 14 zile calendaristice înainte de data Evenimentului, remunerația achitată îi va fi returnată. În cazul în care Participantul nu notifică neparticiparea în termenul menționat mai sus, remunerația nu se returnează. Excepție fac cazurile de boală sau accident dovedite în scris, cu documente justificative, care fac fizic imposibilă participarea la Eveniment, pentru care se Organizatorul va returna orice parte a remunerației ce nu a fost deja utilizată la momentul notificării pentru achitarea costurilor aferente Evenimentului. 3. DECLARAŢII ŞI OBLIGAȚII ALE PARTICIPANTULUI 3.1. Participantul se obligă să deţină asupra sa pe parcursul Evenimentului un act de identitate valabil, asigurare de răspundere civilă obligatorie și ITP valabile pentru motocicleta cu care participă la Eveniment şi permis de conducere categoria A, A1 sau A2, în funcție de motocicleta cu care participă la Eveniment, ambele în termenul de valabilitate şi care să nu facă obiectul vreunei măsuri de suspendare şi să le prezinte la orice solicitare a Organizatorului. 3.2. Participantul declară şi garantează că este apt din punct de vedere medical pentru efort fizic susţinut şi pentru concentrare mentală intensă şi că nu suferă de niciun fel de afecţiuni sau dizabilităţi care ar putea aduce atingere în orice mod capacităţii de a controla un vehicul sau care i-ar putea pune în pericol sănătatea, integritatea fizică sau psihică în timpul defăşurării Evenimentului. 3.3. Pe parcursul Evenimentului Participantul nu va conduce vehicule sub influenţa băuturilor alcoolice, a substanţelor psihoactive sau a medicamentelor care i-ar putea afecta în orice mod abilităţile de conducere a vehiculelor şi/sau performanţele psiho-motorii. Orice suspiciune a Organizatorului cu privire la încălcarea acestei obligaţii va determina excluderea Participantului de la Eveniment fără returnarea remunerației, luarea unei asemenea măsuri fiind lăsată la aprecierea exclusivă a Organizatorului. 3.4. Participantul declară şi garantează că motocicleta pe care o va utiliza pe parcursul Evenimentului corespunde normelor tehnice privind siguranţa circulaţiei rutiere şi protecţia mediului, este utilizată conform destinaţiei şi îndeplineşte toate condiţiile pentru a circula pe drumurile publice, precum și pe teren accidentat (de ex. drumuri forestiere). Participantul declară că a luat la cunoștință informațiile transmise de Organizator cu privire la echiparea recomandată a motocicletei pentru participarea la Eveniment. 3.5. Participantul nu va pune în pericol în niciun mod, prin niciun fel de acţiuni sau inacţiuni, siguranţa Instructorilor, a altor participanți sau a oricăror persoane care participă la Eveniment. Încălcarea acestei obligaţii va determina excluderea Participantului de la Eveniment fără returnarea remunerației, luarea unei asemenea măsuri fiind lăsată la aprecierea exclusivă a Instructorilor. 3.6. Participantul va lua la cunoștință recomandările Organizatorului cu privire la traseu. Participantul va respecta toate normele de circulație și de protecția mediului înconjurător aplicabile traseului pe tot parcursul Evenimentului. 3.7. Participantul declară că acceptă necondiţionat şi irevocabil riscul suportării oricăror prejudicii apărute ca urmare a participării la Eveniment, inclusiv cele apărute ca urmare a alegerii traseului. Participantul declară că îşi asumă integral răspunderea pentru participarea sa la Eveniment, renunţând astfel la orice fel de pretenţii, solicitări de despăgubire împotriva Organizatorului și Instructorilor în legătură cu modul de desfăşurare a Evenimentului sau pentru repararea oricăror prejudicii suportate în urma participării la Eveniment sau în legătură cu acesta. 4. OBLIGAŢIILE ORGANIZATORULUI 4.1. Organizatorul se obligă să depună toate diligenţele pentru desfăşurarea Evenimentului în condiţii optime şi sub îndrumarea unor Instructori având competenţele şi pregătirea necesară. 4.2. Organizatorul este exonerat de orice răspundere pentru orice fel de prejudicii directe sau indirecte, previzibile sau imprevizibile suportate de Participant sau de orice alte persoane în urma sau în legătură cu derularea Evenimentului. Societatea nu răspunde în nicio situaţie pentru distrugeri sau degradări de orice natură ale echipamentului de protecţie sau ale motocicletei Participantului, ale oricăror bunuri aparţinând terţilor şi nici pentru vătămări corporale sau suferinţe fizice sau psihice suportate de Participant sau de orice terţi pe parcursul sau în urma ori în legătură cu derularea Evenimentului. 5. DESFĂŞURAREA EVENIMENTULUI 5.1. Desfăşurarea Evenimentului nu este, în principiu, împiedicată de eventuale condiţii meteo nefavorabile (cum ar fi vânt, ploaie). Cu toate acestea, Instructorii pot decide unilateral modificarea traseului, precum și suspendarea, întreruperea sau amânarea Evenimentului, inclusiv în caz de condiţii meteo nefavorabile, fără returnarea remunerației.5.2. Organizatorul nu va avea niciun fel de obligaţii şi va fi exonerat de orice răspundere faţă de Participant pentru orice suspendări, întreruperi sau amânări ale Evenimentului cauzate de acţiuni sau inacţiuni ale terţilor sau din culpa Participantului. 5.3. Organizatorul nu este obligat să țină cont de nici o întârziere a Participantului faţă de programul comunicat de Organizator. 5.4. Înainte de începerea Evenimentului, echipamentul de protecţie şi motocicleta Participantului pot fi supuse verificării de către Instructori cu scopul depistării unor eventuale disfuncţionalităţi şi/sau defecte care ar putea pune în pericol desfăşurarea în condiţii optime a Evenimentului, siguranţa Participantului, a Instructorilor sau a altor persoane participante ori integritatea echipamentelor utilizate pentru desfăşurarea Evenimentului. 6. DISPOZIȚII FINALE 6.1. Litigiile care se vor naște din prezentul Contract sau în legătură cu acesta vor fi soluționate pe cale amiabilă sau, în cazul în care acest lucru nu este posibil, vor fi deduse spre soluționare instanțelor de drept comun competente pentru sediul Societății. 6.2. Părţile declară şi agreează că acest Contract a fost prezentat fiecăreia dintre Părti, a fost în mod atent şi detaliat analizat şi evaluat de fiecare Parte şi toate Părţile au agreat cu privire la fiecare dintre aceste clauze înainte de semnarea acestuia. Părţile declară şi agreează că acest Contract nu include clauze standard sau neuzuale. Fiecare Parte agreează şi acceptă în mod irevocabil, de la semnarea Contractului de fiecare Parte, toate clauzele Contractului. În mod special, Cursantul declară că acceptă expres următoarele clauze: art. 2.1, 2.2, 3.1., 3.2., 3.3., 3.4., 3.5., 3.6., 3.7., 4.2., 5.1., 5.2., 6.1.."
+        },
+        {
+          "id": 90,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 117,
+          "type": "content",
+          "label": "",
+          "required": false,
+          "parent": 90,
+          "text": "Datele personale pe care le specificați în formularul de înscriere sunt colectate și prelucrate de către operatorul de date personale Red Garage SRL, cu sediul în Strada Cerului Nr. 2, Sat Ostratu, Comuna Corbeanca, Judeţul Ilfov, înregistrată în Registrul Comerţului sub nr. J23/486/2015, având Cod Unic de Înregistrare 32761921 (\"RED GARAGE\"). Această informare privește toate datele personale colectate prin formularul de înscriere la evenimentele organizate de RED GARAGE și prin contractele încheiate cu dvs. pentru desfășurarea acestor evenimente (\"Evenimentele\"), iar acestea sunt enumerate mai jos. DATELE PERSONALE PE CARE LE PRELUCRĂM Prin completarea formularului de înscriere disponibil în format online, colectăm de la dvs. următoarele date personale: numele complet, data nașterii, adresa completă, numărul și seria actului dvs. de identitate, data emiterii și autoritatea emitentă, numărul de telefon și adresa de e-mail, marca, modelul și anul fabricației motocicletei dvs. CUM COLECTĂM DATELE PERSONALE Colectăm doar acele date personale pe care ni le furnizați în mod voluntar, prin intermediul formularului de înscriere, precum și din cadrul materialelor foto-video realizate de noi pe parcursul desfășurării Evenimentelor, dacă v-ați dat acordul în acest sens. Vă informăm că sunteți liber(ă) să decideți dacă să ne furnizați aceste date personale. Cu toate acestea participarea la Evenimente nu este posibilă în lipsa furnizării datelor personale din formularul de înscriere. SCOPURILE ȘI TEMEIURILE LEGALE ALE PRELUCRĂRII Datele personale colectate sunt prelucrate pe baza consimțământului expres obținut de la dvs. prin intermediul formularului de înscriere în format online, consimțământ colectat la momentul înscrierii la Eveniment. Datele personale colectate de noi vor fi folosite exclusiv în vederea organizării si desfășurării în condiții optime a Evenimentelor. Astfel: Avem nevoie de marca, modelul și anul fabricației motocicletei dvs. pentru a ne asigura că aceasta corespunde cerințelor de participare la Eveniment; Folosim numele dvs., data dvs. de naștere, adresa dvs., numărul și seria actului dvs. de identitate, data emiterii și autoritatea emitentă, pentru încheierea valabilă a contractului de training și pentru emiterea facturii fiscale pentru prețul Evenimentului, conform obligațiilor noastre legale. Folosim numărul dvs. de telefon și adresa dvs. de email pentru a vă informa cu privire la detaliile participării dvs. la Eveniment; În cazul în care sunteți de acord, vom folosi imaginea dvs. așa cum apare în materialele foto-video surprinse în cadrul Evenimentului, în scopuri de marketing, pentru a promova Evenimentul, inclusiv prin publicarea pe canalele de social media; În cazul în care sunteți de acord, vom folosi datele dvs. de contact pentru a vă contacta ulterior Evenimentului în scopul de a vă transmite informații cu privire la alte Evenimente organizate de noi. Colectarea datelor dvs. personale este strict limitată la ceea ce este necesar pentru organizarea, desfășurarea și promovarea Evenimentului, precum și la informarea dvs. cu privire la alte Evenimente organizate de noi. DURATA DE STOCARE Datele dvs. personale prelucrate în scopul încheierii contractului și în scopul emiterii facturii fiscale vor fi stocate pentru o perioadă de 10 ani. Celelalte date vor fi stocate pentru o perioadă de 2 ani. În același sens, dacă stocarea altor date personale este necesară în temeiul unor dispoziții legale exprese, putem să vă stocăm datele personale în continuare, pe durata prevăzută de acele dispoziții legale. Daca vă retrageți consimțământul pentru prelucrarea datelor personale colectate sau ne solicitați în orice alt mod să ștergem datele personale colectate, vom proceda la ștergerea acestora în cel mai scurt timp posibil, dar nu mai târziu de 30 de zile, cu excepția acelora menționate mai sus pe care trebuie să le păstrăm pentru respectarea obligațiilor noastre legale. PERSOANE TERȚE Ca regulă, nu divulgăm sau transferăm datele dvs. personale către terți. Cu toate acestea, în măsura în care divulgarea sau transferul acestora sunt obligatorii prin lege, vă vom informa în cel mai scurt timp posibil cu privire la acest transfer. SECURITATEA DATELOR PERSONALE Pentru noi securitatea și confidențialitatea datelor dvs. cu caracter personal sunt foarte importante. Ca atare, vom lua toate măsurile necesare în vederea asigurării securității și confidențialității datelor personale prelucrate. Dacă descoperim un incident cu privire la securitatea datelor personale care prezintă un risc pentru drepturile și libertățile dvs. vom notifica Autoritatea Națională de Supraveghere privind Prelucrarea Datelor cu Caracter Personale (ANSPDCP) în termen de 72 de ore. Veți fi, de asemenea, informat(ă) personal cu privire la incidentul de securitate dacă acesta este de natură să prezinte un risc ridicat pentru drepturile și libertățile dvs. CUNOAȘTEȚI-VĂ DREPTURILE Aveţi următoarele drepturi cu privire la prelucrarea datelor dvs. cu caracter personal: (1) dreptul de acces la datele personale; (2) dreptul de a obține rectificarea sau ștergerea datelor personale; (3) dreptul de a obține restricționarea prelucrării datelor personale; (4) dreptul la portabilitatea datelor dvs. personale; (5) dreptul de a obiecta cu privire la prelucrarea datelor dvs. personale. EXERCITAȚI-VĂ DREPTURILE Dacă aveţi orice întrebări cu privire la prelucrarea datelor dvs. personale sau dacă doriți să ne adresați vreo solicitare, precum şi să vă exercitaţi oricare din drepturile dvs. cu privire la prelucrarea datelor personale, vă rugăm să ne contactați la: adresa de e-mail: office@ridex.ro. Vom analiza fiecare solicitare în cel mai scurt timp posibil, dar nu mai târziu de o lună. În cazul în care consideraţi că nu am soluționat toate cererile dvs. sau sunteți nemulțumit(ă) de răspunsurile noastre, puteți formula o plângere împotriva noastră către ANSPDCP. Autoritatea de supraveghere vă va informa cu privire la stadiul şi la soluţia plângerii, într-o perioadă rezonabilă de timp. De asemenea, puteţi să vă adresați împotriva noastră și direct instanțelor de judecată competente. Vă mulţumim că ne-aţi încredinţat datele dvs. personale şi că ne-ați acordat timpul necesar pentru a citi informarea cu privire la modul în care le prelucrăm. Va rugăm nu ezitați să ne contactați pentru orice nelămuriri."
+        },
+        {
+          "id": 48,
+          "type": "gdpr-checkbox",
+          "label": "ACORD GDPR",
+          "required": true,
+          "parent": 90,
+          "labelHidden": true,
+          "options": [
+            "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+          ]
+        },
+        {
+          "id": 121,
+          "type": "checkbox",
+          "label": "ACORD MARKETING",
+          "required": false,
+          "parent": 90,
+          "labelHidden": true,
+          "options": [
+            "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+          ]
+        },
+        {
+          "id": 71,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 68,
+          "type": "text",
+          "label": "VOUCHER",
+          "required": false,
+          "parent": 71,
+          "inputs": [
+            {
+              "name": "wpforms[fields][68]",
+              "type": "text",
+              "placeholder": "COD VOUCHER"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "type": "text",
+          "label": "",
+          "required": false,
+          "parent": 71,
+          "calculated": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][105]",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "type": "text",
+          "label": "PREȚ FINAL CU TVA",
+          "required": false,
+          "parent": 71,
+          "calculated": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][126]",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "type": "hidden",
+          "label": "",
+          "required": false,
+          "parent": 71,
+          "inputs": [
+            {
+              "name": "wpforms[fields][70]",
+              "type": "hidden",
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 25,
+          "type": "signature",
+          "label": "SEMNĂTURA",
+          "required": true,
+          "parent": 99,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][25]",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "submit": {
+        "text": "ÎNSCRIERE",
+        "altText": "procesare..."
+      },
+      "id": "wpforms-557",
+      "usedOn": [
+        "/classic-tour/",
+        "/formular-inscriere-classic-tour/"
+      ]
+    },
+    {
+      "fields": [
+        {
+          "id": 2,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 3,
+          "type": "text",
+          "label": "PRENUME",
+          "required": true,
+          "parent": 2,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][3]",
+              "type": "text",
+              "placeholder": "PRENUMELE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "type": "text",
+          "label": "NUMELE DE FAMILIE",
+          "required": true,
+          "parent": 2,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][28]",
+              "type": "text",
+              "placeholder": "NUMELE DE FAMILIE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 119,
+          "type": "text",
+          "label": "LOCALITATE",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][119]",
+              "type": "text",
+              "placeholder": "LOCALITATE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "type": "text",
+          "label": "STRADĂ",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][60]",
+              "type": "text",
+              "placeholder": "STRADĂ *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "type": "text",
+          "label": "NUMĂR STRADĂ",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][102]",
+              "type": "text",
+              "placeholder": "NUMĂR STRADĂ *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "type": "text",
+          "label": "COD POȘTAL",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][120]",
+              "type": "text",
+              "placeholder": "COD POȘTAL",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 5,
+          "type": "email",
+          "label": "E-MAIL",
+          "required": true,
+          "parent": 118,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][5]",
+              "type": "email",
+              "placeholder": "E-MAIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "type": "phone",
+          "label": "TELEFON MOBIL",
+          "required": true,
+          "parent": 118,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][29]",
+              "type": "tel",
+              "placeholder": "TELEFON MOBIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 33,
+          "type": "select",
+          "label": "TURUL",
+          "required": true,
+          "parent": 51,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][33]",
+              "type": "select",
+              "required": true
+            }
+          ],
+          "placeholder": "SELECTEAZĂ TUR",
+          "options": [
+            "Transilvania Tour 2025"
+          ]
+        },
+        {
+          "id": 128,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 129,
+          "type": "radio",
+          "label": "DATA TUR",
+          "required": true,
+          "parent": 128,
+          "conditional": true,
+          "labelHidden": true,
+          "options": [
+            "Septembrie 22 - 28 [ LOCURI EPUIZATE ]"
+          ]
+        },
+        {
+          "id": 89,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 53,
+          "type": "checkbox",
+          "label": "FACTURARE PJ",
+          "required": false,
+          "parent": 89,
+          "labelHidden": true,
+          "options": [
+            "DA"
+          ]
+        },
+        {
+          "id": 40,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 38,
+          "type": "text",
+          "label": "DENUMIRE FIRMĂ",
+          "required": false,
+          "parent": 40,
+          "conditional": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][38]",
+              "type": "text",
+              "placeholder": "DENUMIRE FIRMĂ"
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "type": "text",
+          "label": "CUI",
+          "required": false,
+          "parent": 40,
+          "conditional": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][39]",
+              "type": "text",
+              "placeholder": "CUI"
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 44,
+          "type": "text",
+          "label": "MODELUL",
+          "required": true,
+          "parent": 42,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][44]",
+              "type": "text",
+              "placeholder": "MODELUL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "type": "text",
+          "label": "ANUL FABRICAȚIEI",
+          "required": true,
+          "parent": 42,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][123]",
+              "type": "text",
+              "placeholder": "ANUL FABRICAȚIEI",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 124,
+          "type": "content",
+          "label": "",
+          "required": false,
+          "parent": 125,
+          "text": "1. OBIECTUL CONTRACTULUI 1.1. Prezentul Contract are ca obiect prestarea de către Organizator a serviciilor constând în organizarea unui eveniment de instruirea teoretică şi practică a Participantului (“Evenimentul”), prin instructori specializaţi (“Instructorii”), în scopul îmbunătăţirii abilităţilor şi competenţelor Participantului de conducere a motocicletelor în diferite condiții de teren, în schimbul unei remunerații. Activitatea de perfecționare nu constituie antrenament în sensul art. 52 din OUG 195/2002, nefiind o activitate sportivă sau competiție. 2. REMUNERAȚIE ȘI PLATĂ 2.1. Pentru participarea la Eveniment Participantul datorează Organizatorului o remuneraţie în valoarea indicată pe website-ul Evenimentului, care va fi achitată integral cu cel puțin 14 zile calendaristice înainte de începerea Evenimentului. Participantul poate beneficia de reducerea remunerației, în cazul în care a primit un cod de reducere și l-a aplicat în procesul de înscriere conform instrucțiunilor. Participarea la Eveniment este garantată numai după a) confirmarea scrisă a locului în urma înscrierii și b) încasarea de către Organizator a remunerației pentru Eveniment. Ocuparea locurilor disponibile la Eveniment se face in ordinea îndeplinirii cumulative a celor două condiții de mai sus. 2.2. În cazul în care Participantul dorește retragerea de la Eveniment, notificând Organizatorul în acest sens în scris cu cel puțin 14 zile calendaristice înainte de data Evenimentului, remunerația achitată îi va fi returnată. În cazul în care Participantul nu notifică neparticiparea în termenul menționat mai sus, remunerația nu se returnează. Excepție fac cazurile de boală sau accident dovedite în scris, cu documente justificative, care fac fizic imposibilă participarea la Eveniment, pentru care se Organizatorul va returna orice parte a remunerației ce nu a fost deja utilizată la momentul notificării pentru achitarea costurilor aferente Evenimentului. 3. DECLARAŢII ŞI OBLIGAȚII ALE PARTICIPANTULUI 3.1. Participantul se obligă să deţină asupra sa pe parcursul Evenimentului un act de identitate valabil, asigurare de răspundere civilă obligatorie și ITP valabile pentru motocicleta cu care participă la Eveniment şi permis de conducere categoria A, A1 sau A2, în funcție de motocicleta cu care participă la Eveniment, ambele în termenul de valabilitate şi care să nu facă obiectul vreunei măsuri de suspendare şi să le prezinte la orice solicitare a Organizatorului. 3.2. Participantul declară şi garantează că este apt din punct de vedere medical pentru efort fizic susţinut şi pentru concentrare mentală intensă şi că nu suferă de niciun fel de afecţiuni sau dizabilităţi care ar putea aduce atingere în orice mod capacităţii de a controla un vehicul sau care i-ar putea pune în pericol sănătatea, integritatea fizică sau psihică în timpul defăşurării Evenimentului. 3.3. Pe parcursul Evenimentului Participantul nu va conduce vehicule sub influenţa băuturilor alcoolice, a substanţelor psihoactive sau a medicamentelor care i-ar putea afecta în orice mod abilităţile de conducere a vehiculelor şi/sau performanţele psiho-motorii. Orice suspiciune a Organizatorului cu privire la încălcarea acestei obligaţii va determina excluderea Participantului de la Eveniment fără returnarea remunerației, luarea unei asemenea măsuri fiind lăsată la aprecierea exclusivă a Organizatorului. 3.4. Participantul declară şi garantează că motocicleta pe care o va utiliza pe parcursul Evenimentului corespunde normelor tehnice privind siguranţa circulaţiei rutiere şi protecţia mediului, este utilizată conform destinaţiei şi îndeplineşte toate condiţiile pentru a circula pe drumurile publice, precum și pe teren accidentat (de ex. drumuri forestiere). Participantul declară că a luat la cunoștință informațiile transmise de Organizator cu privire la echiparea recomandată a motocicletei pentru participarea la Eveniment. 3.5. Participantul nu va pune în pericol în niciun mod, prin niciun fel de acţiuni sau inacţiuni, siguranţa Instructorilor, a altor participanți sau a oricăror persoane care participă la Eveniment. Încălcarea acestei obligaţii va determina excluderea Participantului de la Eveniment fără returnarea remunerației, luarea unei asemenea măsuri fiind lăsată la aprecierea exclusivă a Instructorilor. 3.6. Participantul va lua la cunoștință recomandările Organizatorului cu privire la traseu. Participantul va respecta toate normele de circulație și de protecția mediului înconjurător aplicabile traseului pe tot parcursul Evenimentului. 3.7. Participantul declară că acceptă necondiţionat şi irevocabil riscul suportării oricăror prejudicii apărute ca urmare a participării la Eveniment, inclusiv cele apărute ca urmare a alegerii traseului. Participantul declară că îşi asumă integral răspunderea pentru participarea sa la Eveniment, renunţând astfel la orice fel de pretenţii, solicitări de despăgubire împotriva Organizatorului și Instructorilor în legătură cu modul de desfăşurare a Evenimentului sau pentru repararea oricăror prejudicii suportate în urma participării la Eveniment sau în legătură cu acesta. 4. OBLIGAŢIILE ORGANIZATORULUI 4.1. Organizatorul se obligă să depună toate diligenţele pentru desfăşurarea Evenimentului în condiţii optime şi sub îndrumarea unor Instructori având competenţele şi pregătirea necesară. 4.2. Organizatorul este exonerat de orice răspundere pentru orice fel de prejudicii directe sau indirecte, previzibile sau imprevizibile suportate de Participant sau de orice alte persoane în urma sau în legătură cu derularea Evenimentului. Societatea nu răspunde în nicio situaţie pentru distrugeri sau degradări de orice natură ale echipamentului de protecţie sau ale motocicletei Participantului, ale oricăror bunuri aparţinând terţilor şi nici pentru vătămări corporale sau suferinţe fizice sau psihice suportate de Participant sau de orice terţi pe parcursul sau în urma ori în legătură cu derularea Evenimentului. 5. DESFĂŞURAREA EVENIMENTULUI 5.1. Desfăşurarea Evenimentului nu este, în principiu, împiedicată de eventuale condiţii meteo nefavorabile (cum ar fi vânt, ploaie). Cu toate acestea, Instructorii pot decide unilateral modificarea traseului, precum și suspendarea, întreruperea sau amânarea Evenimentului, inclusiv în caz de condiţii meteo nefavorabile, fără returnarea remunerației.5.2. Organizatorul nu va avea niciun fel de obligaţii şi va fi exonerat de orice răspundere faţă de Participant pentru orice suspendări, întreruperi sau amânări ale Evenimentului cauzate de acţiuni sau inacţiuni ale terţilor sau din culpa Participantului. 5.3. Organizatorul nu este obligat să țină cont de nici o întârziere a Participantului faţă de programul comunicat de Organizator. 5.4. Înainte de începerea Evenimentului, echipamentul de protecţie şi motocicleta Participantului pot fi supuse verificării de către Instructori cu scopul depistării unor eventuale disfuncţionalităţi şi/sau defecte care ar putea pune în pericol desfăşurarea în condiţii optime a Evenimentului, siguranţa Participantului, a Instructorilor sau a altor persoane participante ori integritatea echipamentelor utilizate pentru desfăşurarea Evenimentului. 6. DISPOZIȚII FINALE 6.1. Litigiile care se vor naște din prezentul Contract sau în legătură cu acesta vor fi soluționate pe cale amiabilă sau, în cazul în care acest lucru nu este posibil, vor fi deduse spre soluționare instanțelor de drept comun competente pentru sediul Societății. 6.2. Părţile declară şi agreează că acest Contract a fost prezentat fiecăreia dintre Părti, a fost în mod atent şi detaliat analizat şi evaluat de fiecare Parte şi toate Părţile au agreat cu privire la fiecare dintre aceste clauze înainte de semnarea acestuia. Părţile declară şi agreează că acest Contract nu include clauze standard sau neuzuale. Fiecare Parte agreează şi acceptă în mod irevocabil, de la semnarea Contractului de fiecare Parte, toate clauzele Contractului. În mod special, Cursantul declară că acceptă expres următoarele clauze: art. 2.1, 2.2, 3.1., 3.2., 3.3., 3.4., 3.5., 3.6., 3.7., 4.2., 5.1., 5.2., 6.1.."
+        },
+        {
+          "id": 90,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 117,
+          "type": "content",
+          "label": "",
+          "required": false,
+          "parent": 90,
+          "text": "Datele personale pe care le specificați în formularul de înscriere sunt colectate și prelucrate de către operatorul de date personale Red Garage SRL, cu sediul în Strada Cerului Nr. 2, Sat Ostratu, Comuna Corbeanca, Judeţul Ilfov, înregistrată în Registrul Comerţului sub nr. J23/486/2015, având Cod Unic de Înregistrare 32761921 (\"RED GARAGE\"). Această informare privește toate datele personale colectate prin formularul de înscriere la evenimentele organizate de RED GARAGE și prin contractele încheiate cu dvs. pentru desfășurarea acestor evenimente (\"Evenimentele\"), iar acestea sunt enumerate mai jos. DATELE PERSONALE PE CARE LE PRELUCRĂM Prin completarea formularului de înscriere disponibil în format online, colectăm de la dvs. următoarele date personale: numele complet, data nașterii, adresa completă, numărul și seria actului dvs. de identitate, data emiterii și autoritatea emitentă, numărul de telefon și adresa de e-mail, marca, modelul și anul fabricației motocicletei dvs. CUM COLECTĂM DATELE PERSONALE Colectăm doar acele date personale pe care ni le furnizați în mod voluntar, prin intermediul formularului de înscriere, precum și din cadrul materialelor foto-video realizate de noi pe parcursul desfășurării Evenimentelor, dacă v-ați dat acordul în acest sens. Vă informăm că sunteți liber(ă) să decideți dacă să ne furnizați aceste date personale. Cu toate acestea participarea la Evenimente nu este posibilă în lipsa furnizării datelor personale din formularul de înscriere. SCOPURILE ȘI TEMEIURILE LEGALE ALE PRELUCRĂRII Datele personale colectate sunt prelucrate pe baza consimțământului expres obținut de la dvs. prin intermediul formularului de înscriere în format online, consimțământ colectat la momentul înscrierii la Eveniment. Datele personale colectate de noi vor fi folosite exclusiv în vederea organizării si desfășurării în condiții optime a Evenimentelor. Astfel: Avem nevoie de marca, modelul și anul fabricației motocicletei dvs. pentru a ne asigura că aceasta corespunde cerințelor de participare la Eveniment; Folosim numele dvs., data dvs. de naștere, adresa dvs., numărul și seria actului dvs. de identitate, data emiterii și autoritatea emitentă, pentru încheierea valabilă a contractului de training și pentru emiterea facturii fiscale pentru prețul Evenimentului, conform obligațiilor noastre legale. Folosim numărul dvs. de telefon și adresa dvs. de email pentru a vă informa cu privire la detaliile participării dvs. la Eveniment; În cazul în care sunteți de acord, vom folosi imaginea dvs. așa cum apare în materialele foto-video surprinse în cadrul Evenimentului, în scopuri de marketing, pentru a promova Evenimentul, inclusiv prin publicarea pe canalele de social media; În cazul în care sunteți de acord, vom folosi datele dvs. de contact pentru a vă contacta ulterior Evenimentului în scopul de a vă transmite informații cu privire la alte Evenimente organizate de noi. Colectarea datelor dvs. personale este strict limitată la ceea ce este necesar pentru organizarea, desfășurarea și promovarea Evenimentului, precum și la informarea dvs. cu privire la alte Evenimente organizate de noi. DURATA DE STOCARE Datele dvs. personale prelucrate în scopul încheierii contractului și în scopul emiterii facturii fiscale vor fi stocate pentru o perioadă de 10 ani. Celelalte date vor fi stocate pentru o perioadă de 2 ani. În același sens, dacă stocarea altor date personale este necesară în temeiul unor dispoziții legale exprese, putem să vă stocăm datele personale în continuare, pe durata prevăzută de acele dispoziții legale. Daca vă retrageți consimțământul pentru prelucrarea datelor personale colectate sau ne solicitați în orice alt mod să ștergem datele personale colectate, vom proceda la ștergerea acestora în cel mai scurt timp posibil, dar nu mai târziu de 30 de zile, cu excepția acelora menționate mai sus pe care trebuie să le păstrăm pentru respectarea obligațiilor noastre legale. PERSOANE TERȚE Ca regulă, nu divulgăm sau transferăm datele dvs. personale către terți. Cu toate acestea, în măsura în care divulgarea sau transferul acestora sunt obligatorii prin lege, vă vom informa în cel mai scurt timp posibil cu privire la acest transfer. SECURITATEA DATELOR PERSONALE Pentru noi securitatea și confidențialitatea datelor dvs. cu caracter personal sunt foarte importante. Ca atare, vom lua toate măsurile necesare în vederea asigurării securității și confidențialității datelor personale prelucrate. Dacă descoperim un incident cu privire la securitatea datelor personale care prezintă un risc pentru drepturile și libertățile dvs. vom notifica Autoritatea Națională de Supraveghere privind Prelucrarea Datelor cu Caracter Personale (ANSPDCP) în termen de 72 de ore. Veți fi, de asemenea, informat(ă) personal cu privire la incidentul de securitate dacă acesta este de natură să prezinte un risc ridicat pentru drepturile și libertățile dvs. CUNOAȘTEȚI-VĂ DREPTURILE Aveţi următoarele drepturi cu privire la prelucrarea datelor dvs. cu caracter personal: (1) dreptul de acces la datele personale; (2) dreptul de a obține rectificarea sau ștergerea datelor personale; (3) dreptul de a obține restricționarea prelucrării datelor personale; (4) dreptul la portabilitatea datelor dvs. personale; (5) dreptul de a obiecta cu privire la prelucrarea datelor dvs. personale. EXERCITAȚI-VĂ DREPTURILE Dacă aveţi orice întrebări cu privire la prelucrarea datelor dvs. personale sau dacă doriți să ne adresați vreo solicitare, precum şi să vă exercitaţi oricare din drepturile dvs. cu privire la prelucrarea datelor personale, vă rugăm să ne contactați la: adresa de e-mail: office@ridex.ro. Vom analiza fiecare solicitare în cel mai scurt timp posibil, dar nu mai târziu de o lună. În cazul în care consideraţi că nu am soluționat toate cererile dvs. sau sunteți nemulțumit(ă) de răspunsurile noastre, puteți formula o plângere împotriva noastră către ANSPDCP. Autoritatea de supraveghere vă va informa cu privire la stadiul şi la soluţia plângerii, într-o perioadă rezonabilă de timp. De asemenea, puteţi să vă adresați împotriva noastră și direct instanțelor de judecată competente. Vă mulţumim că ne-aţi încredinţat datele dvs. personale şi că ne-ați acordat timpul necesar pentru a citi informarea cu privire la modul în care le prelucrăm. Va rugăm nu ezitați să ne contactați pentru orice nelămuriri."
+        },
+        {
+          "id": 48,
+          "type": "gdpr-checkbox",
+          "label": "ACORD GDPR",
+          "required": true,
+          "parent": 90,
+          "labelHidden": true,
+          "options": [
+            "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+          ]
+        },
+        {
+          "id": 121,
+          "type": "checkbox",
+          "label": "ACORD MARKETING",
+          "required": false,
+          "parent": 90,
+          "labelHidden": true,
+          "options": [
+            "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+          ]
+        },
+        {
+          "id": 71,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 68,
+          "type": "text",
+          "label": "VOUCHER",
+          "required": false,
+          "parent": 71,
+          "inputs": [
+            {
+              "name": "wpforms[fields][68]",
+              "type": "text",
+              "placeholder": "COD VOUCHER"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "type": "text",
+          "label": "",
+          "required": false,
+          "parent": 71,
+          "calculated": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][105]",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "type": "text",
+          "label": "PREȚ FINAL CU TVA",
+          "required": false,
+          "parent": 71,
+          "calculated": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][126]",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "type": "hidden",
+          "label": "",
+          "required": false,
+          "parent": 71,
+          "inputs": [
+            {
+              "name": "wpforms[fields][70]",
+              "type": "hidden",
+              "value": "5950"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 25,
+          "type": "signature",
+          "label": "SEMNĂTURA",
+          "required": true,
+          "parent": 99,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][25]",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "submit": {
+        "text": "ÎNSCRIERE",
+        "altText": "procesare..."
+      },
+      "id": "wpforms-550",
+      "usedOn": [
+        "/ridex-transylvania-tour/",
+        "/formular-inscriere-transilvania-tour/"
+      ]
+    },
+    {
+      "fields": [
+        {
+          "id": 2,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 3,
+          "type": "text",
+          "label": "PRENUME",
+          "required": true,
+          "parent": 2,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][3]",
+              "type": "text",
+              "placeholder": "PRENUMELE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "type": "text",
+          "label": "NUMELE DE FAMILIE",
+          "required": true,
+          "parent": 2,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][28]",
+              "type": "text",
+              "placeholder": "NUMELE DE FAMILIE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 119,
+          "type": "text",
+          "label": "LOCALITATE",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][119]",
+              "type": "text",
+              "placeholder": "LOCALITATE *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "type": "text",
+          "label": "STRADĂ",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][60]",
+              "type": "text",
+              "placeholder": "STRADĂ *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "type": "text",
+          "label": "NUMĂR STRADĂ",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][102]",
+              "type": "text",
+              "placeholder": "NUMĂR STRADĂ *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "type": "text",
+          "label": "COD POȘTAL",
+          "required": true,
+          "parent": 100,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][120]",
+              "type": "text",
+              "placeholder": "COD POȘTAL",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 5,
+          "type": "email",
+          "label": "E-MAIL",
+          "required": true,
+          "parent": 118,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][5]",
+              "type": "email",
+              "placeholder": "E-MAIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "type": "phone",
+          "label": "TELEFON MOBIL",
+          "required": true,
+          "parent": 118,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][29]",
+              "type": "tel",
+              "placeholder": "TELEFON MOBIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 33,
+          "type": "select",
+          "label": "MODULE DE TRAINING",
+          "required": true,
+          "parent": 51,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][33]",
+              "type": "select",
+              "required": true
+            }
+          ],
+          "placeholder": "SELECTEAZĂ MODUL",
+          "options": [
+            "Cornering Experience 2026"
+          ]
+        },
+        {
+          "id": 128,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 129,
+          "type": "radio",
+          "label": "DATA MODUL",
+          "required": true,
+          "parent": 128,
+          "conditional": true,
+          "labelHidden": true,
+          "options": [
+            "6 Mai (Exclusiv pentru clientii Indian Motorcycles)",
+            "19 Mai (Exclusiv pentru clientii Mototehnica)",
+            "2 Iunie",
+            "9 Iunie",
+            "30 Iunie"
+          ]
+        },
+        {
+          "id": 89,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 53,
+          "type": "checkbox",
+          "label": "FACTURARE PJ",
+          "required": false,
+          "parent": 89,
+          "labelHidden": true,
+          "options": [
+            "DA"
+          ]
+        },
+        {
+          "id": 40,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 38,
+          "type": "text",
+          "label": "DENUMIRE FIRMĂ",
+          "required": false,
+          "parent": 40,
+          "conditional": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][38]",
+              "type": "text",
+              "placeholder": "DENUMIRE FIRMĂ"
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "type": "text",
+          "label": "CUI",
+          "required": false,
+          "parent": 40,
+          "conditional": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][39]",
+              "type": "text",
+              "placeholder": "CUI"
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 44,
+          "type": "text",
+          "label": "MODELUL",
+          "required": true,
+          "parent": 42,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][44]",
+              "type": "text",
+              "placeholder": "MODELUL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "type": "text",
+          "label": "ANUL FABRICAȚIEI",
+          "required": true,
+          "parent": 42,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][123]",
+              "type": "text",
+              "placeholder": "ANUL FABRICAȚIEI",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 124,
+          "type": "content",
+          "label": "",
+          "required": false,
+          "parent": 125,
+          "text": "1. OBIECTUL CONTRACTULUI 1.1. Prezentul Contract are ca obiect prestarea de către Organizator a serviciilor constând în organizarea unui eveniment de instruirea teoretică şi practică a Participantului (“Evenimentul”), prin instructori specializaţi (“Instructorii”), în scopul îmbunătăţirii abilităţilor şi competenţelor Participantului de conducere a motocicletelor în diferite condiții de teren, în schimbul unei remunerații. Activitatea de perfecționare nu constituie antrenament în sensul art. 52 din OUG 195/2002, nefiind o activitate sportivă sau competiție. 2. REMUNERAȚIE ȘI PLATĂ 2.1. Pentru participarea la Eveniment Participantul datorează Organizatorului o remuneraţie în valoarea indicată pe website-ul Evenimentului, care va fi achitată integral cu cel puțin 14 zile calendaristice înainte de începerea Evenimentului. Participantul poate beneficia de reducerea remunerației, în cazul în care a primit un cod de reducere și l-a aplicat în procesul de înscriere conform instrucțiunilor. Participarea la Eveniment este garantată numai după a) confirmarea scrisă a locului în urma înscrierii și b) încasarea de către Organizator a remunerației pentru Eveniment. Ocuparea locurilor disponibile la Eveniment se face in ordinea îndeplinirii cumulative a celor două condiții de mai sus. 2.2. În cazul în care Participantul dorește retragerea de la Eveniment, notificând Organizatorul în acest sens în scris cu cel puțin 14 zile calendaristice înainte de data Evenimentului, remunerația achitată îi va fi returnată. În cazul în care Participantul nu notifică neparticiparea în termenul menționat mai sus, remunerația nu se returnează. Excepție fac cazurile de boală sau accident dovedite în scris, cu documente justificative, care fac fizic imposibilă participarea la Eveniment, pentru care se Organizatorul va returna orice parte a remunerației ce nu a fost deja utilizată la momentul notificării pentru achitarea costurilor aferente Evenimentului. 3. DECLARAŢII ŞI OBLIGAȚII ALE PARTICIPANTULUI 3.1. Participantul se obligă să deţină asupra sa pe parcursul Evenimentului un act de identitate valabil, asigurare de răspundere civilă obligatorie și ITP valabile pentru motocicleta cu care participă la Eveniment şi permis de conducere categoria A, A1 sau A2, în funcție de motocicleta cu care participă la Eveniment, ambele în termenul de valabilitate şi care să nu facă obiectul vreunei măsuri de suspendare şi să le prezinte la orice solicitare a Organizatorului. 3.2. Participantul declară şi garantează că este apt din punct de vedere medical pentru efort fizic susţinut şi pentru concentrare mentală intensă şi că nu suferă de niciun fel de afecţiuni sau dizabilităţi care ar putea aduce atingere în orice mod capacităţii de a controla un vehicul sau care i-ar putea pune în pericol sănătatea, integritatea fizică sau psihică în timpul defăşurării Evenimentului. 3.3. Pe parcursul Evenimentului Participantul nu va conduce vehicule sub influenţa băuturilor alcoolice, a substanţelor psihoactive sau a medicamentelor care i-ar putea afecta în orice mod abilităţile de conducere a vehiculelor şi/sau performanţele psiho-motorii. Orice suspiciune a Organizatorului cu privire la încălcarea acestei obligaţii va determina excluderea Participantului de la Eveniment fără returnarea remunerației, luarea unei asemenea măsuri fiind lăsată la aprecierea exclusivă a Organizatorului. 3.4. Participantul declară şi garantează că motocicleta pe care o va utiliza pe parcursul Evenimentului corespunde normelor tehnice privind siguranţa circulaţiei rutiere şi protecţia mediului, este utilizată conform destinaţiei şi îndeplineşte toate condiţiile pentru a circula pe drumurile publice, precum și pe teren accidentat (de ex. drumuri forestiere). Participantul declară că a luat la cunoștință informațiile transmise de Organizator cu privire la echiparea recomandată a motocicletei pentru participarea la Eveniment. 3.5. Participantul nu va pune în pericol în niciun mod, prin niciun fel de acţiuni sau inacţiuni, siguranţa Instructorilor, a altor participanți sau a oricăror persoane care participă la Eveniment. Încălcarea acestei obligaţii va determina excluderea Participantului de la Eveniment fără returnarea remunerației, luarea unei asemenea măsuri fiind lăsată la aprecierea exclusivă a Instructorilor. 3.6. Participantul va lua la cunoștință recomandările Organizatorului cu privire la traseu. Participantul va respecta toate normele de circulație și de protecția mediului înconjurător aplicabile traseului pe tot parcursul Evenimentului. 3.7. Participantul declară că acceptă necondiţionat şi irevocabil riscul suportării oricăror prejudicii apărute ca urmare a participării la Eveniment, inclusiv cele apărute ca urmare a alegerii traseului. Participantul declară că îşi asumă integral răspunderea pentru participarea sa la Eveniment, renunţând astfel la orice fel de pretenţii, solicitări de despăgubire împotriva Organizatorului și Instructorilor în legătură cu modul de desfăşurare a Evenimentului sau pentru repararea oricăror prejudicii suportate în urma participării la Eveniment sau în legătură cu acesta. 4. OBLIGAŢIILE ORGANIZATORULUI 4.1. Organizatorul se obligă să depună toate diligenţele pentru desfăşurarea Evenimentului în condiţii optime şi sub îndrumarea unor Instructori având competenţele şi pregătirea necesară. 4.2. Organizatorul este exonerat de orice răspundere pentru orice fel de prejudicii directe sau indirecte, previzibile sau imprevizibile suportate de Participant sau de orice alte persoane în urma sau în legătură cu derularea Evenimentului. Societatea nu răspunde în nicio situaţie pentru distrugeri sau degradări de orice natură ale echipamentului de protecţie sau ale motocicletei Participantului, ale oricăror bunuri aparţinând terţilor şi nici pentru vătămări corporale sau suferinţe fizice sau psihice suportate de Participant sau de orice terţi pe parcursul sau în urma ori în legătură cu derularea Evenimentului. 5. DESFĂŞURAREA EVENIMENTULUI 5.1. Desfăşurarea Evenimentului nu este, în principiu, împiedicată de eventuale condiţii meteo nefavorabile (cum ar fi vânt, ploaie). Cu toate acestea, Instructorii pot decide unilateral modificarea traseului, precum și suspendarea, întreruperea sau amânarea Evenimentului, inclusiv în caz de condiţii meteo nefavorabile, fără returnarea remunerației. 5.2. Organizatorul nu va avea niciun fel de obligaţii şi va fi exonerat de orice răspundere faţă de Participant pentru orice suspendări, întreruperi sau amânări ale Evenimentului cauzate de acţiuni sau inacţiuni ale terţilor sau din culpa Participantului. 5.3. Organizatorul nu este obligat să țină cont de nici o întârziere a Participantului faţă de programul comunicat de Organizator. 5.4. Înainte de începerea Evenimentului, echipamentul de protecţie şi motocicleta Participantului pot fi supuse verificării de către Instructori cu scopul depistării unor eventuale disfuncţionalităţi şi/sau defecte care ar putea pune în pericol desfăşurarea în condiţii optime a Evenimentului, siguranţa Participantului, a Instructorilor sau a altor persoane participante ori integritatea echipamentelor utilizate pentru desfăşurarea Evenimentului. 6. DISPOZIȚII FINALE 6.1. Litigiile care se vor naște din prezentul Contract sau în legătură cu acesta vor fi soluționate pe cale amiabilă sau, în cazul în care acest lucru nu este posibil, vor fi deduse spre soluționare instanțelor de drept comun competente pentru sediul Societății. 6.2. Părţile declară şi agreează că acest Contract a fost prezentat fiecăreia dintre Părti, a fost în mod atent şi detaliat analizat şi evaluat de fiecare Parte şi toate Părţile au agreat cu privire la fiecare dintre aceste clauze înainte de semnarea acestuia. Părţile declară şi agreează că acest Contract nu include clauze standard sau neuzuale. Fiecare Parte agreează şi acceptă în mod irevocabil, de la semnarea Contractului de fiecare Parte, toate clauzele Contractului. În mod special, Cursantul declară că acceptă expres următoarele clauze: art. 2.1, 2.2, 3.1., 3.2., 3.3., 3.4., 3.5., 3.6., 3.7., 4.2., 5.1., 5.2., 6.1.."
+        },
+        {
+          "id": 90,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 117,
+          "type": "content",
+          "label": "",
+          "required": false,
+          "parent": 90,
+          "text": "Datele personale pe care le specificați în formularul de înscriere sunt colectate și prelucrate de către operatorul de date personale Red Garage SRL, cu sediul în Strada Cerului Nr. 2, Sat Ostratu, Comuna Corbeanca, Judeţul Ilfov, înregistrată în Registrul Comerţului sub nr. J23/486/2015, având Cod Unic de Înregistrare 32761921 (\"RED GARAGE\"). Această informare privește toate datele personale colectate prin formularul de înscriere la evenimentele organizate de RED GARAGE și prin contractele încheiate cu dvs. pentru desfășurarea acestor evenimente (\"Evenimentele\"), iar acestea sunt enumerate mai jos. DATELE PERSONALE PE CARE LE PRELUCRĂM Prin completarea formularului de înscriere disponibil în format online, colectăm de la dvs. următoarele date personale: numele complet, data nașterii, adresa completă, numărul și seria actului dvs. de identitate, data emiterii și autoritatea emitentă, numărul de telefon și adresa de e-mail, marca, modelul și anul fabricației motocicletei dvs. CUM COLECTĂM DATELE PERSONALE Colectăm doar acele date personale pe care ni le furnizați în mod voluntar, prin intermediul formularului de înscriere, precum și din cadrul materialelor foto-video realizate de noi pe parcursul desfășurării Evenimentelor, dacă v-ați dat acordul în acest sens. Vă informăm că sunteți liber(ă) să decideți dacă să ne furnizați aceste date personale. Cu toate acestea participarea la Evenimente nu este posibilă în lipsa furnizării datelor personale din formularul de înscriere. SCOPURILE ȘI TEMEIURILE LEGALE ALE PRELUCRĂRII Datele personale colectate sunt prelucrate pe baza consimțământului expres obținut de la dvs. prin intermediul formularului de înscriere în format online, consimțământ colectat la momentul înscrierii la Eveniment. Datele personale colectate de noi vor fi folosite exclusiv în vederea organizării si desfășurării în condiții optime a Evenimentelor. Astfel: Avem nevoie de marca, modelul și anul fabricației motocicletei dvs. pentru a ne asigura că aceasta corespunde cerințelor de participare la Eveniment; Folosim numele dvs., data dvs. de naștere, adresa dvs., numărul și seria actului dvs. de identitate, data emiterii și autoritatea emitentă, pentru încheierea valabilă a contractului de training și pentru emiterea facturii fiscale pentru prețul Evenimentului, conform obligațiilor noastre legale. Folosim numărul dvs. de telefon și adresa dvs. de email pentru a vă informa cu privire la detaliile participării dvs. la Eveniment; În cazul în care sunteți de acord, vom folosi imaginea dvs. așa cum apare în materialele foto-video surprinse în cadrul Evenimentului, în scopuri de marketing, pentru a promova Evenimentul, inclusiv prin publicarea pe canalele de social media; În cazul în care sunteți de acord, vom folosi datele dvs. de contact pentru a vă contacta ulterior Evenimentului în scopul de a vă transmite informații cu privire la alte Evenimente organizate de noi. Colectarea datelor dvs. personale este strict limitată la ceea ce este necesar pentru organizarea, desfășurarea și promovarea Evenimentului, precum și la informarea dvs. cu privire la alte Evenimente organizate de noi. DURATA DE STOCARE Datele dvs. personale prelucrate în scopul încheierii contractului și în scopul emiterii facturii fiscale vor fi stocate pentru o perioadă de 10 ani. Celelalte date vor fi stocate pentru o perioadă de 2 ani. În același sens, dacă stocarea altor date personale este necesară în temeiul unor dispoziții legale exprese, putem să vă stocăm datele personale în continuare, pe durata prevăzută de acele dispoziții legale. Daca vă retrageți consimțământul pentru prelucrarea datelor personale colectate sau ne solicitați în orice alt mod să ștergem datele personale colectate, vom proceda la ștergerea acestora în cel mai scurt timp posibil, dar nu mai târziu de 30 de zile, cu excepția acelora menționate mai sus pe care trebuie să le păstrăm pentru respectarea obligațiilor noastre legale. PERSOANE TERȚE Ca regulă, nu divulgăm sau transferăm datele dvs. personale către terți. Cu toate acestea, în măsura în care divulgarea sau transferul acestora sunt obligatorii prin lege, vă vom informa în cel mai scurt timp posibil cu privire la acest transfer. SECURITATEA DATELOR PERSONALE Pentru noi securitatea și confidențialitatea datelor dvs. cu caracter personal sunt foarte importante. Ca atare, vom lua toate măsurile necesare în vederea asigurării securității și confidențialității datelor personale prelucrate. Dacă descoperim un incident cu privire la securitatea datelor personale care prezintă un risc pentru drepturile și libertățile dvs. vom notifica Autoritatea Națională de Supraveghere privind Prelucrarea Datelor cu Caracter Personale (ANSPDCP) în termen de 72 de ore. Veți fi, de asemenea, informat(ă) personal cu privire la incidentul de securitate dacă acesta este de natură să prezinte un risc ridicat pentru drepturile și libertățile dvs. CUNOAȘTEȚI-VĂ DREPTURILE Aveţi următoarele drepturi cu privire la prelucrarea datelor dvs. cu caracter personal: (1) dreptul de acces la datele personale; (2) dreptul de a obține rectificarea sau ștergerea datelor personale; (3) dreptul de a obține restricționarea prelucrării datelor personale; (4) dreptul la portabilitatea datelor dvs. personale; (5) dreptul de a obiecta cu privire la prelucrarea datelor dvs. personale. EXERCITAȚI-VĂ DREPTURILE Dacă aveţi orice întrebări cu privire la prelucrarea datelor dvs. personale sau dacă doriți să ne adresați vreo solicitare, precum şi să vă exercitaţi oricare din drepturile dvs. cu privire la prelucrarea datelor personale, vă rugăm să ne contactați la: adresa de e-mail: office@ridex.ro. Vom analiza fiecare solicitare în cel mai scurt timp posibil, dar nu mai târziu de o lună. În cazul în care consideraţi că nu am soluționat toate cererile dvs. sau sunteți nemulțumit(ă) de răspunsurile noastre, puteți formula o plângere împotriva noastră către ANSPDCP. Autoritatea de supraveghere vă va informa cu privire la stadiul şi la soluţia plângerii, într-o perioadă rezonabilă de timp. De asemenea, puteţi să vă adresați împotriva noastră și direct instanțelor de judecată competente. Vă mulţumim că ne-aţi încredinţat datele dvs. personale şi că ne-ați acordat timpul necesar pentru a citi informarea cu privire la modul în care le prelucrăm. Va rugăm nu ezitați să ne contactați pentru orice nelămuriri."
+        },
+        {
+          "id": 48,
+          "type": "gdpr-checkbox",
+          "label": "ACORD GDPR",
+          "required": true,
+          "parent": 90,
+          "labelHidden": true,
+          "options": [
+            "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+          ]
+        },
+        {
+          "id": 121,
+          "type": "checkbox",
+          "label": "ACORD MARKETING",
+          "required": false,
+          "parent": 90,
+          "labelHidden": true,
+          "options": [
+            "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+          ]
+        },
+        {
+          "id": 71,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 68,
+          "type": "text",
+          "label": "VOUCHER",
+          "required": false,
+          "parent": 71,
+          "inputs": [
+            {
+              "name": "wpforms[fields][68]",
+              "type": "text",
+              "placeholder": "COD VOUCHER"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "type": "text",
+          "label": "",
+          "required": false,
+          "parent": 71,
+          "calculated": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][105]",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "type": "text",
+          "label": "PREȚ FINAL CU TVA",
+          "required": false,
+          "parent": 71,
+          "calculated": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][126]",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "type": "hidden",
+          "label": "",
+          "required": false,
+          "parent": 71,
+          "inputs": [
+            {
+              "name": "wpforms[fields][70]",
+              "type": "hidden",
+              "value": "1490"
+            }
+          ]
+        },
+        {
+          "id": 130,
+          "type": "checkbox",
+          "label": "Vrei sa adaugi comentarii / sugestii / informatii ?",
+          "required": false,
+          "options": [
+            "DA"
+          ]
+        },
+        {
+          "id": 132,
+          "type": "layout",
+          "label": "",
+          "required": false,
+          "conditional": true
+        },
+        {
+          "id": 131,
+          "type": "textarea",
+          "label": "Adauga comentarii / sugestii / informatii",
+          "required": false,
+          "parent": 132,
+          "conditional": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][131]",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 25,
+          "type": "signature",
+          "label": "SEMNĂTURA",
+          "required": true,
+          "parent": 99,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][25]",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "submit": {
+        "text": "ÎNSCRIERE",
+        "altText": "procesare..."
+      },
+      "id": "wpforms-547",
+      "usedOn": [
+        "/cornering-experience/",
+        "/formular-inscriere-cornering-experience/"
+      ]
+    },
+    {
+      "fields": [
+        {
+          "id": 1,
+          "type": "name",
+          "label": "NUME",
+          "required": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][1][first]",
+              "type": "text",
+              "placeholder": "PRENUME *",
+              "required": true
+            },
+            {
+              "name": "wpforms[fields][1][last]",
+              "type": "text",
+              "placeholder": "NUME *",
+              "required": true
+            }
+          ],
+          "sublabels": [
+            "First",
+            "Last"
+          ]
+        },
+        {
+          "id": 2,
+          "type": "email",
+          "label": "EMAIL",
+          "required": true,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][2]",
+              "type": "email",
+              "placeholder": "E-MAIL *",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "type": "gdpr-checkbox",
+          "label": "ACORD GDPR",
+          "required": true,
+          "labelHidden": true,
+          "options": [
+            "Sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE / RIDEX şi am luat cunoștință de dispozițiile Notei de Informare, așa cum este specificat în Termeni și Condiții."
+          ]
+        }
+      ],
+      "submit": {
+        "text": "MĂ ABONEZ",
+        "altText": "procesare..."
+      },
+      "id": "wpforms-365",
+      "usedOn": [
+        "/news/",
+        "/abonare/"
+      ]
+    },
+    {
+      "fields": [
+        {
+          "id": 4,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 1,
+          "type": "name",
+          "label": "NUME ȘI PRENUME",
+          "required": true,
+          "parent": 4,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][1]",
+              "type": "text",
+              "placeholder": "NUME ȘI PRENUME",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "type": "email",
+          "label": "E-MAIL",
+          "required": true,
+          "parent": 4,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][2]",
+              "type": "email",
+              "placeholder": "E-MAIL",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "type": "layout",
+          "label": "",
+          "required": false
+        },
+        {
+          "id": 3,
+          "type": "textarea",
+          "label": "MESAJ",
+          "required": true,
+          "parent": 6,
+          "labelHidden": true,
+          "inputs": [
+            {
+              "name": "wpforms[fields][3]",
+              "type": "textarea",
+              "placeholder": "MESAJ...",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "submit": {
+        "text": "TRIMITE",
+        "altText": "se trimite..."
+      },
+      "id": "wpforms-262",
+      "usedOn": [
+        "/contact/"
+      ]
+    }
+  ],
+  "newsletter": {
+    "title": "Abonare la RideX Newsletter",
+    "texts": [
+      "Abonarea nu s-a putut procesa. Te rugăm să încerci din nou.",
+      "Îți mulțumim pentru abonare. De acum vei fi la curent cu toate informațiile despre activitatea noastră.",
+      "Sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE / RIDEX şi am luat cunoștință de dispozițiile Notei de Informare, așa cum este specificat în",
+      "Termeni și Condiții",
+      ".",
+      "MĂ ABONEZ"
+    ],
+    "fields": [
+      {
+        "name": "FIRSTNAME",
+        "type": "text",
+        "placeholder": "PRENUMELE",
+        "required": true
+      },
+      {
+        "name": "LASTNAME",
+        "type": "text",
+        "placeholder": "NUMELE DE FAMILIE",
+        "required": true
+      },
+      {
+        "name": "EMAIL",
+        "type": "text",
+        "placeholder": "EMAIL",
+        "required": true
+      },
+      {
+        "name": "OPT_IN",
+        "type": "checkbox",
+        "required": true
+      }
+    ],
+    "submit": "MĂ ABONEZ"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "hero": [
+    {
+      "title": "Bine ai venit la RideX",
+      "subtitle": "motociclism la un alt nivel",
+      "image": "/media/2025/01/img21.jpeg"
+    },
+    {
+      "title": "RideX Training",
+      "subtitle": "descoperă modulele noastre de training",
+      "image": "/media/2025/01/DSC_5694.jpg"
+    },
+    {
+      "title": "RideX Tours",
+      "subtitle": "descoperă lumea împreună cu noi",
+      "image": null
+    },
+    {
+      "title": "RideX Fun",
+      "subtitle": "urmărește aventura",
+      "image": null
+    }
+  ],
+  "heroImages": [
+    "/media/2025/04/offroad-camp-head1.jpg",
+    "/media/2025/01/img21.jpeg",
+    "/media/2025/01/DSC_5694.jpg",
+    "/media/2025/09/BMWMotorrad-on-road-tour-guide-white.png",
+    "/media/2025/09/BMWMotorrad-off-road-instructor-white.png",
+    "/media/2025/09/BMWMotorrad-safety-instructor-white.png"
+  ],
+  "stats": [
+    {
+      "value": "10",
+      "label": "ani de experiență"
+    },
+    {
+      "value": "1500+",
+      "label": "cursanți"
+    },
+    {
+      "value": "6",
+      "label": "instructori calificați"
+    }
+  ],
+  "badges": [
+    {
+      "src": "/media/2025/09/BMWMotorrad-on-road-tour-guide-white.png",
+      "alt": ""
+    },
+    {
+      "src": "/media/2025/09/BMWMotorrad-off-road-instructor-white.png",
+      "alt": ""
+    },
+    {
+      "src": "/media/2025/09/BMWMotorrad-safety-instructor-white.png",
+      "alt": ""
+    }
+  ],
+  "body": "content/pages/home.md"
+}

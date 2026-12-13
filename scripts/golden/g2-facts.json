@@ -1,0 +1,1989 @@
+{
+  "note": "Facts of every old ridex.ro page, frozen from the live site by g2-parity.mjs --extract. The new site must show each one on the page at \"new\".",
+  "source": "https://www.ridex.ro",
+  "extracted": "2026-12-13",
+  "pages": [
+    {
+      "old": "/",
+      "new": "/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "RideX • cursuri moto off-road și on-road, tururi moto"
+        },
+        {
+          "kind": "title",
+          "value": "Bine ai venit la RideX"
+        },
+        {
+          "kind": "article",
+          "value": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător"
+        },
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "article",
+          "value": "In sfarsit, un inceput! Primul articol pe RideX.ro"
+        },
+        {
+          "kind": "article",
+          "value": "Pe scurt, ce vreau sa fie RideX?"
+        },
+        {
+          "kind": "article",
+          "value": "Simplu ca A-B-C-D"
+        },
+        {
+          "kind": "price",
+          "value": "1.950 RON"
+        },
+        {
+          "kind": "price",
+          "value": "1.490 RON"
+        },
+        {
+          "kind": "price",
+          "value": "2.450 RON"
+        },
+        {
+          "kind": "price",
+          "value": "5.950 RON"
+        },
+        {
+          "kind": "date",
+          "value": "29 - 31 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "26 - 28 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "19 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "2 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "9 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "30 Iunie"
+        },
+        {
+          "kind": "places",
+          "value": "15 locuri"
+        },
+        {
+          "kind": "places",
+          "value": "20 locuri"
+        },
+        {
+          "kind": "person",
+          "value": "Matei Albulescu"
+        },
+        {
+          "kind": "person",
+          "value": "Sanyi Kovacs"
+        },
+        {
+          "kind": "person",
+          "value": "Ștefan Tomiță"
+        },
+        {
+          "kind": "person",
+          "value": "Ovidiu Morar"
+        },
+        {
+          "kind": "person",
+          "value": "Andrei Dicu"
+        },
+        {
+          "kind": "person",
+          "value": "Flaviu Olinca"
+        },
+        {
+          "kind": "video",
+          "value": "6c48NjlyVaE"
+        },
+        {
+          "kind": "video",
+          "value": "oIFy0Whar9s"
+        },
+        {
+          "kind": "video",
+          "value": "bzKvL-n_2Bo"
+        },
+        {
+          "kind": "video",
+          "value": "IrxjlIrZRCo"
+        },
+        {
+          "kind": "video",
+          "value": "YNPlJ9D-YnU"
+        },
+        {
+          "kind": "video",
+          "value": "5DizOfDTSjE"
+        },
+        {
+          "kind": "video",
+          "value": "rAeD6Xkpn58"
+        },
+        {
+          "kind": "video",
+          "value": "JQyDzBvdkDI"
+        },
+        {
+          "kind": "video",
+          "value": "4bbR2046j_Y"
+        },
+        {
+          "kind": "video",
+          "value": "lsbLlEB0rDE"
+        },
+        {
+          "kind": "video",
+          "value": "wd5O7wOGkKs"
+        },
+        {
+          "kind": "video",
+          "value": "pgY2OmtkVPo"
+        },
+        {
+          "kind": "video",
+          "value": "jb8irYnqxSg"
+        },
+        {
+          "kind": "video",
+          "value": "9OMgJyR1lvE"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Off-Road Training: episodul 1 - Setarea motocicletei"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Off-Road Training: episodul 2 - Pozitia pe motocicleta"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Off-Road Training: episodul 3 - Controlul ambreiajului"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Off-Road Training: episodul 5 - Urcări si coborâri"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Off-Road Training: episodul 6 - Întoarceri"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Off-Road Training: episodul 7 - Mersul prin șleauri"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Off-Road Training: episodul 8 - Întoarcerea în pantă"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Off-Road Training: episodul 9 - Frânarea de urgență"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Street Experience Episodul 1"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Street Experience Episodul 2 - Mersul Incet In Linie Dreapta"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Street Experience Episodul 3 - Slalom"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Street Experience Episodul 4 - Cercul"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Street Experience Episodul 5 - Intersectia"
+        },
+        {
+          "kind": "video-title",
+          "value": "RideX Street Experience Episodul 6 - Intoarcerea 180 de grade"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/off-road-camp/",
+      "new": "/off-road-camp/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "Cursuri moto off-road • RideX Off-Road Camp"
+        },
+        {
+          "kind": "price",
+          "value": "1.950 RON"
+        },
+        {
+          "kind": "date",
+          "value": "29 - 31 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "26 - 28 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "3 - 5 Iulie"
+        },
+        {
+          "kind": "places",
+          "value": "15 locuri"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "LOCALITATE"
+        },
+        {
+          "kind": "field",
+          "value": "STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "NUMĂR STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "COD POȘTAL"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "TELEFON MOBIL"
+        },
+        {
+          "kind": "field",
+          "value": "MODULE DE TRAINING"
+        },
+        {
+          "kind": "field",
+          "value": "DATA MODUL BASIC"
+        },
+        {
+          "kind": "field",
+          "value": "29 - 31 Mai"
+        },
+        {
+          "kind": "field",
+          "value": "26 - 28 Iunie"
+        },
+        {
+          "kind": "field",
+          "value": "DATA MODUL ADVANCED"
+        },
+        {
+          "kind": "field",
+          "value": "3 - 5 Iulie"
+        },
+        {
+          "kind": "field",
+          "value": "FACTURARE PJ"
+        },
+        {
+          "kind": "field",
+          "value": "DA"
+        },
+        {
+          "kind": "field",
+          "value": "DENUMIRE FIRMĂ"
+        },
+        {
+          "kind": "field",
+          "value": "CUI"
+        },
+        {
+          "kind": "field",
+          "value": "MODELUL"
+        },
+        {
+          "kind": "field",
+          "value": "ANUL FABRICAȚIEI"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+        },
+        {
+          "kind": "field",
+          "value": "ACORD MARKETING"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+        },
+        {
+          "kind": "field",
+          "value": "VOUCHER"
+        },
+        {
+          "kind": "field",
+          "value": "PREȚ FINAL CU TVA"
+        },
+        {
+          "kind": "field",
+          "value": "Vrei sa adaugi comentarii / sugestii / informatii ?"
+        },
+        {
+          "kind": "field",
+          "value": "Adauga comentarii / sugestii / informatii"
+        },
+        {
+          "kind": "field",
+          "value": "SEMNĂTURA"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/classic-tour/",
+      "new": "/classic-tour/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "RideX Classic Tour • O călătorie de 4 zile pe două roți."
+        },
+        {
+          "kind": "price",
+          "value": "1.990 RON"
+        },
+        {
+          "kind": "price",
+          "value": "2.450 RON"
+        },
+        {
+          "kind": "date",
+          "value": "8 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "9 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "10 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "11 Mai"
+        },
+        {
+          "kind": "places",
+          "value": "20 locuri"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "LOCALITATE"
+        },
+        {
+          "kind": "field",
+          "value": "STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "NUMĂR STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "COD POȘTAL"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "TELEFON MOBIL"
+        },
+        {
+          "kind": "field",
+          "value": "TURUL"
+        },
+        {
+          "kind": "field",
+          "value": "DATA TUR"
+        },
+        {
+          "kind": "field",
+          "value": "Mai 8 - 11 [ LOCURI EPUIZATE ]"
+        },
+        {
+          "kind": "field",
+          "value": "CAMERĂ"
+        },
+        {
+          "kind": "field",
+          "value": "Cameră Dublă - 1.990 RON"
+        },
+        {
+          "kind": "field",
+          "value": "Cameră Single - 2.450 RON"
+        },
+        {
+          "kind": "field",
+          "value": "FACTURARE PJ"
+        },
+        {
+          "kind": "field",
+          "value": "DA"
+        },
+        {
+          "kind": "field",
+          "value": "DENUMIRE FIRMĂ"
+        },
+        {
+          "kind": "field",
+          "value": "CUI"
+        },
+        {
+          "kind": "field",
+          "value": "MODELUL"
+        },
+        {
+          "kind": "field",
+          "value": "ANUL FABRICAȚIEI"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+        },
+        {
+          "kind": "field",
+          "value": "ACORD MARKETING"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+        },
+        {
+          "kind": "field",
+          "value": "VOUCHER"
+        },
+        {
+          "kind": "field",
+          "value": "PREȚ FINAL CU TVA"
+        },
+        {
+          "kind": "field",
+          "value": "SEMNĂTURA"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/ridex-transylvania-tour/",
+      "new": "/ridex-transylvania-tour/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "RideX Transylvania Tour • RideX TT"
+        },
+        {
+          "kind": "price",
+          "value": "5.950 RON"
+        },
+        {
+          "kind": "places",
+          "value": "1 loc"
+        },
+        {
+          "kind": "places",
+          "value": "20 locuri"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "LOCALITATE"
+        },
+        {
+          "kind": "field",
+          "value": "STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "NUMĂR STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "COD POȘTAL"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "TELEFON MOBIL"
+        },
+        {
+          "kind": "field",
+          "value": "TURUL"
+        },
+        {
+          "kind": "field",
+          "value": "DATA TUR"
+        },
+        {
+          "kind": "field",
+          "value": "Septembrie 22 - 28 [ LOCURI EPUIZATE ]"
+        },
+        {
+          "kind": "field",
+          "value": "FACTURARE PJ"
+        },
+        {
+          "kind": "field",
+          "value": "DA"
+        },
+        {
+          "kind": "field",
+          "value": "DENUMIRE FIRMĂ"
+        },
+        {
+          "kind": "field",
+          "value": "CUI"
+        },
+        {
+          "kind": "field",
+          "value": "MODELUL"
+        },
+        {
+          "kind": "field",
+          "value": "ANUL FABRICAȚIEI"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+        },
+        {
+          "kind": "field",
+          "value": "ACORD MARKETING"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+        },
+        {
+          "kind": "field",
+          "value": "VOUCHER"
+        },
+        {
+          "kind": "field",
+          "value": "PREȚ FINAL CU TVA"
+        },
+        {
+          "kind": "field",
+          "value": "SEMNĂTURA"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/cornering-experience/",
+      "new": "/cornering-experience/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "Cursuri moto on-road • RideX Cornering Experience"
+        },
+        {
+          "kind": "price",
+          "value": "1.490 RON"
+        },
+        {
+          "kind": "date",
+          "value": "19 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "2 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "9 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "30 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "6 Mai"
+        },
+        {
+          "kind": "places",
+          "value": "20 locuri"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "LOCALITATE"
+        },
+        {
+          "kind": "field",
+          "value": "STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "NUMĂR STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "COD POȘTAL"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "TELEFON MOBIL"
+        },
+        {
+          "kind": "field",
+          "value": "MODULE DE TRAINING"
+        },
+        {
+          "kind": "field",
+          "value": "DATA MODUL"
+        },
+        {
+          "kind": "field",
+          "value": "6 Mai (Exclusiv pentru clientii Indian Motorcycles)"
+        },
+        {
+          "kind": "field",
+          "value": "19 Mai (Exclusiv pentru clientii Mototehnica)"
+        },
+        {
+          "kind": "field",
+          "value": "2 Iunie"
+        },
+        {
+          "kind": "field",
+          "value": "9 Iunie"
+        },
+        {
+          "kind": "field",
+          "value": "30 Iunie"
+        },
+        {
+          "kind": "field",
+          "value": "FACTURARE PJ"
+        },
+        {
+          "kind": "field",
+          "value": "DA"
+        },
+        {
+          "kind": "field",
+          "value": "DENUMIRE FIRMĂ"
+        },
+        {
+          "kind": "field",
+          "value": "CUI"
+        },
+        {
+          "kind": "field",
+          "value": "MODELUL"
+        },
+        {
+          "kind": "field",
+          "value": "ANUL FABRICAȚIEI"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+        },
+        {
+          "kind": "field",
+          "value": "ACORD MARKETING"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+        },
+        {
+          "kind": "field",
+          "value": "VOUCHER"
+        },
+        {
+          "kind": "field",
+          "value": "PREȚ FINAL CU TVA"
+        },
+        {
+          "kind": "field",
+          "value": "Vrei sa adaugi comentarii / sugestii / informatii ?"
+        },
+        {
+          "kind": "field",
+          "value": "Adauga comentarii / sugestii / informatii"
+        },
+        {
+          "kind": "field",
+          "value": "SEMNĂTURA"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/news/",
+      "new": "/news/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "RideX • Motorcycle Riding Experience • Blog"
+        },
+        {
+          "kind": "article",
+          "value": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător"
+        },
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "article",
+          "value": "In sfarsit, un inceput! Primul articol pe RideX.ro"
+        },
+        {
+          "kind": "article",
+          "value": "Pe scurt, ce vreau sa fie RideX?"
+        },
+        {
+          "kind": "article",
+          "value": "Simplu ca A-B-C-D"
+        },
+        {
+          "kind": "field",
+          "value": "NUME"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE / RIDEX şi am luat cunoștință de dispozițiile Notei de Informare, așa cum este specificat în Termeni și Condiții ."
+        }
+      ]
+    },
+    {
+      "old": "/contact/",
+      "new": "/contact/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "RideX • Motorcycle Riding Experience"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "RO32761921"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "NUME ȘI PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "MESAJ"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/abonare-brevo-build/",
+      "new": "/abonare/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/gdpr/",
+      "new": "/gdpr/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "GDPR"
+        },
+        {
+          "kind": "email",
+          "value": "matei.albulescu@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        }
+      ]
+    },
+    {
+      "old": "/termeni-si-conditii/",
+      "new": "/termeni-si-conditii/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "TERMENI ȘI CONDIȚII"
+        },
+        {
+          "kind": "email",
+          "value": "matei.albulescu@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        }
+      ]
+    },
+    {
+      "old": "/formular-inscriere-classic-tour/",
+      "new": "/formular-inscriere-classic-tour/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "FORMULAR ÎNSCRIERE CLASSIC TOUR"
+        },
+        {
+          "kind": "price",
+          "value": "1.990 RON"
+        },
+        {
+          "kind": "price",
+          "value": "2.450 RON"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "LOCALITATE"
+        },
+        {
+          "kind": "field",
+          "value": "STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "NUMĂR STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "COD POȘTAL"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "TELEFON MOBIL"
+        },
+        {
+          "kind": "field",
+          "value": "TURUL"
+        },
+        {
+          "kind": "field",
+          "value": "DATA TUR"
+        },
+        {
+          "kind": "field",
+          "value": "Mai 8 - 11 [ LOCURI EPUIZATE ]"
+        },
+        {
+          "kind": "field",
+          "value": "CAMERĂ"
+        },
+        {
+          "kind": "field",
+          "value": "Cameră Dublă - 1.990 RON"
+        },
+        {
+          "kind": "field",
+          "value": "Cameră Single - 2.450 RON"
+        },
+        {
+          "kind": "field",
+          "value": "FACTURARE PJ"
+        },
+        {
+          "kind": "field",
+          "value": "DA"
+        },
+        {
+          "kind": "field",
+          "value": "DENUMIRE FIRMĂ"
+        },
+        {
+          "kind": "field",
+          "value": "CUI"
+        },
+        {
+          "kind": "field",
+          "value": "MODELUL"
+        },
+        {
+          "kind": "field",
+          "value": "ANUL FABRICAȚIEI"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+        },
+        {
+          "kind": "field",
+          "value": "ACORD MARKETING"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+        },
+        {
+          "kind": "field",
+          "value": "VOUCHER"
+        },
+        {
+          "kind": "field",
+          "value": "PREȚ FINAL CU TVA"
+        },
+        {
+          "kind": "field",
+          "value": "SEMNĂTURA"
+        }
+      ]
+    },
+    {
+      "old": "/formular-inscriere-transilvania-tour/",
+      "new": "/formular-inscriere-transilvania-tour/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "FORMULAR ÎNSCRIERE TRANSILVANIA TOUR"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "LOCALITATE"
+        },
+        {
+          "kind": "field",
+          "value": "STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "NUMĂR STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "COD POȘTAL"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "TELEFON MOBIL"
+        },
+        {
+          "kind": "field",
+          "value": "TURUL"
+        },
+        {
+          "kind": "field",
+          "value": "DATA TUR"
+        },
+        {
+          "kind": "field",
+          "value": "Septembrie 22 - 28 [ LOCURI EPUIZATE ]"
+        },
+        {
+          "kind": "field",
+          "value": "FACTURARE PJ"
+        },
+        {
+          "kind": "field",
+          "value": "DA"
+        },
+        {
+          "kind": "field",
+          "value": "DENUMIRE FIRMĂ"
+        },
+        {
+          "kind": "field",
+          "value": "CUI"
+        },
+        {
+          "kind": "field",
+          "value": "MODELUL"
+        },
+        {
+          "kind": "field",
+          "value": "ANUL FABRICAȚIEI"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+        },
+        {
+          "kind": "field",
+          "value": "ACORD MARKETING"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+        },
+        {
+          "kind": "field",
+          "value": "VOUCHER"
+        },
+        {
+          "kind": "field",
+          "value": "PREȚ FINAL CU TVA"
+        },
+        {
+          "kind": "field",
+          "value": "SEMNĂTURA"
+        }
+      ]
+    },
+    {
+      "old": "/formular-inscriere-cornering-experience/",
+      "new": "/formular-inscriere-cornering-experience/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "FORMULAR ÎNSCRIERE CORNERING EXPERIENCE"
+        },
+        {
+          "kind": "date",
+          "value": "6 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "19 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "2 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "9 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "30 Iunie"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "LOCALITATE"
+        },
+        {
+          "kind": "field",
+          "value": "STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "NUMĂR STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "COD POȘTAL"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "TELEFON MOBIL"
+        },
+        {
+          "kind": "field",
+          "value": "MODULE DE TRAINING"
+        },
+        {
+          "kind": "field",
+          "value": "DATA MODUL"
+        },
+        {
+          "kind": "field",
+          "value": "6 Mai (Exclusiv pentru clientii Indian Motorcycles)"
+        },
+        {
+          "kind": "field",
+          "value": "19 Mai (Exclusiv pentru clientii Mototehnica)"
+        },
+        {
+          "kind": "field",
+          "value": "2 Iunie"
+        },
+        {
+          "kind": "field",
+          "value": "9 Iunie"
+        },
+        {
+          "kind": "field",
+          "value": "30 Iunie"
+        },
+        {
+          "kind": "field",
+          "value": "FACTURARE PJ"
+        },
+        {
+          "kind": "field",
+          "value": "DA"
+        },
+        {
+          "kind": "field",
+          "value": "DENUMIRE FIRMĂ"
+        },
+        {
+          "kind": "field",
+          "value": "CUI"
+        },
+        {
+          "kind": "field",
+          "value": "MODELUL"
+        },
+        {
+          "kind": "field",
+          "value": "ANUL FABRICAȚIEI"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+        },
+        {
+          "kind": "field",
+          "value": "ACORD MARKETING"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+        },
+        {
+          "kind": "field",
+          "value": "VOUCHER"
+        },
+        {
+          "kind": "field",
+          "value": "PREȚ FINAL CU TVA"
+        },
+        {
+          "kind": "field",
+          "value": "Vrei sa adaugi comentarii / sugestii / informatii ?"
+        },
+        {
+          "kind": "field",
+          "value": "Adauga comentarii / sugestii / informatii"
+        },
+        {
+          "kind": "field",
+          "value": "SEMNĂTURA"
+        }
+      ]
+    },
+    {
+      "old": "/formular-inscriere-off-road-camp/",
+      "new": "/formular-inscriere-off-road-camp/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "FORMULAR ÎNSCRIERE OFF-ROAD CAMP"
+        },
+        {
+          "kind": "date",
+          "value": "29 - 31 Mai"
+        },
+        {
+          "kind": "date",
+          "value": "26 - 28 Iunie"
+        },
+        {
+          "kind": "date",
+          "value": "3 - 5 Iulie"
+        },
+        {
+          "kind": "email",
+          "value": "office@ridex.ro"
+        },
+        {
+          "kind": "company",
+          "value": "J23/486/2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUME"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "LOCALITATE"
+        },
+        {
+          "kind": "field",
+          "value": "STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "NUMĂR STRADĂ"
+        },
+        {
+          "kind": "field",
+          "value": "COD POȘTAL"
+        },
+        {
+          "kind": "field",
+          "value": "E-MAIL"
+        },
+        {
+          "kind": "field",
+          "value": "TELEFON MOBIL"
+        },
+        {
+          "kind": "field",
+          "value": "MODULE DE TRAINING"
+        },
+        {
+          "kind": "field",
+          "value": "DATA MODUL BASIC"
+        },
+        {
+          "kind": "field",
+          "value": "29 - 31 Mai"
+        },
+        {
+          "kind": "field",
+          "value": "26 - 28 Iunie"
+        },
+        {
+          "kind": "field",
+          "value": "DATA MODUL ADVANCED"
+        },
+        {
+          "kind": "field",
+          "value": "3 - 5 Iulie"
+        },
+        {
+          "kind": "field",
+          "value": "FACTURARE PJ"
+        },
+        {
+          "kind": "field",
+          "value": "DA"
+        },
+        {
+          "kind": "field",
+          "value": "DENUMIRE FIRMĂ"
+        },
+        {
+          "kind": "field",
+          "value": "CUI"
+        },
+        {
+          "kind": "field",
+          "value": "MODELUL"
+        },
+        {
+          "kind": "field",
+          "value": "ANUL FABRICAȚIEI"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Declar că am luat cunoștință de dispozițiile Notei de Informare de mai sus cu privire la prelucrarea datelor mele cu caracter personal și sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE/RIDEX şi am luat cunoștință de dispozițiile prezentei Note de Informare cu privire la prelucrarea datelor mele cu caracter personal."
+        },
+        {
+          "kind": "field",
+          "value": "ACORD MARKETING"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu folosirea imaginii mele așa cum apare în materialele foto-video din cadrul Evenimentului, în scopuri de marketing și promovare."
+        },
+        {
+          "kind": "field",
+          "value": "VOUCHER"
+        },
+        {
+          "kind": "field",
+          "value": "PREȚ FINAL CU TVA"
+        },
+        {
+          "kind": "field",
+          "value": "Vrei sa adaugi comentarii / sugestii / informatii ?"
+        },
+        {
+          "kind": "field",
+          "value": "Adauga comentarii / sugestii / informatii"
+        },
+        {
+          "kind": "field",
+          "value": "SEMNĂTURA"
+        }
+      ]
+    },
+    {
+      "old": "/confirmare-abonare-newsletter/",
+      "new": "/confirmare-abonare-newsletter/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "Confirmare Abonare Newsletter"
+        }
+      ]
+    },
+    {
+      "old": "/abonare/",
+      "new": "/abonare/",
+      "kind": "page",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "Abonare la RideX Newsletter"
+        },
+        {
+          "kind": "field",
+          "value": "NUME"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        },
+        {
+          "kind": "field",
+          "value": "ACORD GDPR"
+        },
+        {
+          "kind": "field",
+          "value": "Sunt de acord cu prelucrarea datelor mele de contact în scop de informare cu privire la produsele și serviciile RED GARAGE / RIDEX şi am luat cunoștință de dispozițiile Notei de Informare, așa cum este specificat în Termeni și Condiții ."
+        }
+      ]
+    },
+    {
+      "old": "/doar-trei-lucruri-si-un-pic-de-distractie/",
+      "new": "/doar-trei-lucruri-si-un-pic-de-distractie/",
+      "kind": "post",
+      "facts": [
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "date",
+          "value": "31/03/2025",
+          "alts": [
+            "2025-03-31",
+            "31 martie 2025",
+            "31.03.2025"
+          ]
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator/",
+      "new": "/motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator/",
+      "kind": "post",
+      "facts": [
+        {
+          "kind": "article",
+          "value": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător"
+        },
+        {
+          "kind": "date",
+          "value": "31/03/2025",
+          "alts": [
+            "2025-03-31",
+            "31 martie 2025",
+            "31.03.2025"
+          ]
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/simplu-ca-a-b-c-d/",
+      "new": "/simplu-ca-a-b-c-d/",
+      "kind": "post",
+      "facts": [
+        {
+          "kind": "article",
+          "value": "Simplu ca A-B-C-D"
+        },
+        {
+          "kind": "date",
+          "value": "05/02/2025",
+          "alts": [
+            "2025-02-05",
+            "5 februarie 2025",
+            "05.02.2025"
+          ]
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/pe-scurt-ce-vreau-sa-fie-ridex/",
+      "new": "/pe-scurt-ce-vreau-sa-fie-ridex/",
+      "kind": "post",
+      "facts": [
+        {
+          "kind": "article",
+          "value": "Pe scurt, ce vreau sa fie RideX?"
+        },
+        {
+          "kind": "date",
+          "value": "19/02/2025",
+          "alts": [
+            "2025-02-19",
+            "19 februarie 2025",
+            "19.02.2025"
+          ]
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/in-sfarsit-un-inceput-primul-articol-pe-ridex-ro/",
+      "new": "/in-sfarsit-un-inceput-primul-articol-pe-ridex-ro/",
+      "kind": "post",
+      "facts": [
+        {
+          "kind": "article",
+          "value": "In sfarsit, un inceput! Primul articol pe RideX.ro"
+        },
+        {
+          "kind": "date",
+          "value": "27/03/2025",
+          "alts": [
+            "2025-03-27",
+            "27 martie 2025",
+            "27.03.2025"
+          ]
+        },
+        {
+          "kind": "date",
+          "value": "26 martie 2015"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/generale/",
+      "new": "/generale/",
+      "kind": "category",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "GENERALE"
+        },
+        {
+          "kind": "article",
+          "value": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător"
+        },
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "article",
+          "value": "In sfarsit, un inceput! Primul articol pe RideX.ro"
+        },
+        {
+          "kind": "article",
+          "value": "Pe scurt, ce vreau sa fie RideX?"
+        },
+        {
+          "kind": "article",
+          "value": "Simplu ca A-B-C-D"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/cursuri/",
+      "new": "/cursuri/",
+      "kind": "category",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "CURSURI"
+        },
+        {
+          "kind": "article",
+          "value": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător"
+        },
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "article",
+          "value": "In sfarsit, un inceput! Primul articol pe RideX.ro"
+        },
+        {
+          "kind": "article",
+          "value": "Pe scurt, ce vreau sa fie RideX?"
+        },
+        {
+          "kind": "article",
+          "value": "Simplu ca A-B-C-D"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/tururi/",
+      "new": "/tururi/",
+      "kind": "category",
+      "facts": [
+        {
+          "kind": "title",
+          "value": "TURURI"
+        },
+        {
+          "kind": "article",
+          "value": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător"
+        },
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "article",
+          "value": "In sfarsit, un inceput! Primul articol pe RideX.ro"
+        },
+        {
+          "kind": "article",
+          "value": "Pe scurt, ce vreau sa fie RideX?"
+        },
+        {
+          "kind": "article",
+          "value": "Simplu ca A-B-C-D"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/tag/ridex-training/",
+      "new": "/news/",
+      "kind": "tag",
+      "facts": [
+        {
+          "kind": "article",
+          "value": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător"
+        },
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/tag/cursuri/",
+      "new": "/news/",
+      "kind": "tag",
+      "facts": [
+        {
+          "kind": "article",
+          "value": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător"
+        },
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    },
+    {
+      "old": "/tag/off-road-camp/",
+      "new": "/news/",
+      "kind": "tag",
+      "facts": [
+        {
+          "kind": "article",
+          "value": "Doar trei lucruri… și-un pic de distracție!"
+        },
+        {
+          "kind": "field",
+          "value": "PRENUMELE"
+        },
+        {
+          "kind": "field",
+          "value": "NUMELE DE FAMILIE"
+        },
+        {
+          "kind": "field",
+          "value": "EMAIL"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "slug": "off-road-camp",
+    "title": "RideX Off-Road Camp",
+    "path": "/off-road-camp/",
+    "summary": "RideX Off-Road Camp este un melanj între un modul standard de training și o aventură pe meleaguri frumoase. Câteva zile de învățare, practică în teren și camaraderie.",
+    "duration": "3 zile de training si expediție",
+    "prices": [
+      "1.950 RON"
+    ],
+    "places": [
+      "max 15 locuri"
+    ],
+    "availability": null,
+    "calendar": [
+      "Level 1",
+      "29 - 31 Mai",
+      "26 - 28 Iunie",
+      "Level 2",
+      "în curând"
+    ],
+    "dates": [
+      "29 - 31 Mai",
+      "26 - 28 Iunie"
+    ],
+    "location": "Zărnești, Jud. Brașov",
+    "formId": "wpforms-537",
+    "formChoices": {
+      "MODULE DE TRAINING": [
+        "Off-Road Camp 2026 Level 1 (Basic)"
+      ],
+      "DATA MODUL BASIC": [
+        "29 - 31 Mai",
+        "26 - 28 Iunie"
+      ],
+      "DATA MODUL ADVANCED": [
+        "3 - 5 Iulie"
+      ]
+    },
+    "group": "CURSURI",
+    "signupPage": "/formular-inscriere-off-road-camp/"
+  },
+  {
+    "slug": "classic-tour",
+    "title": "RideX Classic Tour",
+    "path": "/classic-tour/",
+    "summary": "RideX Classic Tour propune o călătorie în care fiecare participant poate savura relaxat peisajele în ritmul propriu. Patru zile de stat pe motor, de peisaje superbe, de seri pline de povestiri, înconjurat de oameni care împart cu tine aceeași pasiune pentru motociclism și aventură. Patru zile care merită parcurse până la ultimul kilometru de traseu.",
+    "duration": "4 zile de drumuri frumoase",
+    "prices": [
+      "1.990 RON / cameră single",
+      "2.450 RON / cameră dublă"
+    ],
+    "places": [
+      "MAX 20 locuri"
+    ],
+    "availability": null,
+    "calendar": [
+      "in curind"
+    ],
+    "dates": [
+      "8 Mai",
+      "9 Mai",
+      "10 Mai",
+      "11 Mai"
+    ],
+    "location": null,
+    "formId": "wpforms-557",
+    "formChoices": {
+      "TURUL": [
+        "Classic Tour 2025"
+      ],
+      "DATA TUR": [
+        "Mai 8 - 11 [ LOCURI EPUIZATE ]"
+      ],
+      "CAMERĂ": [
+        "Cameră Dublă - 1.990 RON",
+        "Cameră Single - 2.450 RON"
+      ]
+    },
+    "group": "TURURI",
+    "signupPage": "/formular-inscriere-classic-tour/"
+  },
+  {
+    "slug": "ridex-transylvania-tour",
+    "title": "RideX Transylvania Tour",
+    "path": "/ridex-transylvania-tour/",
+    "summary": "RideX Transylvania Tour este un tur moto preponderent off-road (peste 50%) de dificultate medie dedicat posesorilor de motociclete Adventure. Etapele zilnice sunt de 300 – 400 km. Nu sunt trasee dificile dar necesită concentrare și cunoștințe de bază privind mersul în off-road. Pentru a parcurge cât mai ușor traseele RideX TT vă recomandăm cursurile RideX Off-Road Camp .",
+    "duration": "5 zile prin munții carpați",
+    "prices": [
+      "5.950 RON"
+    ],
+    "places": [
+      "MAX 20 locuri"
+    ],
+    "availability": "1 loc",
+    "calendar": [
+      "in curind"
+    ],
+    "dates": [],
+    "location": null,
+    "formId": "wpforms-550",
+    "formChoices": {
+      "TURUL": [
+        "Transilvania Tour 2025"
+      ],
+      "DATA TUR": [
+        "Septembrie 22 - 28 [ LOCURI EPUIZATE ]"
+      ]
+    },
+    "group": "TURURI",
+    "signupPage": "/formular-inscriere-transilvania-tour/"
+  },
+  {
+    "slug": "cornering-experience",
+    "title": "RideX Cornering Experience",
+    "path": "/cornering-experience/",
+    "summary": "RideX Cornering Experience te ajută să înțelegi cum funcționează ciclistica motocicletei. La sfârșitul zilei vei fi mult mai încrezător, iar mersul pe viraje va fi mai plăcut și mai sigur.",
+    "duration": "Training de o zi, pe circuit",
+    "prices": [
+      "1.490 RON"
+    ],
+    "places": [
+      "MAX 20 locuri"
+    ],
+    "availability": null,
+    "calendar": [
+      "19 Mai",
+      "2 Iunie",
+      "9 Iunie",
+      "30 Iunie"
+    ],
+    "dates": [
+      "19 Mai",
+      "2 Iunie",
+      "9 Iunie",
+      "30 Iunie"
+    ],
+    "location": "Motor Park, Adâncata, Ialomița",
+    "formId": "wpforms-547",
+    "formChoices": {
+      "MODULE DE TRAINING": [
+        "Cornering Experience 2026"
+      ],
+      "DATA MODUL": [
+        "6 Mai (Exclusiv pentru clientii Indian Motorcycles)",
+        "19 Mai (Exclusiv pentru clientii Mototehnica)",
+        "2 Iunie",
+        "9 Iunie",
+        "30 Iunie"
+      ]
+    },
+    "group": "CURSURI",
+    "signupPage": "/formular-inscriere-cornering-experience/"
+  }
+]

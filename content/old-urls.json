@@ -1,0 +1,367 @@
+{
+  "base": "https://www.ridex.ro",
+  "note": "Every URL of the old site. new = intended path on the new site: when it equals old the new site must answer 200 there, else 301 from old to new.",
+  "urls": [
+    {
+      "old": "/",
+      "new": "/",
+      "expect": 200,
+      "kind": "page",
+      "title": "RideX • Motorcycle Riding Experience",
+      "wpId": 507,
+      "sources": [
+        "page-sitemap.xml",
+        "rest:pages"
+      ],
+      "file": "content/pages/home.md"
+    },
+    {
+      "old": "/off-road-camp/",
+      "new": "/off-road-camp/",
+      "expect": 200,
+      "kind": "page",
+      "title": "RideX Off-Road Camp",
+      "wpId": 531,
+      "sources": [
+        "page-sitemap.xml",
+        "rest:pages"
+      ],
+      "file": "content/pages/off-road-camp.md"
+    },
+    {
+      "old": "/classic-tour/",
+      "new": "/classic-tour/",
+      "expect": 200,
+      "kind": "page",
+      "title": "RideX Classic Tour",
+      "wpId": 560,
+      "sources": [
+        "page-sitemap.xml",
+        "rest:pages"
+      ],
+      "file": "content/pages/classic-tour.md"
+    },
+    {
+      "old": "/ridex-transylvania-tour/",
+      "new": "/ridex-transylvania-tour/",
+      "expect": 200,
+      "kind": "page",
+      "title": "RideX Transylvania Tour",
+      "wpId": 552,
+      "sources": [
+        "page-sitemap.xml",
+        "rest:pages"
+      ],
+      "file": "content/pages/ridex-transylvania-tour.md"
+    },
+    {
+      "old": "/cornering-experience/",
+      "new": "/cornering-experience/",
+      "expect": 200,
+      "kind": "page",
+      "title": "RideX Cornering Experience",
+      "wpId": 533,
+      "sources": [
+        "page-sitemap.xml",
+        "rest:pages"
+      ],
+      "file": "content/pages/cornering-experience.md"
+    },
+    {
+      "old": "/news/",
+      "new": "/news/",
+      "expect": 200,
+      "kind": "page",
+      "title": "News",
+      "wpId": 428,
+      "sources": [
+        "page-sitemap.xml",
+        "rest:pages",
+        "brief"
+      ],
+      "file": "content/pages/news.md"
+    },
+    {
+      "old": "/contact/",
+      "new": "/contact/",
+      "expect": 200,
+      "kind": "page",
+      "title": "Contact",
+      "wpId": 155,
+      "sources": [
+        "page-sitemap.xml",
+        "rest:pages"
+      ],
+      "file": "content/pages/contact.md"
+    },
+    {
+      "old": "/abonare-brevo-build/",
+      "new": "/abonare/",
+      "expect": 301,
+      "kind": "page",
+      "title": "Abonare Brevo Build",
+      "wpId": 581,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/abonare-brevo-build.md"
+    },
+    {
+      "old": "/gdpr/",
+      "new": "/gdpr/",
+      "expect": 200,
+      "kind": "page",
+      "title": "GDPR",
+      "wpId": 578,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/gdpr.md"
+    },
+    {
+      "old": "/termeni-si-conditii/",
+      "new": "/termeni-si-conditii/",
+      "expect": 200,
+      "kind": "page",
+      "title": "TERMENI ȘI CONDIȚII",
+      "wpId": 575,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/termeni-si-conditii.md"
+    },
+    {
+      "old": "/formular-inscriere-classic-tour/",
+      "new": "/formular-inscriere-classic-tour/",
+      "expect": 200,
+      "kind": "page",
+      "title": "FORMULAR ÎNSCRIERE CLASSIC TOUR",
+      "wpId": 558,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/formular-inscriere-classic-tour.md"
+    },
+    {
+      "old": "/formular-inscriere-transilvania-tour/",
+      "new": "/formular-inscriere-transilvania-tour/",
+      "expect": 200,
+      "kind": "page",
+      "title": "FORMULAR ÎNSCRIERE TRANSILVANIA TOUR",
+      "wpId": 554,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/formular-inscriere-transilvania-tour.md"
+    },
+    {
+      "old": "/formular-inscriere-cornering-experience/",
+      "new": "/formular-inscriere-cornering-experience/",
+      "expect": 200,
+      "kind": "page",
+      "title": "FORMULAR ÎNSCRIERE CORNERING EXPERIENCE",
+      "wpId": 549,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/formular-inscriere-cornering-experience.md"
+    },
+    {
+      "old": "/formular-inscriere-off-road-camp/",
+      "new": "/formular-inscriere-off-road-camp/",
+      "expect": 200,
+      "kind": "page",
+      "title": "FORMULAR ÎNSCRIERE OFF-ROAD CAMP",
+      "wpId": 539,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/formular-inscriere-off-road-camp.md"
+    },
+    {
+      "old": "/confirmare-abonare-newsletter/",
+      "new": "/confirmare-abonare-newsletter/",
+      "expect": 200,
+      "kind": "page",
+      "title": "Confirmare Abonare Newsletter",
+      "wpId": 217,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/confirmare-abonare-newsletter.md"
+    },
+    {
+      "old": "/abonare/",
+      "new": "/abonare/",
+      "expect": 200,
+      "kind": "page",
+      "title": "Abonare la RideX Newsletter",
+      "wpId": 167,
+      "sources": [
+        "rest:pages"
+      ],
+      "file": "content/pages/abonare.md"
+    },
+    {
+      "old": "/doar-trei-lucruri-si-un-pic-de-distractie/",
+      "new": "/doar-trei-lucruri-si-un-pic-de-distractie/",
+      "expect": 200,
+      "kind": "post",
+      "title": "Doar trei lucruri… și-un pic de distracție!",
+      "wpId": 395,
+      "sources": [
+        "post-sitemap.xml",
+        "rest:posts"
+      ],
+      "file": "content/posts/doar-trei-lucruri-si-un-pic-de-distractie.md"
+    },
+    {
+      "old": "/motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator/",
+      "new": "/motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator/",
+      "expect": 200,
+      "kind": "post",
+      "title": "Motociclist de weekend sau pilot de supersport? Riscurile de a rămâne la nivelul de începător",
+      "wpId": 396,
+      "sources": [
+        "post-sitemap.xml",
+        "rest:posts"
+      ],
+      "file": "content/posts/motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator.md"
+    },
+    {
+      "old": "/simplu-ca-a-b-c-d/",
+      "new": "/simplu-ca-a-b-c-d/",
+      "expect": 200,
+      "kind": "post",
+      "title": "Simplu ca A-B-C-D",
+      "wpId": 255,
+      "sources": [
+        "post-sitemap.xml",
+        "rest:posts"
+      ],
+      "file": "content/posts/simplu-ca-a-b-c-d.md"
+    },
+    {
+      "old": "/pe-scurt-ce-vreau-sa-fie-ridex/",
+      "new": "/pe-scurt-ce-vreau-sa-fie-ridex/",
+      "expect": 200,
+      "kind": "post",
+      "title": "Pe scurt, ce vreau sa fie RideX?",
+      "wpId": 271,
+      "sources": [
+        "post-sitemap.xml",
+        "rest:posts"
+      ],
+      "file": "content/posts/pe-scurt-ce-vreau-sa-fie-ridex.md"
+    },
+    {
+      "old": "/in-sfarsit-un-inceput-primul-articol-pe-ridex-ro/",
+      "new": "/in-sfarsit-un-inceput-primul-articol-pe-ridex-ro/",
+      "expect": 200,
+      "kind": "post",
+      "title": "In sfarsit, un inceput! Primul articol pe RideX.ro",
+      "wpId": 383,
+      "sources": [
+        "post-sitemap.xml",
+        "rest:posts"
+      ],
+      "file": "content/posts/in-sfarsit-un-inceput-primul-articol-pe-ridex-ro.md"
+    },
+    {
+      "old": "/generale/",
+      "new": "/generale/",
+      "expect": 200,
+      "kind": "category",
+      "title": "GENERALE",
+      "wpId": 1,
+      "sources": [
+        "category-sitemap.xml",
+        "rest:categories",
+        "brief"
+      ],
+      "file": "content/pages/category-generale.md"
+    },
+    {
+      "old": "/cursuri/",
+      "new": "/cursuri/",
+      "expect": 200,
+      "kind": "category",
+      "title": "CURSURI",
+      "wpId": 53,
+      "sources": [
+        "category-sitemap.xml",
+        "rest:categories",
+        "brief"
+      ],
+      "file": "content/pages/category-cursuri.md"
+    },
+    {
+      "old": "/tururi/",
+      "new": "/tururi/",
+      "expect": 200,
+      "kind": "category",
+      "title": "TURURI",
+      "wpId": 54,
+      "sources": [
+        "rest:categories"
+      ],
+      "file": "content/pages/category-tururi.md"
+    },
+    {
+      "old": "/tag/ridex-training/",
+      "new": "/news/",
+      "expect": 301,
+      "kind": "tag",
+      "title": "RideX Training",
+      "wpId": 50,
+      "sources": [
+        "rest:tags"
+      ],
+      "file": "content/pages/tag-ridex-training.md"
+    },
+    {
+      "old": "/tag/cursuri/",
+      "new": "/news/",
+      "expect": 301,
+      "kind": "tag",
+      "title": "Cursuri",
+      "wpId": 51,
+      "sources": [
+        "rest:tags"
+      ],
+      "file": "content/pages/tag-cursuri.md"
+    },
+    {
+      "old": "/tag/off-road-camp/",
+      "new": "/news/",
+      "expect": 301,
+      "kind": "tag",
+      "title": "Off-Road Camp",
+      "wpId": 52,
+      "sources": [
+        "rest:tags"
+      ],
+      "file": "content/pages/tag-off-road-camp.md"
+    }
+  ],
+  "notLive": [],
+  "brokenLinks": [
+    {
+      "path": "/off-road-camp-by-honda/",
+      "status": 404,
+      "linkedFrom": [
+        "/contact/"
+      ],
+      "contentLinksTo": "/off-road-camp/"
+    },
+    {
+      "path": "/transilvania-tour/",
+      "status": 404,
+      "linkedFrom": [
+        "/",
+        "/contact/"
+      ],
+      "contentLinksTo": "/ridex-transylvania-tour/"
+    }
+  ]
+}
