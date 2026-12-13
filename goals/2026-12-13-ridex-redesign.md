@@ -31,8 +31,8 @@ One command runs G2-G8: `npm run golden` (G1 is the user's pick, G9 needs the pr
 ## Stages
 | # | What | Golden asks | Files | Waits on | Status | Tokens |
 |---|---|---|---|---|---|---|
-| 1 | Looks: 3 directions as real HTML (hero + one course block, with motion), screenshots desktop + phone + motion frames; user picks | G1 | `looks/` only | none (runs beside 2) | building | |
-| 2 | Content import: every text, price, date, team member, image, video, article and form field from the WP REST API / pages into `content/`; old-URL map; the G2/G3 check scripts | G2 (data), G3 (map) | `content/`, `public/media/`, `scripts/import/`, `scripts/golden/` | none (runs beside 1) | building | |
+| 1 | Looks: 3 directions as real HTML (hero + one course block, with motion), screenshots desktop + phone + motion frames; user picks | G1 | `looks/` only | none (runs beside 2) | built (a45473f), waiting for the user's pick | |
+| 2 | Content import: every text, price, date, team member, image, video, article and form field from the WP REST API / pages into `content/`; old-URL map; the G2/G3 check scripts | G2 (data), G3 (map) | `content/`, `public/media/`, `scripts/import/`, `scripts/golden/` | none (runs beside 1) | done, merged (3268200): g2 442/442 facts on old site and content/, g3 27/27 old URLs 200, media 5.8 MB, Node v26.15.0 in ~/.local | |
 | 3 | Build the site in the picked look: all pages, phone first, forms to a local test inbox, redirects | G2, G3, G4 | `src/`, `package.json`, `astro.config.*`, `redirects` | 1, 2 | not started | |
 | 4 | SEO + AEO + GEO: meta, canonical, OG images, sitemap, robots (AI crawlers), JSON-LD on every page, FAQ blocks with direct answers, llms.txt / llms-full.txt | G5, G6, G7 | `src/components/seo/`, `src/layouts/` head, `public/robots.txt`, `public/llms*.txt`, `content/faq/` | 3 | not started | |
 | 5 | Motion + speed: hero motion, smooth scroll, scroll reveals, page transitions, micro-interactions; reduced motion; performance budget held | G8, G5 (perf stays) | `src/motion/`, `src/styles/`, component motion hooks | 4 | not started | |
@@ -73,8 +73,8 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | Name | Id | Job | Branch | State |
 |---|---|---|---|---|
 | GOAL · RIDEX | local_10d243e3-91a7-4ebb-81d9-1b8ed702bc48 | main chat | main | reporting |
-| RIDEX 1 · three looks | local_219ea131-290f-4acc-9588-245bed82d9b6 | stage 1 builder | claude/stage-1-looks-2ca6fd | building |
-| RIDEX 2 · content import | local_349c4bff-d7a0-413a-a785-e2c187308f1c | stage 2 builder | claude/stage-2-content-10e3ed | building |
+| RIDEX 1 · three looks | local_219ea131-290f-4acc-9588-245bed82d9b6 | stage 1 builder | claude/stage-1-looks-2ca6fd | built, waiting for the pick |
+| RIDEX 2 · content import (done) | local_349c4bff-d7a0-413a-a785-e2c187308f1c | stage 2 builder | claude/stage-2-content-10e3ed | merged, archived |
 | RIDEX 3 · spare | local_eba33431-ec21-41c0-a241-d9bbb31da462 | spare | claude/ridex-3-spare-bd2073 | waiting |
 | RIDEX 4 · spare | local_fb8bc6c2-8352-4197-a720-7f50767892dd | spare | claude/ridex-4-spare-4617bc | waiting |
 | RIDEX 5 · spare | local_f42b274d-42df-4464-91c0-7197bae63afe | spare | claude/ridex-5-spare-26a10b | waiting |
@@ -96,9 +96,12 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 |---|---|---|
 
 ## Needs the user
-- The pick in G1.
+- The pick in G1 (A Pe traseu / B Carpați / C Turație; shown 2026-12-13).
+- Classic Tour price: the page says single 1.990 / double 2.450 RON, the sign-up form says the opposite. Which is right? (asked after the pick)
+- Default taken for stage 3 (say if not): the 2 old links that already give 404 (/off-road-camp-by-honda/, /transilvania-tour/) get a 301 to /off-road-camp/ and /ridex-transylvania-tour/.
 - Facts the site does not state yet, if G7 questions need them (place of the camps, which motorcycle, what to bring, how to pay).
 
 ## Score log
 2026-12-13: 0/9 golden asks pass, plan written, nothing built.
 2026-12-13: yes to the whole sheet; ~/Desktop/RideX with git; 17 sub-chats started (2 builders + 15 spares); 1 of 18 left to start.
+2026-12-13: stage 2 merged (G2/G3 checks proven on the old site; they pass for real once the new site exists); stage 1 built, 15 shots shown; 0/9 golden asks pass, G1 waits on the pick.
