@@ -33,7 +33,7 @@ One command runs G2-G8: `npm run golden` (G1 is the user's pick, G9 needs the pr
 |---|---|---|---|---|---|---|
 | 1 | Looks: 3 directions as real HTML (hero + one course block, with motion), screenshots desktop + phone + motion frames; user picks | G1 | `looks/` only | none (runs beside 2) | done, merged (077b158); pick: A · Pe traseu | |
 | 2 | Content import: every text, price, date, team member, image, video, article and form field from the WP REST API / pages into `content/`; old-URL map; the G2/G3 check scripts | G2 (data), G3 (map) | `content/`, `public/media/`, `scripts/import/`, `scripts/golden/` | none (runs beside 1) | done, merged (3268200): g2 442/442 facts on old site and content/, g3 27/27 old URLs 200, media 5.8 MB, Node v26.15.0 in ~/.local | |
-| 3 | Build the site in look A (`looks/a/`): all pages, phone first, forms to a local test inbox, redirects | G2, G3, G4 | `src/`, `package.json`, `astro.config.*`, `redirects` | 1, 2 | not started | |
+| 3 | Build the site in look A (`looks/a/`): all pages, phone first, forms to a local test inbox, redirects | G2, G3, G4 | `src/`, `package.json`, `astro.config.*`, `redirects` | 1, 2 | built (db45292, 6c78706 on claude/ridex-3-spare-bd2073); G3 27/27, G4 9/9 reported; G2 438/442 until 4 facts in g2-facts.json follow the price answer (fix sent) | |
 | 4 | SEO + AEO + GEO: meta, canonical, OG images, sitemap, robots (AI crawlers), JSON-LD on every page, FAQ blocks with direct answers, llms.txt / llms-full.txt | G5, G6, G7 | `src/components/seo/`, `src/layouts/` head, `public/robots.txt`, `public/llms*.txt`, `content/faq/` | 3 | not started | |
 | 5 | Motion + speed: hero motion, smooth scroll, scroll reveals, page transitions, micro-interactions; reduced motion; performance budget held | G8, G5 (perf stays) | `src/motion/`, `src/styles/`, component motion hooks | 4 | not started | |
 | 6 | Preview online + full run: protected Vercel preview with noindex, every golden ask re-run on it, fixes | G9, all re-run | `vercel.json`, `scripts/golden/` | 5 | not started | |
@@ -105,3 +105,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 2026-12-13: yes to the whole sheet; ~/Desktop/RideX with git; 17 sub-chats started (2 builders + 15 spares); 1 of 18 left to start.
 2026-12-13: stage 2 merged (G2/G3 checks proven on the old site; they pass for real once the new site exists); stage 1 built, 15 shots shown; 0/9 golden asks pass, G1 waits on the pick.
 2026-12-13: 1/9 golden asks pass (G1: look A). Stage 1 merged; stage 3 handed to RIDEX 3.
+2026-12-13: stage 3 built; shots and G4 walk shown; still 1/9 confirmed (G3, G4 reported passing, checked at merge; G2 waits on the 4-fact fix).
