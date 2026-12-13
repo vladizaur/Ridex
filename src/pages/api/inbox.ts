@@ -1,6 +1,7 @@
-// Local test endpoint for every form on the site. It saves the entry as JSON in test-inbox/
-// (gitignored) and sends the visitor to the right "sent" page. Nothing leaves this machine:
-// wiring the forms to the real inbox or Brevo waits for the user's yes.
+// Test endpoint for every form on the site. Locally it saves the entry as JSON in test-inbox/
+// (gitignored); on the Vercel preview it discards it. Either way it sends the visitor to the
+// right "sent" page and nothing goes anywhere else: wiring the forms to the real inbox or Brevo
+// waits for the user's yes.
 import type { APIRoute } from 'astro';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -35,6 +36,12 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   }
 
   const receivedAt = new Date().toISOString();
+  // On the Vercel preview nothing is kept or sent: only the form id and field count go to the
+  // function log (no values), then the visitor sees the same "sent" page.
+  if (process.env.VERCEL) {
+    console.log(`[inbox] preview: discarded ${form} (${Object.keys(fields).length} fields) at ${receivedAt}`);
+    return redirect(next, 303);
+  }
   const dir = path.resolve(process.cwd(), 'test-inbox');
   await mkdir(dir, { recursive: true });
   const file = path.join(dir, `${receivedAt.replace(/[:.]/g, '-')}-${form}.json`);
