@@ -1,0 +1,541 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "pass": true,
+  "results": [
+    {
+      "page": "/",
+      "view": "1440",
+      "mode": "motion",
+      "checks": [
+        {
+          "ok": true,
+          "what": "no long animation frame (> 50 ms)",
+          "more": "701 frames"
+        },
+        {
+          "ok": true,
+          "what": "no gap over 50 ms between frames after the first paint",
+          "more": "p50 16.7 ms, p95 16.7 ms, max 33.3 ms"
+        },
+        {
+          "ok": true,
+          "what": "no main-thread task over 50 ms in the trace",
+          "more": "3860 tasks, longest 19.6 ms"
+        },
+        {
+          "ok": true,
+          "what": "CLS < 0.05",
+          "more": "observer 0.0016, trace 0.0016"
+        },
+        {
+          "ok": true,
+          "what": "the opening sequence ran",
+          "more": "11 animations by 2.6 s"
+        },
+        {
+          "ok": true,
+          "what": "every scroll reveal showed",
+          "more": "16 reveal roots"
+        },
+        {
+          "ok": true,
+          "what": "smooth anchor scrolling",
+          "more": "smooth"
+        },
+        {
+          "ok": true,
+          "what": "hover lifts the card",
+          "more": "matrix(1, 0, 0, 1, 0, -4)"
+        },
+        {
+          "ok": true,
+          "what": "a pressed button gives",
+          "more": "matrix(0.97, 0, 0, 0.97, 0, 0)"
+        },
+        {
+          "ok": true,
+          "what": "the next page (/contact/) comes in through a view transition",
+          "more": "view transition"
+        }
+      ],
+      "stats": {
+        "frames": 701,
+        "frameP50Ms": 16.7,
+        "frameP95Ms": 16.7,
+        "frameMaxMs": 33.3,
+        "framesOver50": 0,
+        "longAnimationFrames": [],
+        "cls": 0.0016,
+        "shifts": [
+          {
+            "value": 0.0016,
+            "at": 458,
+            "from": [
+              "#text",
+              "nav"
+            ]
+          }
+        ],
+        "firstPaintMs": 48,
+        "animationsStarted": 85,
+        "transitionsStarted": 27,
+        "trace": {
+          "tasks": 3860,
+          "longTasks": [],
+          "maxTaskMs": 19.6,
+          "draws": 595,
+          "pipelineFrames": 1104,
+          "pipelineP95Ms": 19.1,
+          "cls": 0.0016
+        },
+        "hover": "matrix(1, 0, 0, 1, 0, -4)",
+        "press": "matrix(0.97, 0, 0, 0.97, 0, 0)"
+      }
+    },
+    {
+      "page": "/",
+      "view": "1440",
+      "mode": "reduced motion",
+      "checks": [
+        {
+          "ok": true,
+          "what": "everything shows at once after the load",
+          "more": "all at opacity 1"
+        },
+        {
+          "ok": true,
+          "what": "no animation starts (load, scroll, hover, press)",
+          "more": "0"
+        },
+        {
+          "ok": true,
+          "what": "no transition starts",
+          "more": "0"
+        },
+        {
+          "ok": true,
+          "what": "hover and press move nothing",
+          "more": "none / none"
+        },
+        {
+          "ok": true,
+          "what": "no smooth scrolling",
+          "more": "auto"
+        },
+        {
+          "ok": true,
+          "what": "no view transition to the next page",
+          "more": "none"
+        }
+      ],
+      "stats": {
+        "animationsStarted": [],
+        "transitionsStarted": [],
+        "liveAnimations": 0,
+        "cls": 0,
+        "hover": "none",
+        "press": "none"
+      }
+    },
+    {
+      "page": "/",
+      "view": "375",
+      "mode": "motion",
+      "checks": [
+        {
+          "ok": true,
+          "what": "no long animation frame (> 50 ms)",
+          "more": "910 frames"
+        },
+        {
+          "ok": true,
+          "what": "no gap over 50 ms between frames after the first paint",
+          "more": "p50 16.7 ms, p95 16.7 ms, max 16.8 ms"
+        },
+        {
+          "ok": true,
+          "what": "no main-thread task over 50 ms in the trace",
+          "more": "4321 tasks, longest 13.9 ms"
+        },
+        {
+          "ok": true,
+          "what": "CLS < 0.05",
+          "more": "observer 0, trace 0"
+        },
+        {
+          "ok": true,
+          "what": "the opening sequence ran",
+          "more": "11 animations by 2.6 s"
+        },
+        {
+          "ok": true,
+          "what": "every scroll reveal showed",
+          "more": "16 reveal roots"
+        },
+        {
+          "ok": true,
+          "what": "smooth anchor scrolling",
+          "more": "smooth"
+        },
+        {
+          "ok": true,
+          "what": "the next page (/contact/) comes in through a view transition",
+          "more": "view transition"
+        }
+      ],
+      "stats": {
+        "frames": 910,
+        "frameP50Ms": 16.7,
+        "frameP95Ms": 16.7,
+        "frameMaxMs": 16.8,
+        "framesOver50": 0,
+        "longAnimationFrames": [],
+        "cls": 0,
+        "shifts": [],
+        "firstPaintMs": 48,
+        "animationsStarted": 85,
+        "transitionsStarted": 0,
+        "trace": {
+          "tasks": 4321,
+          "longTasks": [],
+          "maxTaskMs": 13.9,
+          "draws": 799,
+          "pipelineFrames": 1595,
+          "pipelineP95Ms": 19,
+          "cls": 0
+        },
+        "hover": null,
+        "press": null
+      }
+    },
+    {
+      "page": "/",
+      "view": "375",
+      "mode": "reduced motion",
+      "checks": [
+        {
+          "ok": true,
+          "what": "everything shows at once after the load",
+          "more": "all at opacity 1"
+        },
+        {
+          "ok": true,
+          "what": "no animation starts (load, scroll, hover, press)",
+          "more": "0"
+        },
+        {
+          "ok": true,
+          "what": "no transition starts",
+          "more": "0"
+        },
+        {
+          "ok": true,
+          "what": "no smooth scrolling",
+          "more": "auto"
+        },
+        {
+          "ok": true,
+          "what": "no view transition to the next page",
+          "more": "none"
+        }
+      ],
+      "stats": {
+        "animationsStarted": [],
+        "transitionsStarted": [],
+        "liveAnimations": 0,
+        "cls": 0,
+        "hover": null,
+        "press": null
+      }
+    },
+    {
+      "page": "/",
+      "view": "1440",
+      "mode": "frames",
+      "checks": [
+        {
+          "ok": true,
+          "what": "3 frames of the opening sequence",
+          "more": "11 animations paused; docs/shots/stage-5/g8-home-1.png @ 350 ms, docs/shots/stage-5/g8-home-2.png @ 850 ms, docs/shots/stage-5/g8-home-3.png @ 1600 ms"
+        }
+      ],
+      "files": [
+        {
+          "file": "docs/shots/stage-5/g8-home-1.png",
+          "at": "350 ms"
+        },
+        {
+          "file": "docs/shots/stage-5/g8-home-2.png",
+          "at": "850 ms"
+        },
+        {
+          "file": "docs/shots/stage-5/g8-home-3.png",
+          "at": "1600 ms"
+        }
+      ]
+    },
+    {
+      "page": "/off-road-camp/",
+      "view": "1440",
+      "mode": "motion",
+      "checks": [
+        {
+          "ok": true,
+          "what": "no long animation frame (> 50 ms)",
+          "more": "575 frames"
+        },
+        {
+          "ok": true,
+          "what": "no gap over 50 ms between frames after the first paint",
+          "more": "p50 16.7 ms, p95 16.8 ms, max 16.8 ms"
+        },
+        {
+          "ok": true,
+          "what": "no main-thread task over 50 ms in the trace",
+          "more": "2432 tasks, longest 16.4 ms"
+        },
+        {
+          "ok": true,
+          "what": "CLS < 0.05",
+          "more": "observer 0, trace 0"
+        },
+        {
+          "ok": true,
+          "what": "the opening sequence ran",
+          "more": "16 animations by 2.6 s"
+        },
+        {
+          "ok": true,
+          "what": "every scroll reveal showed",
+          "more": "4 reveal roots"
+        },
+        {
+          "ok": true,
+          "what": "smooth anchor scrolling",
+          "more": "smooth"
+        },
+        {
+          "ok": true,
+          "what": "hover lifts the card",
+          "more": "matrix(1, 0, 0, 1, 0, -2)"
+        },
+        {
+          "ok": true,
+          "what": "a pressed button gives",
+          "more": "matrix(0.97, 0, 0, 0.97, 0, 0)"
+        },
+        {
+          "ok": true,
+          "what": "the next page (/) comes in through a view transition",
+          "more": "view transition"
+        }
+      ],
+      "stats": {
+        "frames": 575,
+        "frameP50Ms": 16.7,
+        "frameP95Ms": 16.8,
+        "frameMaxMs": 16.8,
+        "framesOver50": 0,
+        "longAnimationFrames": [],
+        "cls": 0,
+        "shifts": [],
+        "firstPaintMs": 48,
+        "animationsStarted": 23,
+        "transitionsStarted": 25,
+        "trace": {
+          "tasks": 2432,
+          "longTasks": [],
+          "maxTaskMs": 16.4,
+          "draws": 394,
+          "pipelineFrames": 840,
+          "pipelineP95Ms": 20,
+          "cls": 0
+        },
+        "hover": "matrix(1, 0, 0, 1, 0, -2)",
+        "press": "matrix(0.97, 0, 0, 0.97, 0, 0)"
+      }
+    },
+    {
+      "page": "/off-road-camp/",
+      "view": "1440",
+      "mode": "reduced motion",
+      "checks": [
+        {
+          "ok": true,
+          "what": "everything shows at once after the load",
+          "more": "all at opacity 1"
+        },
+        {
+          "ok": true,
+          "what": "no animation starts (load, scroll, hover, press)",
+          "more": "0"
+        },
+        {
+          "ok": true,
+          "what": "no transition starts",
+          "more": "0"
+        },
+        {
+          "ok": true,
+          "what": "hover and press move nothing",
+          "more": "none / none"
+        },
+        {
+          "ok": true,
+          "what": "no smooth scrolling",
+          "more": "auto"
+        },
+        {
+          "ok": true,
+          "what": "no view transition to the next page",
+          "more": "none"
+        }
+      ],
+      "stats": {
+        "animationsStarted": [],
+        "transitionsStarted": [],
+        "liveAnimations": 0,
+        "cls": 0,
+        "hover": "none",
+        "press": "none"
+      }
+    },
+    {
+      "page": "/off-road-camp/",
+      "view": "375",
+      "mode": "motion",
+      "checks": [
+        {
+          "ok": true,
+          "what": "no long animation frame (> 50 ms)",
+          "more": "579 frames"
+        },
+        {
+          "ok": true,
+          "what": "no gap over 50 ms between frames after the first paint",
+          "more": "p50 16.7 ms, p95 16.7 ms, max 16.8 ms"
+        },
+        {
+          "ok": true,
+          "what": "no main-thread task over 50 ms in the trace",
+          "more": "2389 tasks, longest 17.5 ms"
+        },
+        {
+          "ok": true,
+          "what": "CLS < 0.05",
+          "more": "observer 0, trace 0"
+        },
+        {
+          "ok": true,
+          "what": "the opening sequence ran",
+          "more": "16 animations by 2.6 s"
+        },
+        {
+          "ok": true,
+          "what": "every scroll reveal showed",
+          "more": "4 reveal roots"
+        },
+        {
+          "ok": true,
+          "what": "smooth anchor scrolling",
+          "more": "smooth"
+        },
+        {
+          "ok": true,
+          "what": "the next page (/) comes in through a view transition",
+          "more": "view transition"
+        }
+      ],
+      "stats": {
+        "frames": 579,
+        "frameP50Ms": 16.7,
+        "frameP95Ms": 16.7,
+        "frameMaxMs": 16.8,
+        "framesOver50": 0,
+        "longAnimationFrames": [],
+        "cls": 0,
+        "shifts": [],
+        "firstPaintMs": 52,
+        "animationsStarted": 23,
+        "transitionsStarted": 0,
+        "trace": {
+          "tasks": 2389,
+          "longTasks": [],
+          "maxTaskMs": 17.5,
+          "draws": 397,
+          "pipelineFrames": 933,
+          "pipelineP95Ms": 19.8,
+          "cls": 0
+        },
+        "hover": null,
+        "press": null
+      }
+    },
+    {
+      "page": "/off-road-camp/",
+      "view": "375",
+      "mode": "reduced motion",
+      "checks": [
+        {
+          "ok": true,
+          "what": "everything shows at once after the load",
+          "more": "all at opacity 1"
+        },
+        {
+          "ok": true,
+          "what": "no animation starts (load, scroll, hover, press)",
+          "more": "0"
+        },
+        {
+          "ok": true,
+          "what": "no transition starts",
+          "more": "0"
+        },
+        {
+          "ok": true,
+          "what": "no smooth scrolling",
+          "more": "auto"
+        },
+        {
+          "ok": true,
+          "what": "no view transition to the next page",
+          "more": "none"
+        }
+      ],
+      "stats": {
+        "animationsStarted": [],
+        "transitionsStarted": [],
+        "liveAnimations": 0,
+        "cls": 0,
+        "hover": null,
+        "press": null
+      }
+    },
+    {
+      "page": "/off-road-camp/",
+      "view": "1440",
+      "mode": "frames",
+      "checks": [
+        {
+          "ok": true,
+          "what": "3 frames of the opening sequence",
+          "more": "16 animations paused; docs/shots/stage-5/g8-off-road-camp-1.png @ 450 ms, docs/shots/stage-5/g8-off-road-camp-2.png @ 900 ms, docs/shots/stage-5/g8-off-road-camp-3.png @ 1500 ms"
+        }
+      ],
+      "files": [
+        {
+          "file": "docs/shots/stage-5/g8-off-road-camp-1.png",
+          "at": "450 ms"
+        },
+        {
+          "file": "docs/shots/stage-5/g8-off-road-camp-2.png",
+          "at": "900 ms"
+        },
+        {
+          "file": "docs/shots/stage-5/g8-off-road-camp-3.png",
+          "at": "1500 ms"
+        }
+      ]
+    }
+  ]
+}

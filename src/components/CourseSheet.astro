@@ -10,8 +10,10 @@ interface Props {
 const { id, title, titleTag = 'h2', desc, image, calendar, calTitle = 'Calendar 2026', prices, places, availability, location, actions, extra } = Astro.props;
 const T = titleTag;
 const tid = id ? `${id}-title` : undefined;
+// The top sheet of a course page is above the fold: it moves from the first paint, in CSS only.
+const reveal = T === 'h1' ? 'load' : '';
 ---
-<section class="course" id={id} data-reveal aria-labelledby={tid}>
+<section class="course" id={id} data-reveal={reveal} aria-labelledby={tid}>
   <article class="sheet">
     <div class:list={['sheet-photo', { empty: !image }]} data-reveal>
       {image && <img src={image.src} alt={image.alt} loading="lazy" decoding="async">}
