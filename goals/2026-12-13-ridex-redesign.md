@@ -36,7 +36,7 @@ One command runs G2-G8: `npm run golden` (G1 is the user's pick, G9 needs the pr
 | 3 | Build the site in look A (`looks/a/`): all pages, phone first, forms to a local test inbox, redirects | G2, G3, G4 | `src/`, `package.json`, `astro.config.*`, `redirects` | 1, 2 | done, merged (3d17bfb); main chat re-ran: G2 442/442, G3 27/27, G4 9/9 | |
 | 4 | SEO + AEO + GEO: meta, canonical, OG images, sitemap, robots (AI crawlers), JSON-LD on every page, FAQ blocks with direct answers, llms.txt / llms-full.txt | G5, G6, G7 | `src/components/seo/`, `src/layouts/` head, `public/robots.txt`, `public/llms*.txt`, `content/faq/` | 3 | done, merged (da0f10d); main chat re-ran G2-G7, all pass | |
 | 5 | Motion + speed: hero motion, smooth scroll, scroll reveals, page transitions, micro-interactions; reduced motion; performance budget held | G8, G5 (perf stays) | `src/motion/`, `src/styles/`, component motion hooks | 4 | done, merged (14c6c8b); main chat re-ran G2-G8, all pass | |
-| 6 | Preview online + full run: protected Vercel preview with noindex, every golden ask re-run on it, fixes | G9, all re-run | `vercel.json`, `scripts/golden/` | 5 | building (RIDEX 6) | |
+| 6 | Preview online + full run: protected Vercel preview with noindex, every golden ask re-run on it, fixes | G9, all re-run | `vercel.json`, `scripts/golden/` | 5 | code ready (f722af2), blocked on Q1/Q2 under Needs the user | |
 
 ## Cost
 Estimate: ~150M tokens, range 120-250M. From the last plan (2026-12-11-raport-unificat: 219M in 20 chats for 6 stages + 2 apps; builders 7-64M each, main chat 35M, a spare 91k to open). A website has fewer lines of logic but many screenshots, so builders run about the same.
@@ -110,6 +110,10 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
   8. Telefon, cazare recomandată, închiriere motocicletă? Site: niciun telefon (doar office@ridex.ro, matei.albulescu@ridex.ro); Off-Road: "nu include cazarea"; nimic despre închiriere.
   9. Care sunt datele 2027? Toate datele 2026 (Off-Road 29 - 31 Mai, 26 - 28 Iunie; Cornering 19 Mai - 30 Iunie) au trecut.
   10. Cine semnează cele 5 articole? Toate au author: null; markup-ul pune RideX ca autor.
+
+- OPEN 2026-12-13, stage 6 blocked on 2 off-sheet steps (RIDEX 6, code f722af2 ready, local G2-G8 pass, nothing deployed):
+  Q1. Vercel sign-in: no CLI login exists and the Vercel connector cannot carry the ~10 MB build. Today: nothing on Vercel -> After: the user runs `npx vercel login` once in their own terminal; RIDEX 6 then deploys a preview only (no --prod, no domain, no DNS) to a new project ridex-preview (account vladizaur, Hobby, personal team).
+  Q2. Protection bypass secret: needed so the checks can reach the protected preview. Today: none -> After: one "Protection Bypass for Automation" secret on ridex-preview only, kept only in the shell, sent only as a header, revoked at the end of stage 6. Alternative: skip checks on the preview (G9 cannot fully pass).
 
 ## Score log
 2026-12-13: 0/9 golden asks pass, plan written, nothing built.
