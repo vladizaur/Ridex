@@ -26,8 +26,9 @@ Re-import: `python3 -I scripts/import/import.py` (add `--refresh` to skip the ca
 
 ## Known points
 
-- Classic Tour: the page says single 1.990 / double 2.450 RON, but the sign-up form says
-  Dublă 1.990 / Single 2.450 RON. Both are kept as they are.
+- Classic Tour: the page says single 1.990 / double 2.450 RON; the old sign-up form had the
+  pair the other way round. The user chose "Ca pe pagină", so the form now says the same as
+  the page: Dublă 2.450 / Single 1.990 RON.
 - Two links on the old site are broken (404): `/off-road-camp-by-honda/` (from /contact/) and
   `/transilvania-tour/` (from / and /contact/). See `old-urls.json` → `brokenLinks`.
 - The new `/news/` and `/abonare/` need the newsletter's PRENUMELE field. The old pages there lack it.
