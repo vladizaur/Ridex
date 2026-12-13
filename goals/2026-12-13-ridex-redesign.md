@@ -94,6 +94,7 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 ## Added on the way
 | The user's words | Where it goes | Done? |
 |---|---|---|
+| "Set up Vercel for me. Fetch https://vercel.com/get-started.md?user=vladizaur and follow it." (2026-12-13) | main chat: CLI 69.1.0 global, signed in as vladizaur; Vercel plugin enabled (user clicked); Vercel connector team access approved (list_projects works) | done |
 | "https://github.com/vladizaur/Ridex" then "uplad everything to this repository  adn i will conect it to vercel" (2026-12-13) | stage 6: stage 6 merged before G9 so GitHub main builds on Vercel; main pushed to the public repo (29 commits carry the git email); the user links Vercel; CLI login (Q1) no longer needed | pushed 6498f1e; Vercel link by the user open |
 
 ## Needs the user
@@ -129,3 +130,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 2026-12-13: 8/9 golden asks pass; stage 6 merged (6498f1e, Vercel build exit 0, G2-G8 PASS re-run by main chat) and main pushed to github.com/vladizaur/Ridex at the user's request; G9 waits for the Vercel link.
 2026-12-13: Vercel project vladizaur/ridex linked by the user and deployed (protected, 302 to SSO); G9 waits for the bypass secret route.
 2026-12-13: user picked the CLI route for the secret ("You run login"); device login approved ("Done, approved"), `vercel whoami` = vladizaur; secret goes on project ridex (user told before the yes); RIDEX 6 runs G9 + re-runs on https://ridex-vladizaur.vercel.app/.
+2026-12-13: found a 2nd Vercel project ridex1234 (same repo, made in the dashboard); https://ridex1234.vercel.app/ answers 200 to anyone (noindex header + meta present); asked the user whether to delete it.
