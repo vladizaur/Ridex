@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Matei Albulescu",
+    "role": "Fondator, CEO & Instructor",
+    "photo": {
+      "src": "/media/2025/01/img15.jpeg",
+      "alt": "Matei Albulescu"
+    },
+    "page": "/"
+  },
+  {
+    "name": "Sanyi Kovacs",
+    "role": "Instructor",
+    "photo": {
+      "src": "/media/2025/03/Sanyi_Kovacs.png",
+      "alt": "Sanyi Kovacs"
+    },
+    "page": "/"
+  },
+  {
+    "name": "Ștefan Tomiță",
+    "role": "Instructor",
+    "photo": {
+      "src": "/media/2025/03/tomi2.jpg",
+      "alt": "Ștefan Tomiță"
+    },
+    "page": "/"
+  },
+  {
+    "name": "Ovidiu Morar",
+    "role": "Instructor",
+    "photo": {
+      "src": "/media/2025/03/OviMorar2.jpg",
+      "alt": "Ovidiu Morar"
+    },
+    "page": "/"
+  },
+  {
+    "name": "Andrei Dicu",
+    "role": "Instructor",
+    "photo": {
+      "src": "/media/2025/04/AndreiDicu_1.jpg",
+      "alt": "Andrei Dicu"
+    },
+    "page": "/"
+  },
+  {
+    "name": "Flaviu Olinca",
+    "role": "Instructor",
+    "photo": {
+      "src": "/media/2025/03/FlaviuOlinca2.jpg",
+      "alt": "Flaviu Olinca"
+    },
+    "page": "/"
+  }
+]

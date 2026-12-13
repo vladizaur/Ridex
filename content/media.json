@@ -1,0 +1,592 @@
+{
+  "note": "Images the old pages use, copied into public/media. alt is the text the page showed (or the media library alt when the page had none).",
+  "count": 35,
+  "bytes": 5969983,
+  "images": [
+    {
+      "src": "/media/2025/01/DSC_5694.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/01/DSC_5694.jpg",
+      "alt": "DSC_5694",
+      "altsOnPages": [
+        "DSC_5694"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 87911,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/01/RideX_logo_site-1.png",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/01/RideX_logo_site-1.png",
+      "alt": "RideX_logo_site",
+      "altsOnPages": [
+        "RideX_logo_site",
+        "Logo"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 41747,
+      "usedOn": [
+        "/confirmare-abonare-newsletter/",
+        "layout"
+      ]
+    },
+    {
+      "src": "/media/2025/01/img15-696x467.jpeg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/01/img15-696x467.jpeg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 45258,
+      "usedOn": [
+        "/",
+        "/news/",
+        "/generale/",
+        "/cursuri/",
+        "/tururi/"
+      ]
+    },
+    {
+      "src": "/media/2025/01/img15.jpeg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/01/img15.jpeg",
+      "alt": "Matei Albulescu",
+      "altsOnPages": [
+        "Matei Albulescu"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 152834,
+      "usedOn": [
+        "/",
+        "/in-sfarsit-un-inceput-primul-articol-pe-ridex-ro/"
+      ]
+    },
+    {
+      "src": "/media/2025/01/img21.jpeg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/01/img21.jpeg",
+      "alt": "img21",
+      "altsOnPages": [
+        "img21"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": "img21",
+      "wpId": 124,
+      "width": 1600,
+      "height": 1066,
+      "bytes": 145723,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/01/on-road-696x261.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/01/on-road-696x261.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 60695,
+      "usedOn": [
+        "/",
+        "/news/",
+        "/generale/",
+        "/cursuri/",
+        "/tururi/"
+      ]
+    },
+    {
+      "src": "/media/2025/01/on-road.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/01/on-road.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 204340,
+      "usedOn": [
+        "/simplu-ca-a-b-c-d/"
+      ]
+    },
+    {
+      "src": "/media/2025/01/ridex-favicon.png",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/01/ridex-favicon.png",
+      "alt": "ridex-favicon",
+      "altsOnPages": [
+        "ridex-favicon"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 888,
+      "usedOn": [
+        "/",
+        "layout"
+      ]
+    },
+    {
+      "src": "/media/2025/02/g_Matei_RideX_16-845x600-1-696x494.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/02/g_Matei_RideX_16-845x600-1-696x494.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "g_Matei_RideX_16-845x600",
+      "wpId": 378,
+      "width": 696,
+      "height": 494,
+      "bytes": 69900,
+      "usedOn": [
+        "/",
+        "/news/",
+        "/generale/",
+        "/cursuri/",
+        "/tururi/"
+      ]
+    },
+    {
+      "src": "/media/2025/02/g_Matei_RideX_16-845x600-1.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/02/g_Matei_RideX_16-845x600-1.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "g_Matei_RideX_16-845x600",
+      "wpId": 378,
+      "width": 845,
+      "height": 600,
+      "bytes": 145865,
+      "usedOn": [
+        "/pe-scurt-ce-vreau-sa-fie-ridex/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/FlaviuOlinca2.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/FlaviuOlinca2.jpg",
+      "alt": "Flaviu Olinca",
+      "altsOnPages": [
+        "Flaviu Olinca"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 39751,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/OviMorar2.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/OviMorar2.jpg",
+      "alt": "Ovidiu Morar",
+      "altsOnPages": [
+        "Ovidiu Morar"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 585001,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/Sanyi_Kovacs.png",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/Sanyi_Kovacs.png",
+      "alt": "Sanyi Kovacs",
+      "altsOnPages": [
+        "Sanyi Kovacs"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 692375,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/amtr-rr-1-1024x558.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/amtr-rr-1-1024x558.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "Screenshot",
+      "wpId": 512,
+      "width": 1024,
+      "height": 558,
+      "bytes": 108905,
+      "usedOn": [
+        "/doar-trei-lucruri-si-un-pic-de-distractie/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/amtr-rr-1-696x379.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/amtr-rr-1-696x379.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "Screenshot",
+      "wpId": 512,
+      "width": 696,
+      "height": 379,
+      "bytes": 56970,
+      "usedOn": [
+        "/",
+        "/news/",
+        "/generale/",
+        "/cursuri/",
+        "/tururi/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/amtr-rr-1-scaled.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/amtr-rr-1-scaled.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "Screenshot",
+      "wpId": 512,
+      "width": 2560,
+      "height": 1395,
+      "bytes": 422577,
+      "usedOn": [
+        "/doar-trei-lucruri-si-un-pic-de-distractie/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/cornering-6924501.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/cornering-6924501.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 256346,
+      "usedOn": [
+        "/classic-tour/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/img11.jpeg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/img11.jpeg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 242525,
+      "usedOn": [
+        "/ridex-transylvania-tour/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/px-2965341-1068x712.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/px-2965341-1068x712.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "px-2965341",
+      "wpId": 510,
+      "width": 1068,
+      "height": 712,
+      "bytes": 143121,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/px-2965341-696x464.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/px-2965341-696x464.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "px-2965341",
+      "wpId": 510,
+      "width": 696,
+      "height": 464,
+      "bytes": 63665,
+      "usedOn": [
+        "/news/",
+        "/generale/",
+        "/cursuri/",
+        "/tururi/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/px-2965341.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/px-2965341.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "px-2965341",
+      "wpId": 510,
+      "width": 1920,
+      "height": 1280,
+      "bytes": 357396,
+      "usedOn": [
+        "/motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator/"
+      ]
+    },
+    {
+      "src": "/media/2025/03/tomi2.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/03/tomi2.jpg",
+      "alt": "Ștefan Tomiță",
+      "altsOnPages": [
+        "Ștefan Tomiță"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 68853,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/04/0e127ec4-4c6d-4b72-9097-e7adde5ab50a.jpeg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/04/0e127ec4-4c6d-4b72-9097-e7adde5ab50a.jpeg",
+      "alt": "RideX Off-Road Camp",
+      "altsOnPages": [
+        "RideX Off-Road Camp"
+      ],
+      "libraryAlt": "RideX Off-Road Camp",
+      "libraryTitle": "0e127ec4-4c6d-4b72-9097-e7adde5ab50a_",
+      "wpId": 572,
+      "width": 1600,
+      "height": 865,
+      "bytes": 292623,
+      "usedOn": [
+        "/off-road-camp/"
+      ]
+    },
+    {
+      "src": "/media/2025/04/8fd7efd4-677e-4e32-aff9-cc2a5a5d3cfa.jpeg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/04/8fd7efd4-677e-4e32-aff9-cc2a5a5d3cfa.jpeg",
+      "alt": "Experiența RideX: cursuri moto onn-road și off-road",
+      "altsOnPages": [
+        "Experiența RideX: cursuri moto onn-road și off-road"
+      ],
+      "libraryAlt": "Experiența RideX: cursuri moto onn-road și off-road",
+      "libraryTitle": "8fd7efd4-677e-4e32-aff9-cc2a5a5d3cfa",
+      "wpId": 574,
+      "width": 1600,
+      "height": 1066,
+      "bytes": 423148,
+      "usedOn": [
+        "/",
+        "/news/",
+        "/contact/",
+        "/generale/",
+        "/cursuri/",
+        "/abonare/",
+        "/gdpr/",
+        "/termeni-si-conditii/",
+        "/formular-inscriere-classic-tour/",
+        "/formular-inscriere-transilvania-tour/",
+        "/formular-inscriere-cornering-experience/",
+        "/formular-inscriere-off-road-camp/",
+        "/confirmare-abonare-newsletter/",
+        "/tururi/"
+      ]
+    },
+    {
+      "src": "/media/2025/04/AndreiDicu_1.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/04/AndreiDicu_1.jpg",
+      "alt": "Andrei Dicu",
+      "altsOnPages": [
+        "Andrei Dicu"
+      ],
+      "libraryAlt": null,
+      "libraryTitle": null,
+      "wpId": null,
+      "width": null,
+      "height": null,
+      "bytes": 685040,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/04/cornering-head2.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/04/cornering-head2.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "cornering-head2",
+      "wpId": 535,
+      "width": 845,
+      "height": 684,
+      "bytes": 153266,
+      "usedOn": [
+        "/cornering-experience/"
+      ]
+    },
+    {
+      "src": "/media/2025/04/logo-touratch_300.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/04/logo-touratch_300.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "logo-touratch_300",
+      "wpId": 527,
+      "width": 587,
+      "height": 300,
+      "bytes": 22767,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/04/logo_moto24_h300.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/04/logo_moto24_h300.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "logo_moto24_h300",
+      "wpId": 529,
+      "width": 214,
+      "height": 300,
+      "bytes": 18009,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/04/offroad-camp-head1.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/04/offroad-camp-head1.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "offroad-camp-head1",
+      "wpId": 536,
+      "width": 845,
+      "height": 407,
+      "bytes": 127819,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/09/BMW-Motorrad-Logo.jpg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/09/BMW-Motorrad-Logo.jpg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "BMW-Motorrad-Logo",
+      "wpId": 603,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 51132,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/09/BMWMotorrad-off-road-instructor-white.png",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/09/BMWMotorrad-off-road-instructor-white.png",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "BMWMotorrad-off-road-instructor-white",
+      "wpId": 611,
+      "width": 1733,
+      "height": 410,
+      "bytes": 28650,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/09/BMWMotorrad-on-road-tour-guide-white.png",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/09/BMWMotorrad-on-road-tour-guide-white.png",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "BMWMotorrad-on-road-tour-guide-white",
+      "wpId": 609,
+      "width": 1689,
+      "height": 410,
+      "bytes": 27979,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/09/BMWMotorrad-safety-instructor-white.png",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/09/BMWMotorrad-safety-instructor-white.png",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "BMWMotorrad-safety-instructor-white",
+      "wpId": 610,
+      "width": 1733,
+      "height": 410,
+      "bytes": 26151,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/09/logo-xplorator-scaled-1.webp",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/09/logo-xplorator-scaled-1.webp",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "logo-xplorator-scaled",
+      "wpId": 605,
+      "width": 2560,
+      "height": 595,
+      "bytes": 96592,
+      "usedOn": [
+        "/"
+      ]
+    },
+    {
+      "src": "/media/2025/09/mototehnica.jpeg",
+      "oldUrl": "https://www.ridex.ro/wp-content/uploads/2025/09/mototehnica.jpeg",
+      "alt": "",
+      "altsOnPages": [],
+      "libraryAlt": null,
+      "libraryTitle": "mototehnica",
+      "wpId": 604,
+      "width": 1101,
+      "height": 489,
+      "bytes": 24161,
+      "usedOn": [
+        "/"
+      ]
+    }
+  ]
+}

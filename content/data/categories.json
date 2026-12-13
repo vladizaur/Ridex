@@ -1,0 +1,69 @@
+{
+  "categories": [
+    {
+      "name": "GENERALE",
+      "slug": "generale",
+      "count": 2,
+      "description": null,
+      "oldPath": "/generale/",
+      "live": true,
+      "posts": [
+        "in-sfarsit-un-inceput-primul-articol-pe-ridex-ro",
+        "pe-scurt-ce-vreau-sa-fie-ridex"
+      ]
+    },
+    {
+      "name": "CURSURI",
+      "slug": "cursuri",
+      "count": 3,
+      "description": "CURSURI",
+      "oldPath": "/cursuri/",
+      "live": true,
+      "posts": [
+        "motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator",
+        "doar-trei-lucruri-si-un-pic-de-distractie",
+        "simplu-ca-a-b-c-d"
+      ]
+    },
+    {
+      "name": "TURURI",
+      "slug": "tururi",
+      "count": 0,
+      "description": null,
+      "oldPath": "/tururi/",
+      "live": true,
+      "posts": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "RideX Training",
+      "slug": "ridex-training",
+      "count": 2,
+      "oldPath": "/tag/ridex-training/",
+      "posts": [
+        "motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator",
+        "doar-trei-lucruri-si-un-pic-de-distractie"
+      ]
+    },
+    {
+      "name": "Cursuri",
+      "slug": "cursuri",
+      "count": 2,
+      "oldPath": "/tag/cursuri/",
+      "posts": [
+        "motociclist-de-weekend-sau-pilot-de-supersport-riscurile-de-a-ramane-la-nivelul-de-incepator",
+        "doar-trei-lucruri-si-un-pic-de-distractie"
+      ]
+    },
+    {
+      "name": "Off-Road Camp",
+      "slug": "off-road-camp",
+      "count": 1,
+      "oldPath": "/tag/off-road-camp/",
+      "posts": [
+        "doar-trei-lucruri-si-un-pic-de-distractie"
+      ]
+    }
+  ]
+}

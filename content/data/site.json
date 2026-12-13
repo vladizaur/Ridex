@@ -1,0 +1,106 @@
+{
+  "name": "RideX",
+  "description": "Motorcycle Riding Experience",
+  "url": "https://www.ridex.ro/",
+  "language": "ro-RO",
+  "logo": {
+    "src": "/media/2025/01/RideX_logo_site-1.png",
+    "alt": "Logo"
+  },
+  "icons": [
+    "/media/2025/01/ridex-favicon.png"
+  ],
+  "nav": [
+    {
+      "label": "HOME",
+      "href": "/"
+    },
+    {
+      "label": "DESPRE",
+      "href": "#"
+    },
+    {
+      "label": "CURSURI",
+      "href": "#",
+      "children": [
+        {
+          "label": "Off-Road Camp",
+          "href": "/off-road-camp/"
+        },
+        {
+          "label": "Cornering Experience",
+          "href": "/cornering-experience/"
+        }
+      ]
+    },
+    {
+      "label": "TURURI",
+      "href": "#",
+      "children": [
+        {
+          "label": "Classic Tour",
+          "href": "/classic-tour/"
+        },
+        {
+          "label": "Transylvania Tour",
+          "href": "/ridex-transylvania-tour/"
+        }
+      ]
+    },
+    {
+      "label": "ȘTIRI",
+      "href": "/news/"
+    },
+    {
+      "label": "CONTACT",
+      "href": "/contact/"
+    }
+  ],
+  "social": [
+    "https://www.facebook.com/www.ridex.ro",
+    "https://www.instagram.com/ridextrainings",
+    "https://www.youtube.com/@MateiAlbulescu"
+  ],
+  "emails": [
+    "matei.albulescu@ridex.ro",
+    "office@ridex.ro"
+  ],
+  "phones": [],
+  "company": {
+    "name": "RED GARAGE SRL.",
+    "cui": "RO32761921",
+    "registry": "J23/486/2015",
+    "contactPageText": [
+      "RideX",
+      "Motorcycle Riding Experience",
+      "#### COMPANIA",
+      "O inițiativă a lui Matei Albulescu, realizată prin societatea comercială RED GARAGE SRL.",
+      "CUI: RO32761921 | NR.REG.: J23/486/2015 |",
+      "Paradisul Verde, Strada Cerului 2, 077066, Ilfov, România",
+      "office@ridex.ro",
+      "#### SOCIAL MEDIA",
+      "[Facebook](https://www.facebook.com/www.ridex.ro)",
+      "[Instagram](http://instagram.com/ridextrainings)",
+      "[Youtube](https://www.youtube.com/@MateiAlbulescu)",
+      "#### LASĂ-NE UN MESAJ",
+      "<!-- form:wpforms-262 (fields in content/data/forms.json) -->",
+      "#### Vino la RideX Training",
+      "[Off-Road Camp powered by Honda](/off-road-camp/)",
+      "[Cornering Experience](/cornering-experience/)",
+      "#### Înscrie-te la RideX Tours",
+      "[Transilvania Tour](/ridex-transylvania-tour/)",
+      "[Classic Tour](/classic-tour/)",
+      "Abonează-te la RideX Newsletter",
+      "și te vom ține la curent cu toate informațiile despre activitatea noastră.",
+      "MĂ ABONEZ",
+      "<!-- popup:ridex-newsletter \"Abonare la RideX Newsletter\" (opens from the button above) -->",
+      "<!-- newsletter (fields in content/data/forms.json) -->",
+      "<!-- /popup -->"
+    ]
+  },
+  "footer": null,
+  "notes": [
+    "The old footer area is empty on every page (styles and scripts only).",
+    "Every page also carries the newsletter popup: see forms.json newsletter."
+  ]
+}

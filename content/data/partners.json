@@ -1,0 +1,42 @@
+[
+  {
+    "logo": {
+      "src": "/media/2025/09/BMW-Motorrad-Logo.jpg",
+      "alt": ""
+    },
+    "href": "https://www.bmw-motorrad.ro/",
+    "name": "bmw-motorrad.ro"
+  },
+  {
+    "logo": {
+      "src": "/media/2025/04/logo_moto24_h300.jpg",
+      "alt": ""
+    },
+    "href": "https://www.moto24.ro",
+    "name": "moto24.ro"
+  },
+  {
+    "logo": {
+      "src": "/media/2025/09/logo-xplorator-scaled-1.webp",
+      "alt": ""
+    },
+    "href": "https://xplorator.ro/",
+    "name": "xplorator.ro"
+  },
+  {
+    "logo": {
+      "src": "/media/2025/04/logo-touratch_300.jpg",
+      "alt": ""
+    },
+    "href": "https://www.touratech.ro",
+    "name": "touratech.ro"
+  },
+  {
+    "logo": {
+      "src": "/media/2025/09/mototehnica.jpeg",
+      "alt": ""
+    },
+    "href": "https://www.bmw-motorrad-mototehnica.ro/",
+    "name": "bmw-motorrad-mototehnica.ro"
+  }
+]
