@@ -128,3 +128,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 2026-12-13: 8/9 golden asks pass (G1-G8, local build, re-run by main chat); stage 5 merged; stage 6 (Vercel preview, G9) handed to RIDEX 6; 11 spares waiting.
 2026-12-13: 8/9 golden asks pass; stage 6 merged (6498f1e, Vercel build exit 0, G2-G8 PASS re-run by main chat) and main pushed to github.com/vladizaur/Ridex at the user's request; G9 waits for the Vercel link.
 2026-12-13: Vercel project vladizaur/ridex linked by the user and deployed (protected, 302 to SSO); G9 waits for the bypass secret route.
+2026-12-13: user picked the CLI route for the secret ("You run login"); device login approved ("Done, approved"), `vercel whoami` = vladizaur; secret goes on project ridex (user told before the yes); RIDEX 6 runs G9 + re-runs on https://ridex-vladizaur.vercel.app/.
