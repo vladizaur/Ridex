@@ -13,7 +13,11 @@ if (!e) console.warn(`[seo] ${Astro.url.pathname} is missing from src/components
 const title = e?.title ?? p.seoTitle ?? p.title;
 const description = e?.description ?? p.description ?? '';
 const canonical = e && e.kind !== '404' ? urlOf(e.path) : undefined;
-const robots = e?.index ? ROBOTS_INDEX : ROBOTS_NOINDEX;
+// Stage 6: a build on Vercel is a protected preview, never the real domain, so every page
+// says noindex there (vercel.json adds the X-Robots-Tag header too). RIDEX_LIVE=1 is for the
+// later build that serves www.ridex.ro itself.
+const preview = !!process.env.VERCEL && process.env.RIDEX_LIVE !== '1';
+const robots = preview ? 'noindex, nofollow' : e?.index ? ROBOTS_INDEX : ROBOTS_NOINDEX;
 const image = e ? abs(ogImageOf(e)) : undefined;
 const alt = e?.image.alt || title;
 const post = e?.kind === 'post' ? e.doc!.data : undefined;
