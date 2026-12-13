@@ -78,8 +78,8 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | RIDEX 3 · site build (done) | local_eba33431-ec21-41c0-a241-d9bbb31da462 | stage 3 builder | claude/ridex-3-spare-bd2073 | merged, archived |
 | RIDEX 4 · SEO AEO GEO (done) | local_fb8bc6c2-8352-4197-a720-7f50767892dd | stage 4 builder | claude/ridex-4-spare-4617bc | merged, archived |
 | RIDEX 5 · motion (done) | local_f42b274d-42df-4464-91c0-7197bae63afe | stage 5 builder | claude/ridex-5-spare-26a10b | merged, archived |
-| RIDEX 6 · preview | local_4ed43dcf-4c27-4b2a-b9ab-8a91f6d2750c | stage 6 builder | claude/ridex-6-spare-51d6c0 | building |
-| RIDEX 7 · spare | local_fab2f0f4-5d9e-4081-a885-13ba360a9367 | spare | claude/ridex-7-spare-902e09 | waiting |
+| RIDEX 6 · preview (done) | local_4ed43dcf-4c27-4b2a-b9ab-8a91f6d2750c | stage 6 builder | claude/ridex-6-spare-51d6c0 | merged, archived |
+| RIDEX 7 · G8 frame fix | local_fab2f0f4-5d9e-4081-a885-13ba360a9367 | G8 fix round (long frame on / at 1440 on Vercel) | own worktree | building |
 | RIDEX 8 · spare | local_ef7414a9-6c41-495c-aeb0-19bfb3916062 | spare | claude/ridex-8-spare-2845bd | waiting |
 | RIDEX 9 · spare | local_6bc91d4c-e85a-4b11-afbb-504a2739dbe7 | spare | claude/ridex-9-spare-f5ccb6 | waiting |
 | RIDEX 10 · spare | local_02cc8835-734e-41a0-bee4-761396f2e53e | spare | claude/ridex-10-spare-732fbd | waiting |
