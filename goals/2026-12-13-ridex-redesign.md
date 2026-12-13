@@ -96,7 +96,7 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 |---|---|---|
 
 ## Needs the user
-- Classic Tour price: the page says single 1.990 / double 2.450 RON, the sign-up form says the opposite. Which is right? (asked after the pick)
+- ANSWERED 2026-12-13, Classic Tour price, user: "Ca pe pagină" -> single 1.990 RON, double 2.450 RON everywhere (page and form). Sent to RIDEX 3, which may fix only that pair in content/.
 - Default taken for stage 3 (say if not): the 2 old links that already give 404 (/off-road-camp-by-honda/, /transilvania-tour/) get a 301 to /off-road-camp/ and /ridex-transylvania-tour/.
 - Facts the site does not state yet, if G7 questions need them (place of the camps, which motorcycle, what to bring, how to pay).
 
