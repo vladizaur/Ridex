@@ -1,6 +1,7 @@
 ---
 // A course calendar drawn as stops on a route. "Level N" items start a group;
-// "în curând" items are dashed stops still to come.
+// "în curând" items are dashed stops still to come. --i (stop) and --g (first stop of a group)
+// time the stops and the line as they come in (src/styles/motion.css).
 interface Props { items: string[] }
 const { items } = Astro.props;
 const isLevel = (s: string) => /^level\s*\d/i.test(s.trim());
@@ -17,7 +18,7 @@ for (const raw of items) {
 ---
 <div class="rcal">
   {groups.map((g) => (
-    <div class:list={['rgrp', { later: g.stops.length > 0 && g.stops.every((s) => s.soon) }]} style={`--n:${Math.max(1, g.stops.length)}`}>
+    <div class:list={['rgrp', { later: g.stops.length > 0 && g.stops.every((s) => s.soon) }]} style={`--n:${Math.max(1, g.stops.length)};--g:${g.stops[0]?.i ?? 0}`}>
       {g.title && <p class="rgrp-t"><span>{g.title}</span></p>}
       <ol class="rstops">
         {g.stops.map((s) => (

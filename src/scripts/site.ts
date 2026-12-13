@@ -1,71 +1,9 @@
-// Site script: look A's hero route and reveals, the menu, the sign-up forms and the video cards.
-// Motion stays light here; stage 5 owns the full motion pass (src/motion/).
+// Site script: the menu, the sign-up forms and the video cards.
+// The hero route and the scroll reveals live in src/motion/motion.ts (stage 5).
+import '../motion/motion';
 
 const root = document.documentElement;
 root.classList.add('js');
-
-/* ---------- hero route: the red line runs from the headline to the Zărnești pin ---------- */
-function heroRoute() {
-  const hero = document.getElementById('hero');
-  if (!hero) return;
-  const svg = hero.querySelector<SVGSVGElement>('.route');
-  const line = hero.querySelector<SVGPathElement>('.route-line');
-  const origin = hero.querySelector<SVGCircleElement>('.route-origin');
-  const fig = hero.querySelector<HTMLElement>('.hero-photo');
-  const pin = hero.querySelector<HTMLElement>('.pin');
-  const h1 = hero.querySelector<HTMLElement>('h1');
-  if (!svg || !line || !origin || !fig || !pin || !h1) return;
-
-  const casing = line.cloneNode(true) as SVGPathElement;
-  casing.setAttribute('class', 'route-case');
-  svg.insertBefore(casing, line);
-  const mq = matchMedia('(max-width: 900px)');
-
-  const layout = () => {
-    const hr = hero.getBoundingClientRect();
-    const fr = fig.getBoundingClientRect();
-    const tr = h1.getBoundingClientRect();
-    const W = hr.width, H = hr.height, mobile = mq.matches;
-    const px = fr.left - hr.left + pin.offsetLeft;
-    const py = fr.top - hr.top + pin.offsetTop;
-    const gx = mobile ? 14 : Math.max(16, tr.left - hr.left - 36);
-    const sy = tr.top - hr.top + (mobile ? 16 : 20);
-    const r = 40;
-    const runY = mobile ? Math.min(py + 56, fr.bottom - hr.top - 18) : Math.min(py + 64, H - 30);
-    const up = runY < sy;
-    const cy = up ? runY + r : runY - r;
-    const span = px - gx;
-    const d = 'M' + gx + ' ' + sy + ' L' + gx + ' ' + cy + ' Q' + gx + ' ' + runY + ' ' + (gx + r) + ' ' + runY +
-      ' C' + (gx + r + span * 0.38) + ' ' + runY + ' ' + (px - span * 0.22) + ' ' + (py + (runY - py) * 0.55) + ' ' + px + ' ' + py;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    line.setAttribute('d', d);
-    casing.setAttribute('d', d);
-    origin.setAttribute('cx', String(gx));
-    origin.setAttribute('cy', String(sy));
-  };
-
-  layout();
-  addEventListener('resize', layout);
-  addEventListener('load', layout);
-  document.fonts?.ready.then(layout);
-  mq.addEventListener('change', layout);
-}
-
-/* ---------- reveals: sections fade in once, when they come into view ---------- */
-function reveals() {
-  const show = (el: Element) => {
-    el.classList.add('in');
-    el.querySelectorAll('[data-reveal]').forEach((c) => c.classList.add('in'));
-  };
-  const els = [...document.querySelectorAll('section[data-reveal]')];
-  if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
-    }
-  }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
-  els.forEach((el) => io.observe(el));
-}
 
 /* ---------- menu: burger on phones, CURSURI / TURURI drop-downs ---------- */
 function menu() {
@@ -252,8 +190,6 @@ function videos() {
   });
 }
 
-heroRoute();
-reveals();
 menu();
 forms();
 videos();

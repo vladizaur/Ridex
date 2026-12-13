@@ -95,7 +95,7 @@ const actions = (slug: string) => [
 
   <section class="section" aria-label="RideX pe scurt">
     <div class="wrap">
-      <ul class="slides" data-reveal>
+      <ul class="slides" data-reveal="stagger">
         {h.hero.map((s: any) => <li><strong>{s.title}</strong><span>{s.subtitle}</span></li>)}
       </ul>
     </div>
@@ -103,7 +103,7 @@ const actions = (slug: string) => [
 
   <section class="section" id="despre" aria-labelledby="despre-title">
     <div class="wrap">
-      <ul class="pillars" data-reveal>
+      <ul class="pillars" data-reveal="stagger">
         {pillars.map((p) => <li><strong>{p.t}</strong><span>{p.s}</span></li>)}
       </ul>
       <div class="intro" data-reveal>
@@ -118,7 +118,7 @@ const actions = (slug: string) => [
           <p><strong>{tagline}</strong></p>
         </div>
       </div>
-      <div class="why" data-reveal>
+      <div class="why" data-reveal="stagger">
         {why.map((w) => <div><h3>{w.t}</h3><p set:html={w.p} /></div>)}
       </div>
     </div>
@@ -160,7 +160,7 @@ const actions = (slug: string) => [
         <p class="label">RideX</p>
         <h2 id="news-title">news</h2>
       </div>
-      <ul class="cards">
+      <ul class="cards" data-reveal="stagger">
         {posts.map((p) => <PostCard p={p} dateKey="modified" />)}
       </ul>
       <p class="more-link"><a class="btn btn-ghost" href="/news/"><span>Toate articolele</span></a></p>
