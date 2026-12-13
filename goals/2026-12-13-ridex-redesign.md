@@ -31,7 +31,7 @@ One command runs G2-G8: `npm run golden` (G1 is the user's pick, G9 needs the pr
 ## Stages
 | # | What | Golden asks | Files | Waits on | Status | Tokens |
 |---|---|---|---|---|---|---|
-| 1 | Looks: 3 directions as real HTML (hero + one course block, with motion), screenshots desktop + phone + motion frames; user picks | G1 | `looks/` only | none (runs beside 1) | building | |
+| 1 | Looks: 3 directions as real HTML (hero + one course block, with motion), screenshots desktop + phone + motion frames; user picks | G1 | `looks/` only | none (runs beside 2) | building | |
 | 2 | Content import: every text, price, date, team member, image, video, article and form field from the WP REST API / pages into `content/`; old-URL map; the G2/G3 check scripts | G2 (data), G3 (map) | `content/`, `public/media/`, `scripts/import/`, `scripts/golden/` | none (runs beside 1) | building | |
 | 3 | Build the site in the picked look: all pages, phone first, forms to a local test inbox, redirects | G2, G3, G4 | `src/`, `package.json`, `astro.config.*`, `redirects` | 1, 2 | not started | |
 | 4 | SEO + AEO + GEO: meta, canonical, OG images, sitemap, robots (AI crawlers), JSON-LD on every page, FAQ blocks with direct answers, llms.txt / llms-full.txt | G5, G6, G7 | `src/components/seo/`, `src/layouts/` head, `public/robots.txt`, `public/llms*.txt`, `content/faq/` | 3 | not started | |
