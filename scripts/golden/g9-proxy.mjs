@@ -19,6 +19,7 @@ export function startProxy({ target, port = 0, secret = process.env.VERCEL_AUTOM
   const up = new URL(target);
   if (up.protocol !== 'https:') throw new Error('target must be https');
   if (/(^|\.)ridex\.ro$/.test(up.hostname)) throw new Error('target must be the preview, never ridex.ro');
+  if (up.hostname === 'ridex.vercel.app') throw new Error('ridex.vercel.app is not ours: never test it');
   if (!secret) throw new Error('VERCEL_AUTOMATION_BYPASS_SECRET is not set');
   const upOrigin = up.origin;
 

@@ -3,6 +3,12 @@
 //
 //   VERCEL_AUTOMATION_BYPASS_SECRET=... node scripts/golden/g9-preview.mjs --base https://<preview>.vercel.app
 //        [--runs 3] [--out DIR] [--no-lighthouse]
+//   node scripts/golden/g9-preview.mjs --base https://<preview>.vercel.app --no-secret [--built DIR]
+//
+// --no-secret runs only the protection check, with no secret at all: every path in
+// content/old-urls.json (old and new), and with --built every file of a local build's client
+// output (pages, assets, media, og images), plus a 404 path and a form POST, must answer 401 or
+// redirect to Vercel's sign-in (vercel.com/sso-api). Nothing of the site may come back.
 //
 // 1. Protected: without the bypass, the home page, a course page, robots.txt, sitemap.xml and the
 //    form endpoint do not show the site (Vercel Authentication answers 401 or sends to its sign-in).
@@ -19,7 +25,7 @@
 //    fails on purpose here because of the noindex.
 //
 // The secret comes from the environment and is never printed. Exit code 1 when any check fails.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { args, oldUrls, pad, pool } from './lib.mjs';
@@ -33,13 +39,17 @@ const MAX_HOPS = 5;
 
 const a = args();
 const base = (typeof a.base === 'string' ? a.base : '').replace(/\/+$/, '');
-const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
-if (!base || !secret) {
-  console.error('usage: VERCEL_AUTOMATION_BYPASS_SECRET=... g9-preview.mjs --base https://<preview>.vercel.app [--runs N] [--out DIR] [--no-lighthouse]');
+const noSecret = !!a['no-secret'];
+const secret = noSecret ? '' : process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+if (!base || !secret && !noSecret) {
+  console.error('usage: VERCEL_AUTOMATION_BYPASS_SECRET=... g9-preview.mjs --base https://<preview>.vercel.app [--runs N] [--out DIR] [--no-lighthouse]\n'
+    + '       g9-preview.mjs --base https://<preview>.vercel.app --no-secret [--built DIR]');
   process.exit(2);
 }
 const host = new URL(base).host;
 if (/(^|\.)ridex\.ro$/.test(new URL(base).hostname)) { console.error('G9 runs on the preview, never on ridex.ro'); process.exit(2); }
+// ridex.vercel.app is somebody else's site (a car rental), not this project
+if (new URL(base).hostname === 'ridex.vercel.app') { console.error('ridex.vercel.app is not ours: never test it'); process.exit(2); }
 const runs = Number(a.runs || 3);
 
 const fails = [];
@@ -62,6 +72,8 @@ async function req(path, { bypass = true, method = 'GET', body } = {}) {
 }
 const metaRobots = (html) => (html.match(/<meta[^>]+name=["']robots["'][^>]*>/i) || [''])[0].match(/content=["']([^"']*)["']/i)?.[1] ?? null;
 const samePath = (p, q) => p.replace(/\/+$/, '') === q.replace(/\/+$/, '');
+
+if (noSecret) await protectionOnly();
 
 // 1. protected
 console.log(`G9 on ${base}\n\n1. Without the bypass (should not show the site):`);
@@ -142,6 +154,34 @@ if (!a['no-lighthouse']) {
 
 console.log(`\nG9 on ${base}: ${fails.length ? `${fails.length} failing` : 'all checks ok'} -> ${fails.length ? 'FAIL' : 'PASS'}`);
 process.exit(fails.length ? 1 : 0);
+
+/** --no-secret: every path must answer 401 or send to Vercel's sign-in; then exit. */
+async function protectionOnly() {
+  const paths = new Set(['/', '/robots.txt', '/sitemap.xml', '/g9-no-such-page/']);
+  for (const u of oldUrls()) { paths.add(u.old); paths.add(u.new); }
+  if (typeof a.built === 'string') {
+    for (const f of readdirSync(a.built, { recursive: true })) {
+      if (!statSync(join(a.built, f)).isFile()) continue;
+      const rel = String(f).split(/[\\/]/).join('/');
+      paths.add(encodeURI('/' + (rel.endsWith('index.html') ? rel.slice(0, -'index.html'.length) : rel)));
+    }
+  }
+  const list = [...paths].sort().map((p) => [p, {}]);
+  list.push(['/api/inbox/', { method: 'POST', body: '_form=newsletter&email=g9-protection-check%40example.invalid' }]);
+  console.log(`G9 (no secret) on ${base}: ${list.length} requests, none may show the site`);
+  const seen = new Map();
+  await pool(list, 6, async ([path, opt]) => {
+    const r = await req(path, { bypass: false, ...opt });
+    const loc = r.location ? new URL(r.location, base) : null;
+    const sso = r.status >= 300 && r.status < 400 && loc?.host === 'vercel.com' && loc.pathname.startsWith('/sso-api');
+    const key = r.status === 401 ? '401' : `${r.status}${loc ? ` -> ${loc.host}${loc.pathname}` : ''}`;
+    seen.set(key, (seen.get(key) || 0) + 1);
+    if (!sso && r.status !== 401) fail(`${opt.method || 'GET'} ${path}`, `answers ${key} without the bypass`);
+  });
+  for (const [k, n] of [...seen].sort((x, y) => y[1] - x[1])) console.log(`   ${pad(String(n), 4)} x ${k}`);
+  console.log(`\nG9 (no secret) on ${base}: ${fails.length ? `${fails.length} failing -> FAIL` : `all ${list.length} protected -> PASS`}`);
+  process.exit(fails.length ? 1 : 0);
+}
 
 /** Vercel's bypass cookie for this preview host, asked for with the header, never in a URL. */
 async function bypassCookies() {
