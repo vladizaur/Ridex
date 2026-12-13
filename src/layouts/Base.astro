@@ -2,7 +2,9 @@
 // The frame every page shares: head, top bar with the menu, the newsletter band and the footer.
 // The SEO tags (title, description, robots, canonical, Open Graph, JSON-LD) come from
 // components/seo/Seo.astro, which reads components/seo/registry.ts.
-import '../styles/global.css';
+// The site CSS is written into every page's head, not linked: a linked file costs one more network
+// round trip before the first paint on a cold visit, and that wait made one long first frame on Vercel.
+import siteCss from '../styles/global.css?inline';
 import { site, forms } from '../lib/content';
 import Seo from '../components/seo/Seo.astro';
 import contoursUrl from '../styles/contours.svg?url';
@@ -41,6 +43,7 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
   <link rel="preload" as="style" href={fonts} onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href={fonts}></noscript>
   <link rel="preload" as="image" href={contoursUrl} type="image/svg+xml">
+  <style is:inline set:html={siteCss}></style>
   <slot name="head" />
 </head>
 <body>
