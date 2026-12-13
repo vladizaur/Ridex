@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RideX: cursuri moto on-road și off-road</title>
+<meta name="description" content="Școala RideX: experiență, calificare, siguranță. Cursuri moto on-road și off-road.">
+<script src="../shared/shot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="nav__logo" href="#top"><img src="../img/ridex-logo.png" width="650" height="254" alt="RideX"></a>
+  <button class="nav__btn" type="button" aria-expanded="false" aria-controls="menu">Meniu</button>
+  <nav id="menu" class="nav__links" aria-label="Principal">
+    <ul>
+      <li><a href="#">Despre</a></li>
+      <li><a href="#course">Cursuri</a></li>
+      <li><a href="#">Tururi</a></li>
+      <li><a href="#">Știri</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero__flame" aria-hidden="true"></div>
+    <div class="hero__photo">
+      <img src="../img/water-splash.jpg" width="1600" height="886" alt="Motociclist care străbate un râu, într-un val de stropi de apă">
+      <div class="hero__shade"></div>
+    </div>
+
+    <div class="hero__body">
+      <h1 id="h1" class="hero__title">
+        <span class="w">Experiență.</span>
+        <span class="w">Calificare.</span>
+        <span class="w">Siguranță.</span>
+      </h1>
+      <p class="hero__sub">Cu cât ești mai bun în șa, cu atât te bucuri mai mult de drum și de senzații, iar școala RideX îți va transmite din experiența instructorilor calificați, ajutându-te să te perfecționezi și să duci la nivelul următor îndemânarea, controlul și distracția pe două roți.</p>
+      <p class="hero__cta">
+        <a class="btn btn--primary" href="#"><span>Înscrie-te</span></a>
+        <a class="btn btn--ghost" href="#"><span>Cursuri moto</span></a>
+      </p>
+      <ul class="stats">
+        <li><span class="sr">10</span><b class="stat" aria-hidden="true"><i class="num" style="--to:10"></i></b><span class="lbl">ani de experiență</span></li>
+        <li><span class="sr">1500+</span><b class="stat" aria-hidden="true"><i class="num" style="--to:1500"></i>+</b><span class="lbl">cursanți</span></li>
+        <li><span class="sr">6</span><b class="stat" aria-hidden="true"><i class="num" style="--to:6"></i></b><span class="lbl">instructori calificați</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="course" class="course" data-reveal aria-labelledby="course-title">
+    <div class="card" data-reveal>
+      <div class="card__shape" aria-hidden="true"></div>
+      <div class="card__photo">
+        <img src="../img/forest-trail.jpg" width="1600" height="1066" alt="Motociclist pe un drum de pădure, cu motocicleta de aventură încărcată">
+      </div>
+      <div class="card__text">
+        <h2 id="course-title" class="card__title" data-reveal style="--i:0">Off-Road Camp</h2>
+        <p class="card__desc" data-reveal style="--i:1">RideX Off-Road Camp este un melanj între un modul standard de training și o aventură pe meleaguri frumoase. Câteva zile de învățare, practică în teren și camaraderie.</p>
+        <div class="card__buy" data-reveal style="--i:2">
+          <p class="price"><span class="price__wipe"><span class="price__num">1.950</span> <span class="price__cur">RON</span></span></p>
+          <p class="card__note">max 15 locuri<br>Prețul include TVA.</p>
+        </div>
+        <div class="cal" data-reveal style="--i:3">
+          <p class="cal__label">Calendar 2026</p>
+          <ul class="chips">
+            <li><a class="chip" id="chip1" href="#"><span><b>Level 1</b> 29 - 31 Mai</span></a></li>
+            <li><a class="chip" id="chip2" href="#"><span><b>Level 1</b> 26 - 28 Iunie</span></a></li>
+            <li><span class="chip chip--soon"><span><b>Level 2</b> în curând</span></span></li>
+          </ul>
+        </div>
+        <p class="card__cta" data-reveal style="--i:4">
+          <a class="btn btn--primary" id="enroll" href="#"><span>Înscrie-te</span></a>
+          <a class="btn btn--ghost" href="#"><span>Vezi detalii</span></a>
+          <span class="card__where">Zărnești, Jud. Brașov</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="../img/ridex-logo.png" width="650" height="254" alt="RideX">
+  <a href="mailto:office@ridex.ro">office@ridex.ro</a>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

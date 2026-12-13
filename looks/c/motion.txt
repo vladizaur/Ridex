@@ -1,0 +1,3 @@
+vh=900&t=620
+vh=900&reveal=%23course&t=420&offset=60
+vh=900&reveal=%23course&hover=.card,%23enroll,%23chip1&offset=60
