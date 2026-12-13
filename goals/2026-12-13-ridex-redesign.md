@@ -72,6 +72,24 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 ## Chats
 | Name | Id | Job | Branch | State |
 |---|---|---|---|---|
+| GOAL · RIDEX | local_10d243e3-91a7-4ebb-81d9-1b8ed702bc48 | main chat | main | reporting |
+| RIDEX 1 · three looks | local_219ea131-290f-4acc-9588-245bed82d9b6 | stage 1 builder | claude/stage-1-looks-2ca6fd | building |
+| RIDEX 2 · content import | local_349c4bff-d7a0-413a-a785-e2c187308f1c | stage 2 builder | claude/stage-2-content-10e3ed | building |
+| RIDEX 3 · spare | local_eba33431-ec21-41c0-a241-d9bbb31da462 | spare | claude/ridex-3-spare-bd2073 | waiting |
+| RIDEX 4 · spare | local_fb8bc6c2-8352-4197-a720-7f50767892dd | spare | claude/ridex-4-spare-4617bc | waiting |
+| RIDEX 5 · spare | local_f42b274d-42df-4464-91c0-7197bae63afe | spare | claude/ridex-5-spare-26a10b | waiting |
+| RIDEX 6 · spare | local_4ed43dcf-4c27-4b2a-b9ab-8a91f6d2750c | spare | claude/ridex-6-spare-51d6c0 | waiting |
+| RIDEX 7 · spare | local_fab2f0f4-5d9e-4081-a885-13ba360a9367 | spare | claude/ridex-7-spare-902e09 | waiting |
+| RIDEX 8 · spare | local_ef7414a9-6c41-495c-aeb0-19bfb3916062 | spare | claude/ridex-8-spare-2845bd | waiting |
+| RIDEX 9 · spare | local_6bc91d4c-e85a-4b11-afbb-504a2739dbe7 | spare | claude/ridex-9-spare-f5ccb6 | waiting |
+| RIDEX 10 · spare | local_02cc8835-734e-41a0-bee4-761396f2e53e | spare | claude/ridex-10-spare-732fbd | waiting |
+| RIDEX 11 · spare | local_6bd4f60e-cf33-40a7-a888-2bf89e1ebcd1 | spare | claude/ridex-11-spare-51df3d | waiting |
+| RIDEX 12 · spare | local_1e9e6fb6-d7ba-4c7f-a493-357490bed13d | spare | claude/ridex-12-spare-4ef66e | waiting |
+| RIDEX 13 · spare | local_90772612-5582-438b-97a1-538479c8295d | spare | claude/ridex-13-spare-16f25b | waiting |
+| RIDEX 14 · spare | local_31251ed2-0ee3-461f-a9a5-f6bcfe1544a1 | spare | claude/ridex-14-spare-8f4317 | waiting |
+| RIDEX 15 · spare | local_9ee7505c-1bf8-41c1-aa42-4deac446601f | spare | claude/ridex-15-spare-8ea02a | waiting |
+| RIDEX 16 · spare | local_a817185c-70a2-4fb9-8c35-8d2233080e77 | spare | claude/ridex-16-spare-554e25 | waiting |
+| RIDEX 17 · spare | local_00918370-fe9b-44b5-afd0-ac6ae1647a4f | spare | claude/ridex-17-spare-3557d3 | waiting |
 
 ## Added on the way
 | The user's words | Where it goes | Done? |
@@ -83,3 +101,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 
 ## Score log
 2026-12-13: 0/9 golden asks pass, plan written, nothing built.
+2026-12-13: yes to the whole sheet; ~/Desktop/RideX with git; 17 sub-chats started (2 builders + 15 spares); 1 of 18 left to start.
