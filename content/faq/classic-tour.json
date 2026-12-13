@@ -1,0 +1,37 @@
+[
+  {
+    "q": "Cât costă RideX Classic Tour?",
+    "a": "RideX Classic Tour costă 1.990 RON cu cameră single sau 2.450 RON cu cameră dublă, cu TVA inclus. Plata se face prin transfer bancar (OP), după ce îți confirmăm prin e-mail că ai loc.",
+    "source": "content/data/courses.json (price); content/pages/classic-tour.md (TVA, plata)"
+  },
+  {
+    "q": "Când are loc Classic Tour în 2026?",
+    "a": "Datele Classic Tour pentru 2026 nu sunt anunțate încă: calendarul spune „în curând”. Turul durează 4 zile, de joi până duminică.",
+    "source": "content/pages/classic-tour.md (calendar 2026: in curind; De Joi până Duminică)"
+  },
+  {
+    "q": "Cât durează Classic Tour și unde este cazarea?",
+    "a": "Classic Tour durează 4 zile, de joi până duminică, iar cazarea este la Cetatea Sighișoara. Etapele zilnice au între 250 și 350 km, numai pe asfalt.",
+    "source": "content/pages/classic-tour.md (Informații)"
+  },
+  {
+    "q": "Câte locuri sunt la Classic Tour?",
+    "a": "La Classic Tour sunt maximum 20 de locuri. Turul este self guided, în grupuri recomandate de 2-4 motociclete, iar singura condiție este ca nimeni să nu meargă singur.",
+    "source": "content/pages/classic-tour.md (MAX 20 locuri, Informații)"
+  },
+  {
+    "q": "Pentru ce motociclete este Classic Tour?",
+    "a": "Classic Tour este pentru toți motocicliștii, dar mai ales pentru cei care merg pe clasice, modern clasice și cruisere. Dacă ai alt tip de motocicletă, putem face și excepții.",
+    "source": "content/pages/classic-tour.md (Informații)"
+  },
+  {
+    "q": "Ce este inclus în prețul Classic Tour?",
+    "a": "Prețul include 4 zile de tur, 3 nopți de cazare în cameră single sau dublă cu mic dejun și cină, 2 mese de prânz (vineri și sâmbătă) și track GPS pentru fiecare zi. Mai sunt incluse instructorul on-road și tourguide, mașina de asistență cu transportul bagajelor și materialele foto și video după tur.",
+    "source": "content/pages/classic-tour.md (Precizări)"
+  },
+  {
+    "q": "Am nevoie de GPS la Classic Tour?",
+    "a": "Da, ai nevoie de un aparat GPS sau de un telefon cu o aplicație care deschide fișiere .gpx, pentru că navighezi după track-urile zilnice. Alternativ, poți merge împreună cu un prieten care are navigație.",
+    "source": "content/pages/classic-tour.md (Cerințe)"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Cât costă RideX Off-Road Camp?",
+    "a": "RideX Off-Road Camp costă 1.950 RON, cu TVA inclus. Plata se face prin transfer bancar (OP), după ce îți confirmăm prin e-mail că ai loc la data aleasă.",
+    "source": "content/data/courses.json (price); content/pages/off-road-camp.md (TVA, plata)"
+  },
+  {
+    "q": "Când are loc Off-Road Camp în 2026?",
+    "a": "În 2026, Off-Road Camp Level 1 are loc pe 29 - 31 mai și pe 26 - 28 iunie. Datele pentru Level 2 vor fi anunțate în curând.",
+    "source": "content/pages/off-road-camp.md (calendar 2026)"
+  },
+  {
+    "q": "Câte locuri sunt la Off-Road Camp?",
+    "a": "La fiecare sesiune Off-Road Camp sunt maximum 15 locuri. Te înscrii din formularul de pe această pagină, iar locul se confirmă prin e-mail.",
+    "source": "content/pages/off-road-camp.md (max 15 locuri, Număr de participanți: maxim 15)"
+  },
+  {
+    "q": "Unde are loc Off-Road Camp?",
+    "a": "Off-Road Camp are loc în Zărnești, județul Brașov. Cazarea nu este inclusă în preț.",
+    "source": "content/pages/off-road-camp.md (Localizare, Prețul nu include)"
+  },
+  {
+    "q": "Cât durează Off-Road Camp?",
+    "a": "Off-Road Camp durează 3 zile de training și expediție. Sâmbătă, masa de prânz este la circuit și este inclusă în preț.",
+    "source": "content/data/courses.json (duration); content/pages/off-road-camp.md (Prețul include)"
+  },
+  {
+    "q": "Ce este inclus în prețul Off-Road Camp?",
+    "a": "Prețul include cursul, băuturile răcoritoare pe parcursul orelor de curs, snacks și masa de prânz de sâmbătă la circuit. Nu sunt incluse cazarea, micul dejun și cina.",
+    "source": "content/pages/off-road-camp.md (Prețul de participare include / nu include)"
+  },
+  {
+    "q": "Ce permis și ce echipament îmi trebuie pentru Off-Road Camp?",
+    "a": "Ai nevoie de permis de conducere categoria A și de motocicleta ta, cu anvelope mixte sau de off-road. Echipamentul obligatoriu: cizme, pantaloni cu protecții pentru genunchi, geacă cu protecții pentru coate, umeri și spate, mănuși și cască.",
+    "source": "content/pages/off-road-camp.md (Cerințe)"
+  },
+  {
+    "q": "Pot veni la Off-Road Camp dacă sunt începător în off-road?",
+    "a": "Da, Level 1 (Basic) este nivelul de start, iar fiecare exercițiu se adaptează la nevoie pentru fiecare participant. Nimeni nu este obligat să facă exerciții în afara zonei personale de confort.",
+    "source": "content/pages/off-road-camp.md (Off-Road Camp Basic / Intermediate / Advanced, Alte precizări); content/data/forms.json (Off-Road Camp 2026 Level 1 (Basic))"
+  }
+]

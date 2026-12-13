@@ -1,0 +1,45 @@
+---
+// Stage 4: the SEO part of <head> on every page: title, description, robots, canonical,
+// Open Graph, Twitter card and one JSON-LD @graph. Every fact comes from registry.ts.
+// A page missing from the registry still gets its title and description from Base, but is
+// marked noindex and logged, so g5 catches it.
+import { entryFor, graphFor, urlOf, abs, ogImageOf, bucharest, ROBOTS_INDEX, ROBOTS_NOINDEX, SITE_NAME } from './registry';
+
+interface Props { title: string; seoTitle?: string; description?: string }
+const p = Astro.props;
+const e = entryFor(Astro.url.pathname);
+if (!e) console.warn(`[seo] ${Astro.url.pathname} is missing from src/components/seo/registry.ts`);
+
+const title = e?.title ?? p.seoTitle ?? p.title;
+const description = e?.description ?? p.description ?? '';
+const canonical = e && e.kind !== '404' ? urlOf(e.path) : undefined;
+const robots = e?.index ? ROBOTS_INDEX : ROBOTS_NOINDEX;
+const image = e ? abs(ogImageOf(e)) : undefined;
+const alt = e?.image.alt || title;
+const post = e?.kind === 'post' ? e.doc!.data : undefined;
+// "</" inside JSON-LD would end the script element early.
+const ld = e ? JSON.stringify(graphFor(e)).replace(/</g, '\\u003c') : undefined;
+---
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="robots" content={robots}>
+{canonical && <link rel="canonical" href={canonical}>}
+<meta property="og:type" content={post ? 'article' : 'website'}>
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content={SITE_NAME}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{canonical && <meta property="og:url" content={canonical}>}
+{image && <meta property="og:image" content={image}>}
+{image && <meta property="og:image:type" content="image/jpeg">}
+{image && <meta property="og:image:width" content="1200">}
+{image && <meta property="og:image:height" content="630">}
+{image && <meta property="og:image:alt" content={alt}>}
+{post && <meta property="article:published_time" content={bucharest(post.date)}>}
+{post && <meta property="article:modified_time" content={bucharest(post.modified || post.date)}>}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+{image && <meta name="twitter:image" content={image}>}
+{image && <meta name="twitter:image:alt" content={alt}>}
+{ld && <script is:inline type="application/ld+json" set:html={ld} />}

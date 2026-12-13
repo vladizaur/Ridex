@@ -8,7 +8,7 @@
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
     "serve": "HOST=127.0.0.1 PORT=4321 node ./dist/server/entry.mjs",
-    "golden": "node scripts/golden/g2-parity.mjs --base http://127.0.0.1:4321 && node scripts/golden/g3-redirects.mjs --base http://127.0.0.1:4321 && node scripts/golden/g4-signup.mjs --base http://127.0.0.1:4321"
+    "golden": "node scripts/golden/g2-parity.mjs --base http://127.0.0.1:4321 && node scripts/golden/g3-redirects.mjs --base http://127.0.0.1:4321 && node scripts/golden/g4-signup.mjs --base http://127.0.0.1:4321 && node scripts/golden/g5-seo.mjs --base http://127.0.0.1:4321 && node scripts/golden/g6-jsonld.mjs --base http://127.0.0.1:4321 && node scripts/golden/g7-answers.mjs --base http://127.0.0.1:4321"
   },
   "engines": {
     "node": ">=22.23"
@@ -16,5 +16,9 @@
   "dependencies": {
     "@astrojs/node": "^11.2.0",
     "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "lighthouse": "^13.8.0",
+    "sharp": "^0.35.6"
   }
 }
