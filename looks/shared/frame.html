@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>frame</title>
+<!--
+  Phone screenshots: headless Chrome will not lay a window out narrower than about 500 px,
+  so shoot.sh loads the page in an iframe of the right width, scaled up to fill the window.
+  ?w=375&h=760&s=2&src=<url-encoded page url>: a w x h viewport drawn s times larger (s=2 gives a 750 px wide picture).
+  Copies data-h and data-shot from the page when it is ready.
+-->
+<style>html, body { margin: 0; background: #fff; } iframe { display: block; border: 0; transform-origin: 0 0; }</style>
+</head>
+<body>
+<iframe id="f" title="page"></iframe>
+<script>
+  var q = new URLSearchParams(location.search), f = document.getElementById('f'), root = document.documentElement;
+  f.style.width = (parseInt(q.get('w'), 10) || 375) + 'px';
+  f.style.height = (parseInt(q.get('h'), 10) || 760) + 'px';
+  f.style.transform = 'scale(' + (parseFloat(q.get('s')) || 1) + ')';
+  f.src = q.get('src');
+  (function wait() {
+    var d = null;
+    try { d = f.contentDocument && f.contentDocument.documentElement; } catch (e) {}
+    if (d && d.getAttribute('data-shot') === 'ready') {
+      if (d.hasAttribute('data-h')) root.setAttribute('data-h', d.getAttribute('data-h'));
+      root.setAttribute('data-shot', 'ready');
+      return;
+    }
+    setTimeout(wait, 50);
+  })();
+</script>
+</body>
+</html>

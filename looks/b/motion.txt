@@ -1,0 +1,3 @@
+vh=900&t=1650
+vh=900&reveal=%23course&t=180
+vh=900&reveal=%23course&hover=.btn-primary,.ticket

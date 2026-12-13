@@ -1,0 +1,3 @@
+vh=900&t=1500
+vh=900&reveal=%23course&t=1650&offset=80
+vh=900&reveal=%23course&hover=.sheet%20.btn-primary,.stop.s2,.sheet&offset=80
