@@ -25,7 +25,7 @@ One command runs G2-G8: `npm run golden` (G1 is the user's pick, G9 needs the pr
 | G5 | Run Lighthouse (mobile) on home, a course, a tour, an article | SEO 100, Accessibility >= 95, Best Practices >= 95, Performance >= 90; unique title + description, canonical, OG image per page; every image has alt; sitemap.xml lists every page | scores table from Lighthouse JSON | PASS 2026-12-13 (local build, main chat re-run, Lighthouse 13.8 mobile median of 3): home 95/100/100/100, /off-road-camp/ 91/100/100/100, /ridex-transylvania-tour/ 94/100/100/100, article 95/100/100/100; head checks pass |
 | G6 | Validate the structured data of every page | JSON-LD parses, 0 errors on a local validator: Organization/LocalBusiness, Course + CourseInstance (dates) + Offer (RON), tours as Event/TouristTrip, Person for the 6 instructors, VideoObject for the 15 videos, FAQPage, Article, BreadcrumbList | validator output | PASS 2026-12-13: 26 pages, 27 JSON-LD blocks, 437 nodes, 0 errors, required fields present |
 | G7 | Ask 12 real questions a rider asks ("Cât costă Off-Road Camp?", "Când e în 2026?", "Câte locuri?", "Cine sunt instructorii?"...) | each answer sits in the first two sentences of an FAQ on the right page and in /llms.txt; robots.txt lets GPTBot, ClaudeBot, PerplexityBot, Google-Extended in. Only real facts: a question the site cannot answer goes to "Needs the user", never made up | script output 12/12 + robots.txt | PASS 2026-12-13: 12/12 questions; llms.txt, llms-full.txt, robots.txt pass; 10 facts the content lacks wait under Needs the user |
-| G8 | Scroll home and a course page, desktop and phone | hero motion, scroll reveals and page transitions run; no frame over 50 ms in a Chrome trace; CLS < 0.05; with "reduce motion" on, nothing moves | frame stats + frames as pictures | |
+| G8 | Scroll home and a course page, desktop and phone | hero motion, scroll reveals and page transitions run; no frame over 50 ms in a Chrome trace; CLS < 0.05; with "reduce motion" on, nothing moves | frame stats + frames as pictures | PASS 2026-12-13 (local build, main chat re-run): 60/60; home and /off-road-camp/ at 1440 and 375, max frame 33.4 ms, CLS <= 0.011, reduced motion: nothing moves; Lighthouse Perf 98/91/94 after motion |
 | G9 | Open the protected preview link | every page 200 on a Vercel preview URL (not ridex.ro), every page carries noindex there, G5 re-run on that URL | URL/status list + header + scores | |
 
 ## Stages
@@ -35,8 +35,8 @@ One command runs G2-G8: `npm run golden` (G1 is the user's pick, G9 needs the pr
 | 2 | Content import: every text, price, date, team member, image, video, article and form field from the WP REST API / pages into `content/`; old-URL map; the G2/G3 check scripts | G2 (data), G3 (map) | `content/`, `public/media/`, `scripts/import/`, `scripts/golden/` | none (runs beside 1) | done, merged (3268200): g2 442/442 facts on old site and content/, g3 27/27 old URLs 200, media 5.8 MB, Node v26.15.0 in ~/.local | |
 | 3 | Build the site in look A (`looks/a/`): all pages, phone first, forms to a local test inbox, redirects | G2, G3, G4 | `src/`, `package.json`, `astro.config.*`, `redirects` | 1, 2 | done, merged (3d17bfb); main chat re-ran: G2 442/442, G3 27/27, G4 9/9 | |
 | 4 | SEO + AEO + GEO: meta, canonical, OG images, sitemap, robots (AI crawlers), JSON-LD on every page, FAQ blocks with direct answers, llms.txt / llms-full.txt | G5, G6, G7 | `src/components/seo/`, `src/layouts/` head, `public/robots.txt`, `public/llms*.txt`, `content/faq/` | 3 | done, merged (da0f10d); main chat re-ran G2-G7, all pass | |
-| 5 | Motion + speed: hero motion, smooth scroll, scroll reveals, page transitions, micro-interactions; reduced motion; performance budget held | G8, G5 (perf stays) | `src/motion/`, `src/styles/`, component motion hooks | 4 | building (RIDEX 5) | |
-| 6 | Preview online + full run: protected Vercel preview with noindex, every golden ask re-run on it, fixes | G9, all re-run | `vercel.json`, `scripts/golden/` | 5 | not started | |
+| 5 | Motion + speed: hero motion, smooth scroll, scroll reveals, page transitions, micro-interactions; reduced motion; performance budget held | G8, G5 (perf stays) | `src/motion/`, `src/styles/`, component motion hooks | 4 | done, merged (14c6c8b); main chat re-ran G2-G8, all pass | |
+| 6 | Preview online + full run: protected Vercel preview with noindex, every golden ask re-run on it, fixes | G9, all re-run | `vercel.json`, `scripts/golden/` | 5 | building (RIDEX 6) | |
 
 ## Cost
 Estimate: ~150M tokens, range 120-250M. From the last plan (2026-12-11-raport-unificat: 219M in 20 chats for 6 stages + 2 apps; builders 7-64M each, main chat 35M, a spare 91k to open). A website has fewer lines of logic but many screenshots, so builders run about the same.
@@ -76,9 +76,9 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | RIDEX 1 · three looks (done) | local_219ea131-290f-4acc-9588-245bed82d9b6 | stage 1 builder | claude/stage-1-looks-2ca6fd | merged, archived |
 | RIDEX 2 · content import (done) | local_349c4bff-d7a0-413a-a785-e2c187308f1c | stage 2 builder | claude/stage-2-content-10e3ed | merged, archived |
 | RIDEX 3 · site build (done) | local_eba33431-ec21-41c0-a241-d9bbb31da462 | stage 3 builder | claude/ridex-3-spare-bd2073 | merged, archived |
-| RIDEX 4 · SEO AEO GEO (done) | local_fb8bc6c2-8352-4197-a720-7f50767892dd | stage 4 builder | claude/ridex-4-spare-4617bc | merged |
-| RIDEX 5 · motion | local_f42b274d-42df-4464-91c0-7197bae63afe | stage 5 builder | claude/ridex-5-spare-26a10b | building |
-| RIDEX 6 · spare | local_4ed43dcf-4c27-4b2a-b9ab-8a91f6d2750c | spare | claude/ridex-6-spare-51d6c0 | waiting |
+| RIDEX 4 · SEO AEO GEO (done) | local_fb8bc6c2-8352-4197-a720-7f50767892dd | stage 4 builder | claude/ridex-4-spare-4617bc | merged, archived |
+| RIDEX 5 · motion (done) | local_f42b274d-42df-4464-91c0-7197bae63afe | stage 5 builder | claude/ridex-5-spare-26a10b | merged, archived |
+| RIDEX 6 · preview | local_4ed43dcf-4c27-4b2a-b9ab-8a91f6d2750c | stage 6 builder | claude/ridex-6-spare-51d6c0 | building |
 | RIDEX 7 · spare | local_fab2f0f4-5d9e-4081-a885-13ba360a9367 | spare | claude/ridex-7-spare-902e09 | waiting |
 | RIDEX 8 · spare | local_ef7414a9-6c41-495c-aeb0-19bfb3916062 | spare | claude/ridex-8-spare-2845bd | waiting |
 | RIDEX 9 · spare | local_6bc91d4c-e85a-4b11-afbb-504a2739dbe7 | spare | claude/ridex-9-spare-f5ccb6 | waiting |
@@ -119,3 +119,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 2026-12-13: stage 3 built; shots and G4 walk shown; still 1/9 confirmed (G3, G4 reported passing, checked at merge; G2 waits on the 4-fact fix).
 2026-12-13: 4/9 golden asks pass (G1-G4, local build); stage 3 merged; stage 4 handed to RIDEX 4; 13 spares waiting.
 2026-12-13: 7/9 golden asks pass (G1-G7, local build, re-run by main chat); stage 4 merged; stage 5 handed to RIDEX 5; 12 spares waiting.
+2026-12-13: 8/9 golden asks pass (G1-G8, local build, re-run by main chat); stage 5 merged; stage 6 (Vercel preview, G9) handed to RIDEX 6; 11 spares waiting.
