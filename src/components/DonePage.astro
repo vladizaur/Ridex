@@ -1,9 +1,12 @@
 ---
-// A "sent" page the local test endpoint sends you to after a form. Not on the old site.
+// A "sent" page the form endpoint sends you to after a form. Not on the old site.
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 interface Props { title: string; text: string; back?: { href: string; text: string } }
 const { title, text, back = { href: '/', text: 'Înapoi acasă' } } = Astro.props;
+// The test-inbox/ note is true only on the local build (Node adapter). A build on Vercel (the
+// preview, which keeps nothing) and the later live build (RIDEX_LIVE=1) show the plain confirmation.
+const localTest = !process.env.VERCEL && process.env.RIDEX_LIVE !== '1';
 ---
 <Base title={title} seoTitle={`${title} • RideX`} newsletter={false}>
   <PageHead title={title} kicker="RideX" />
@@ -11,7 +14,7 @@ const { title, text, back = { href: '/', text: 'Înapoi acasă' } } = Astro.prop
     <div class="wrap">
       <div class="done-box" role="status">
         <p>{text}</p>
-        <p class="test-note">Test local: ce ai trimis s-a salvat doar pe acest calculator, în <code>test-inbox/</code>. Nimic nu a plecat spre e-mail, WordPress sau Brevo.</p>
+        {localTest && <p class="test-note">Test local: ce ai trimis s-a salvat doar pe acest calculator, în <code>test-inbox/</code>. Nimic nu a plecat spre e-mail, WordPress sau Brevo.</p>}
       </div>
       <p class="more-link"><a class="btn btn-primary" href={back.href}><span>{back.text}</span></a></p>
     </div>
