@@ -1,0 +1,37 @@
+[
+  {
+    "q": "Ce este RideX?",
+    "a": "RideX (Motorcycle Riding Experience) organizează cursuri moto off-road și on-road și tururi moto. Este o inițiativă a lui Matei Albulescu, realizată prin societatea comercială RED GARAGE SRL.",
+    "source": "content/data/site.json (description, company)"
+  },
+  {
+    "q": "Ce cursuri moto oferă RideX?",
+    "a": "RideX are două cursuri: Off-Road Camp, 3 zile de training off-road în Zărnești, jud. Brașov (1.950 RON), și Cornering Experience, o zi de training pe circuitul Motor Park din Adâncata, Ialomița (1.490 RON). Ambele prețuri includ TVA.",
+    "source": "content/data/courses.json"
+  },
+  {
+    "q": "Ce tururi moto organizează RideX?",
+    "a": "RideX organizează Classic Tour, 4 zile pe asfalt cu cazare la Cetatea Sighișoara (1.990 RON cameră single, 2.450 RON cameră dublă), și Transylvania Tour, 5 zile prin munții Carpați, peste 50% off-road (5.950 RON). Datele pentru 2026 ale ambelor tururi vor fi anunțate în curând.",
+    "source": "content/data/courses.json; content/pages/classic-tour.md; content/pages/ridex-transylvania-tour.md"
+  },
+  {
+    "q": "Cine sunt instructorii RideX?",
+    "a": "Echipa RideX are 6 instructori: Matei Albulescu (fondator, CEO și instructor), Sanyi Kovacs, Ștefan Tomiță, Ovidiu Morar, Andrei Dicu și Flaviu Olinca. RideX are 10 ani de experiență și peste 1500 de cursanți.",
+    "source": "content/data/team.json; content/data/home.json (stats)"
+  },
+  {
+    "q": "Cum mă înscriu și cum plătesc?",
+    "a": "Te înscrii din formularul de înscriere de pe pagina cursului sau a turului ales. După ce îți confirmăm prin e-mail că ai loc, plătești prin transfer bancar (OP); prețurile includ TVA.",
+    "source": "content/pages/off-road-camp.md, cornering-experience.md, classic-tour.md, ridex-transylvania-tour.md (plata)"
+  },
+  {
+    "q": "Primesc banii înapoi dacă nu mai pot participa?",
+    "a": "Da, dacă anunți RED GARAGE / RIDEX în scris cu cel puțin 14 zile calendaristice înainte de eveniment, primești înapoi suma plătită în avans. Dacă anunți mai târziu, suma nu se returnează, cu excepția cazurilor de boală sau accident dovedite cu documente.",
+    "source": "content/pages/termeni-si-conditii.md (1.14)"
+  },
+  {
+    "q": "Cum iau legătura cu RideX?",
+    "a": "Scrie-ne la office@ridex.ro sau trimite-ne un mesaj din formularul de pe pagina Contact. Ne găsești și pe Facebook, Instagram și YouTube.",
+    "source": "content/data/site.json (emails, social); content/pages/contact.md"
+  }
+]

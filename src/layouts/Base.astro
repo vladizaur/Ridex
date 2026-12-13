@@ -1,14 +1,20 @@
 ---
 // The frame every page shares: head, top bar with the menu, the newsletter band and the footer.
-// Stage 4 fills <slot name="head"/> with SEO tags; nothing here sets robots, canonical or JSON-LD.
+// The SEO tags (title, description, robots, canonical, Open Graph, JSON-LD) come from
+// components/seo/Seo.astro, which reads components/seo/registry.ts.
 import '../styles/global.css';
 import { site, forms } from '../lib/content';
+import Seo from '../components/seo/Seo.astro';
+import contoursUrl from '../styles/contours.svg?url';
 
 interface Props { title: string; seoTitle?: string; description?: string; newsletter?: boolean }
 const { title, seoTitle, description, newsletter = true } = Astro.props;
 const path = Astro.url.pathname;
 const nl = (forms as any).newsletter;
 const company = (site as any).company;
+// The web fonts load without holding up the first paint (display=swap shows the fallback until
+// they arrive); the contour picture behind the page headers is fetched before the CSS asks for it.
+const fonts = 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Source+Serif+4:opsz,wght@8..60,300..900&display=swap';
 
 const labelOf = (l: string) => l.charAt(0) + l.slice(1).toLowerCase();
 const nav = (site as any).nav.map((n: any) => ({
@@ -25,12 +31,13 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script is:inline>document.documentElement.classList.add('js')</script>
-  <title>{seoTitle ?? title}</title>
-  <meta name="description" content={description ?? (site as any).description}>
+  <Seo title={title} seoTitle={seoTitle} description={description} />
   <link rel="icon" href={(site as any).icons[0]} type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Source+Serif+4:opsz,wght@8..60,300..900&display=swap">
+  <link rel="preload" as="style" href={fonts} onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href={fonts}></noscript>
+  <link rel="preload" as="image" href={contoursUrl} type="image/svg+xml">
   <slot name="head" />
 </head>
 <body>

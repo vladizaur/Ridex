@@ -99,6 +99,17 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 - ANSWERED 2026-12-13, Classic Tour price, user: "Ca pe pagină" -> single 1.990 RON, double 2.450 RON everywhere (page and form). Sent to RIDEX 3, which may fix only that pair in content/.
 - Default taken for stage 3 (say if not): the 2 old links that already give 404 (/off-road-camp-by-honda/, /transilvania-tour/) get a 301 to /off-road-camp/ and /ridex-transylvania-tour/.
 - Facts the site does not state yet, if G7 questions need them (place of the camps, which motorcycle, what to bring, how to pay).
+- OPEN 2026-12-13, stage 4: 10 facts content/ cannot answer (FAQ and JSON-LD show only what the site says until the user answers):
+  1. Care sunt datele noului sezon pentru Classic Tour și Transylvania Tour? Pagini: "in curind"; formulare: "Classic Tour 2025, Mai 8 - 11 [ LOCURI EPUIZATE ]" și "Transilvania Tour 2025, Septembrie 22 - 28 [ LOCURI EPUIZATE ]".
+  2. Când are loc Off-Road Camp Level 2? Pagina: "Level 2 în curând"; formularul: "DATA MODUL ADVANCED: 3 - 5 Iulie".
+  3. Cornering: ce date sunt publice? Pagina: 19 Mai, 2, 9, 30 Iunie; formularul adaugă "6 Mai (Exclusiv pentru clientii Indian Motorcycles)" și "19 Mai (Exclusiv pentru clientii Mototehnica)".
+  4. Transylvania Tour durează 5 sau 6 zile? Pagina: "5 zile prin munții carpați", dar și "6 zile cazare cu mic dejun".
+  5. Transylvania Tour "disponibilitate: 1 loc": pentru ce dată? Pagina nu are dată ("in curind").
+  6. Traseul Classic Tour rămâne cel de pe pagină (8 Mai București – Sighișoara … 11 Mai retur), cu formularul pe 2025?
+  7. "Prețul include taxa de acces pe circuit pentru ziua respectivă" apare și la Off-Road Camp, Classic Tour și Transylvania Tour: e valabil acolo?
+  8. Telefon, cazare recomandată, închiriere motocicletă? Site: niciun telefon (doar office@ridex.ro, matei.albulescu@ridex.ro); Off-Road: "nu include cazarea"; nimic despre închiriere.
+  9. Care sunt datele 2027? Toate datele 2026 (Off-Road 29 - 31 Mai, 26 - 28 Iunie; Cornering 19 Mai - 30 Iunie) au trecut.
+  10. Cine semnează cele 5 articole? Toate au author: null; markup-ul pune RideX ca autor.
 
 ## Score log
 2026-12-13: 0/9 golden asks pass, plan written, nothing built.

@@ -6,6 +6,7 @@ import CourseSheet from '../components/CourseSheet.astro';
 import VideoGrid from '../components/VideoGrid.astro';
 import Team from '../components/Team.astro';
 import PostCard from '../components/PostCard.astro';
+import Faq from '../components/seo/Faq.astro';
 import { page, home, posts, partners, course } from '../lib/content';
 import { parse, para, inline, type Block } from '../lib/md';
 
@@ -165,6 +166,8 @@ const actions = (slug: string) => [
       <p class="more-link"><a class="btn btn-ghost" href="/news/"><span>Toate articolele</span></a></p>
     </div>
   </section>
+
+  <Faq page="home" />
 
   <section class="section" aria-labelledby="partners-title">
     <div class="wrap">

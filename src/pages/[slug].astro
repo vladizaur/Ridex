@@ -23,7 +23,7 @@ const body = render(stripTail(parse(p.body)), { shift: 0 });
     </PageHead>
     <div class="section">
       <div class="wrap post">
-        {img && <figure class="post-fig"><img src={img} alt="" width="1200" height="800" decoding="async"></figure>}
+        {img && <figure class="post-fig"><img src={img} alt={d.featuredImage?.alt || d.title} width="1200" height="800" decoding="async"></figure>}
         <div class="prose" set:html={body} />
         {tags.length > 0 && (
           <ul class="chips" aria-label="Etichete">{tags.map((t) => <li><span>#{t.name}</span></li>)}</ul>

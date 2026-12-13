@@ -1,0 +1,37 @@
+[
+  {
+    "q": "Cât costă RideX Cornering Experience?",
+    "a": "RideX Cornering Experience costă 1.490 RON, cu TVA și taxa de acces pe circuit incluse. Plata se face prin transfer bancar (OP), după ce îți confirmăm prin e-mail că ai loc.",
+    "source": "content/data/courses.json (price); content/pages/cornering-experience.md (TVA, taxa de acces, plata)"
+  },
+  {
+    "q": "Când are loc Cornering Experience în 2026?",
+    "a": "În 2026, Cornering Experience are loc pe 19 mai, 2 iunie, 9 iunie și 30 iunie. Fiecare dată este un training de o zi, pe circuit.",
+    "source": "content/pages/cornering-experience.md (calendar 2026)"
+  },
+  {
+    "q": "Unde are loc Cornering Experience?",
+    "a": "Cornering Experience are loc pe circuitul Motor Park din Adâncata, județul Ialomița. Întâlnirea la circuit este la ora 09:00.",
+    "source": "content/pages/cornering-experience.md (Localizare, Program)"
+  },
+  {
+    "q": "Câte locuri sunt la Cornering Experience?",
+    "a": "La fiecare dată Cornering Experience sunt maximum 20 de locuri. Te înscrii din formularul de pe această pagină.",
+    "source": "content/pages/cornering-experience.md (MAX 20 locuri, Număr de participanți: maximum 20)"
+  },
+  {
+    "q": "Care este programul unei zile de Cornering Experience?",
+    "a": "Ziua începe la 09:00 cu înscrierea, inspecția tehnică a motocicletei și a echipamentului și briefingul de siguranță. Între 10:00 și 17:00 urmează cinci sesiuni teoretice și cinci sesiuni practice pe circuit, cu pauză de prânz, iar între 17:00 și 17:30 au loc debriefingul și acordarea certificatelor de participare.",
+    "source": "content/pages/cornering-experience.md (Program)"
+  },
+  {
+    "q": "Este Cornering Experience un curs de curse pe circuit?",
+    "a": "Nu, Cornering Experience nu este un curs de curse și nu se predă mers pe circuit. Folosim circuitul pentru că este un mediu sigur în care exersezi manevre care te ajută la mersul pe stradă.",
+    "source": "content/pages/cornering-experience.md (Alte precizări)"
+  },
+  {
+    "q": "Ce permis și ce echipament îmi trebuie pentru Cornering Experience?",
+    "a": "Ai nevoie de permis de conducere categoria A și de motocicleta ta, pentru că fiecare cursant vine cu motocicleta proprie. Echipamentul obligatoriu: cizme, pantaloni cu protecții pentru genunchi, geacă cu protecții pentru coate, umeri și spate, mănuși din piele peste încheietura mâinii și cască.",
+    "source": "content/pages/cornering-experience.md (Cerințe)"
+  }
+]

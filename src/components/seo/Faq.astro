@@ -1,0 +1,43 @@
+---
+// Stage 4: "Întrebări frecvente" on the home page and on the course and tour pages.
+// The questions live in content/faq/<page>.json, answer first; the FAQPage JSON-LD reads the
+// same file, so the page and the structured data never drift apart.
+import { faqOf } from './registry';
+
+interface Props { page: string }
+const { page } = Astro.props;
+const list = faqOf(page);
+if (!list?.length) throw new Error(`content/faq/${page}.json is missing or empty`);
+const id = `faq-${page}`;
+---
+<section class="section faq" id="intrebari" data-reveal aria-labelledby={`${id}-title`}>
+  <div class="wrap">
+    <div class="section-title" data-reveal>
+      <p class="label">RideX</p>
+      <h2 id={`${id}-title`}>Întrebări frecvente</h2>
+    </div>
+    <div class="faq-list">
+      {list.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3>{f.q}</h3></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-list { max-width: 880px; border-top: 1px solid rgba(138, 154, 107, .55); }
+  details { border-bottom: 1px solid rgba(138, 154, 107, .55); }
+  summary { position: relative; display: block; padding: 18px 0 18px 32px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: ""; position: absolute; left: 2px; top: 24px; width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--red); background: #fff; transition: box-shadow .3s var(--ease);
+  }
+  details[open] summary::before { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 7px var(--red); }
+  summary:hover h3 { color: var(--red-deep); }
+  h3 { margin: 0; font-family: var(--label); font-stretch: 80%; font-weight: 700; font-size: 1.3125rem; line-height: 1.2; color: var(--spruce); }
+  p { margin: -4px 0 22px 32px; max-width: 68ch; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.6; }
+</style>

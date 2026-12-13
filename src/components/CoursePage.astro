@@ -68,6 +68,8 @@ const img: string | undefined = doc.data.featuredImage?.src ?? doc.data.seo?.ogI
     </div>
   </section>
 
+  <slot />
+
   <section class="section band" id="inscriere" aria-labelledby="inscriere-title">
     <div class="wrap">
       <WpForm id={c.formId} page={`/${slug}/`} heading={`<span id="inscriere-title">${popup?.title ?? 'Înscriere'}</span>`} />

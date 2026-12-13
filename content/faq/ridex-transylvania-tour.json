@@ -1,0 +1,37 @@
+[
+  {
+    "q": "Cât costă RideX Transylvania Tour?",
+    "a": "RideX Transylvania Tour costă 5.950 RON, cu TVA inclus. Plata se face prin transfer bancar (OP), după ce îți confirmăm prin e-mail că ai loc.",
+    "source": "content/data/courses.json (price); content/pages/ridex-transylvania-tour.md (TVA, plata)"
+  },
+  {
+    "q": "Când are loc Transylvania Tour în 2026?",
+    "a": "Datele Transylvania Tour pentru 2026 nu sunt anunțate încă: calendarul spune „în curând”. Pagina arată acum o disponibilitate de 1 loc.",
+    "source": "content/pages/ridex-transylvania-tour.md (calendar 2026: in curind; disponibilitate: 1 loc)"
+  },
+  {
+    "q": "Cât off-road are Transylvania Tour?",
+    "a": "Transylvania Tour este peste 50% off-road, de dificultate medie, pentru motociclete Adventure. Etapele zilnice au 300 – 400 km și cer concentrare și cunoștințe de bază de mers în off-road.",
+    "source": "content/pages/ridex-transylvania-tour.md (descriere)"
+  },
+  {
+    "q": "Cât durează Transylvania Tour?",
+    "a": "Transylvania Tour înseamnă 5 zile prin munții Carpați. Prețul include 6 zile de cazare cu mic dejun, gustare pentru prânz pe traseu și cină.",
+    "source": "content/data/courses.json (duration); content/pages/ridex-transylvania-tour.md (Precizări)"
+  },
+  {
+    "q": "Câte locuri sunt la Transylvania Tour?",
+    "a": "La Transylvania Tour sunt maximum 20 de locuri. Te înscrii din formularul de pe această pagină.",
+    "source": "content/pages/ridex-transylvania-tour.md (MAX 20 locuri)"
+  },
+  {
+    "q": "Ce îmi trebuie pentru Transylvania Tour?",
+    "a": "Anvelopele off-road sunt obligatorii, la fel ca un aparat GPS sau un telefon cu o aplicație care deschide fișiere gpx. Pentru trasee mai ușoare îți recomandăm înainte cursul RideX Off-Road Camp.",
+    "source": "content/pages/ridex-transylvania-tour.md (Cerințe, descriere)"
+  },
+  {
+    "q": "Ce este inclus în prețul Transylvania Tour?",
+    "a": "Prețul include 6 zile de cazare cu mic dejun, gustare pentru prânz pe traseu și cină, un training off-road de bază înainte de start și track GPS pentru fiecare zi. Mai sunt incluși 4 ghizi moto, un instructor off-road și tourguide certificat internațional, asistența tehnică, sweep car și materialele foto și video după tur.",
+    "source": "content/pages/ridex-transylvania-tour.md (Precizări)"
+  }
+]

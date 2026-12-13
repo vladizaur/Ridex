@@ -1,0 +1,29 @@
+# robots.txt for https://www.ridex.ro
+# Search engines and AI assistants may read every public page; only the form inbox API is closed.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# AI search and answer engines: welcome
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.ridex.ro/sitemap.xml
