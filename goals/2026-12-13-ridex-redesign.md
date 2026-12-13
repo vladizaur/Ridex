@@ -58,6 +58,17 @@ Chats: 1 main + 18 sub-chats in all (6 stages x 3). Start now: 2 builders (stage
 Answer, word for word: "Da la tot" (2026-12-13, all 9 items as written; item 9 stays "not now")
 Never here: money, passwords and keys (incl. WP admin), permission edits, permanent deletes. Not on the sheet (asked at the end): wiring forms and newsletter to the real inbox/Brevo, any DNS or hosting change, anything on the live WordPress.
 
+## Builder rules (every builder and every spare that takes a job)
+- Main chat: GOAL · RIDEX (local_10d243e3-91a7-4ebb-81d9-1b8ed702bc48). Report there with SendMessage; it is the only chat that talks to the user.
+- Build only your stage, touch only its files (see Stages). Work in your own worktree, commit to your own branch; never merge, push, send or deploy.
+- Done means your stage's golden asks pass on the real thing, proof shown.
+- Helper agents on Sonnet, plain reading on Haiku. Ask the user nothing: questions go to the main chat with Today -> After choices.
+- At the first "[credit relay]" warning finish the step and use the relay skill: write the handoff, commit, tell the main chat "ready to relay: <path>, branch <branch>".
+- Put back every setting a test changes, close what you open, remove test data.
+- Delete the old way instead of patching on top of it.
+- Report in 15 lines or less: done / not done / proof / branch.
+- Rename yourself "RIDEX <n> · <job in 2-4 words>" when you get a job (set_session_title "self"); add "(done)" when finished.
+
 ## Chats
 | Name | Id | Job | Branch | State |
 |---|---|---|---|---|
