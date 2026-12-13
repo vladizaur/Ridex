@@ -82,7 +82,7 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | RIDEX 6 · preview (done) | local_4ed43dcf-4c27-4b2a-b9ab-8a91f6d2750c | stage 6 builder | claude/ridex-6-spare-51d6c0 | merged, archived |
 | RIDEX 7 · G8 frame fix (done) | local_fab2f0f4-5d9e-4081-a885-13ba360a9367 | G8 fix round | claude/ridex-7-spare-902e09 | merged, archived |
 | RIDEX 8 · adventure looks | local_ef7414a9-6c41-495c-aeb0-19bfb3916062 | stage 7 looks (3 directions) | own worktree | building |
-| RIDEX 9 · spare | local_6bc91d4c-e85a-4b11-afbb-504a2739dbe7 | spare | claude/ridex-9-spare-f5ccb6 | waiting |
+| RIDEX 9 · G8 on Vercel | local_6bc91d4c-e85a-4b11-afbb-504a2739dbe7 | G8 re-run on Vercel with one temp key | own worktree | building |
 | RIDEX 10 · spare | local_02cc8835-734e-41a0-bee4-761396f2e53e | spare | claude/ridex-10-spare-732fbd | waiting |
 | RIDEX 11 · spare | local_6bd4f60e-cf33-40a7-a888-2bf89e1ebcd1 | spare | claude/ridex-11-spare-51df3d | waiting |
 | RIDEX 12 · spare | local_1e9e6fb6-d7ba-4c7f-a493-357490bed13d | spare | claude/ridex-12-spare-4ef66e | waiting |
@@ -138,3 +138,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 2026-12-13: user said "Yes, remove it"; the CLI confirm in the terminal did not work for them ("i couldnt"), so the main chat removed project domain ridex-eight-navy.vercel.app with `vercel api ... --method DELETE` (CLI confirm skipped). Proof: project ridex has 0 domains; ridex-eight-navy answers 404 DEPLOYMENT_NOT_FOUND; ridex-vladizaur and ridex-git-main answer 302 to Vercel sign-in.
 2026-12-13: user asked for a more adventurous, immersive site; added as stage 7 (looks first). Estimate grows by about 1 looks round + 1 build round (2-3 chats).
 2026-12-13: G8 fix (RIDEX 7, 960a752): cause = render-blocking 37 KB CSS file adds a round trip on first load; fix = CSS inlined in head (+8 KB brotli/page). Main chat re-ran: G2-G8 PASS locally, Vercel build exit 0; merged and pushed. G8 on Vercel needs a new bypass secret (asked the user).
+2026-12-13: user first said "No, local is enough", interrupted, then "Yes, make the key": one new bypass secret on ridex only, for G8 on Vercel, revoked after. Vercel built 9163f0e (success). RIDEX 9 runs it.
