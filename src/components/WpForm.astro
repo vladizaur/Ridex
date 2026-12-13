@@ -1,0 +1,166 @@
+---
+// One of the old WPForms forms, rebuilt from content/data/forms.json: same fields, labels,
+// placeholders and choices. It posts to the local test endpoint only (/api/inbox/).
+import { form as getForm } from '../lib/content';
+
+interface Props { id: string; page: string; heading?: string; sub?: string }
+const { id, page, heading, sub } = Astro.props;
+const f = getForm(id);
+if (!f) throw new Error(`form ${id} is missing from content/data/forms.json`);
+const num = id.replace('wpforms-', '');
+
+type Rule = { field: number; op: 'includes' | 'filled' | 'checked'; value?: string };
+// When the old form showed each conditional row (WPForms conditional logic, rebuilt by hand).
+const RULES: Record<string, Record<number, Rule>> = {
+  '537': { 128: { field: 33, op: 'includes', value: 'Basic' }, 130: { field: 33, op: 'includes', value: 'Advanced' }, 40: { field: 53, op: 'checked' }, 133: { field: 136, op: 'checked' } },
+  '557': { 128: { field: 33, op: 'filled' }, 40: { field: 53, op: 'checked' } },
+  '550': { 128: { field: 33, op: 'filled' }, 40: { field: 53, op: 'checked' } },
+  '547': { 128: { field: 33, op: 'filled' }, 40: { field: 53, op: 'checked' }, 132: { field: 130, op: 'checked' } },
+};
+const rules = RULES[num] ?? {};
+
+const fields: any[] = f.fields;
+const kids = (pid: number) => fields.filter((x) => x.parent === pid);
+type Node = { row: any | null; items: any[] };
+const tree: Node[] = fields
+  .filter((x) => x.parent === undefined || x.parent === null)
+  .map((x) => (x.type === 'layout' ? { row: x, items: kids(x.id) } : { row: null, items: [x] }));
+
+const NARROW = new Set(['text', 'email', 'phone', 'select', 'name']);
+const visibleNarrow = (x: any) => NARROW.has(x.type) && !(x.calculated && !x.label) && x.type !== 'hidden';
+function rowClass(items: any[]) {
+  const shown = items.filter((x) => !(x.type === 'hidden' || (x.calculated && !x.label)));
+  if (shown.length && shown.every(visibleNarrow)) return `c${Math.min(4, shown.length)}`;
+  return 'c1';
+}
+const short = (opts: string[] = []) => opts.every((o) => o.length <= 3);
+const fid = (x: any, k = '') => `f${num}-${x.id}${k}`;
+const inp = (x: any, i = 0) => (x.inputs?.[i] ?? {}) as { name?: string; type?: string; placeholder?: string; required?: boolean; value?: string };
+const nameOf = (x: any) => inp(x).name ?? `wpforms[fields][${x.id}]`;
+const req = (x: any) => !!(x.required || inp(x).required);
+const auto: Record<string, string> = { PRENUME: 'given-name', 'NUMELE DE FAMILIE': 'family-name', LOCALITATE: 'address-level2', 'COD POȘTAL': 'postal-code', 'E-MAIL': 'email', EMAIL: 'email', 'TELEFON MOBIL': 'tel', STRADĂ: 'address-line1' };
+
+/** Contract and GDPR notes are one long line in the data; break them at their numbered clauses. */
+const paras = (t: string) => t.split(/\s(?=\d+\.\s[A-ZĂÂÎȘȚ]{3,})|\s(?=\d+\.\d+\.\s)/).map((p) => p.trim()).filter(Boolean);
+const regionName = (t: string) => (/OBIECTUL|CONTRACT/.test(t.slice(0, 200)) ? 'Contractul de participare' : 'Nota de informare privind datele personale');
+const submit = f.submit ?? { text: 'TRIMITE', altText: 'se trimite...' };
+---
+<div class="form-sheet">
+  {heading && <h2 set:html={heading} />}
+  {sub && <p class="form-sub" set:html={sub} />}
+  <form class="wpf" method="post" action="/api/inbox/" data-form={id} data-price-from={num === '557' ? '133' : undefined} id={`form-${num}`}>
+    <input type="hidden" name="_form" value={id}>
+    <input type="hidden" name="_page" value={page}>
+    {tree.map((node) => {
+      const rule = node.row?.conditional ? rules[node.row.id] : undefined;
+      return (
+        <div class:list={['row', rowClass(node.items)]} data-row={node.row?.id ?? node.items[0]?.id}
+          data-when={rule ? JSON.stringify(rule) : undefined} hidden={rule ? true : undefined}>
+          {node.items.map((x) => {
+            const hid = x.labelHidden ? 'lab sr-only' : 'lab';
+            switch (x.type) {
+              case 'text': case 'email': case 'phone': {
+                if (x.calculated && !x.label) return <input type="hidden" name={nameOf(x)} data-price-calc>;
+                if (x.calculated) return (
+                  <div class="f">
+                    <label class="lab" for={fid(x)}>{x.label}</label>
+                    <input class="price-out" id={fid(x)} type="text" name={nameOf(x)} readonly data-price-out aria-live="polite">
+                  </div>
+                );
+                const t = inp(x).type ?? (x.type === 'phone' ? 'tel' : x.type);
+                return (
+                  <div class="f">
+                    <label class={hid} for={fid(x)}>{x.label}{req(x) && <span class="req" aria-hidden="true"> *</span>}</label>
+                    <input id={fid(x)} type={t} name={nameOf(x)} placeholder={inp(x).placeholder} required={req(x)}
+                      autocomplete={auto[x.label]} inputmode={x.label === 'ANUL FABRICAȚIEI' ? 'numeric' : undefined}>
+                  </div>
+                );
+              }
+              case 'name': {
+                if ((x.inputs ?? []).length > 1) return (
+                  <fieldset class="f name">
+                    <legend class="sr-only">{x.label}</legend>
+                    {x.inputs.map((p: any, i: number) => (
+                      <label class="f">
+                        <span class="sr-only">{p.placeholder?.replace(/\s*\*$/, '')}</span>
+                        <input type={p.type} name={p.name} placeholder={p.placeholder} required={!!p.required}
+                          autocomplete={i === 0 ? 'given-name' : 'family-name'}>
+                      </label>
+                    ))}
+                  </fieldset>
+                );
+                return (
+                  <div class="f">
+                    <label class={hid} for={fid(x)}>{x.label}</label>
+                    <input id={fid(x)} type="text" name={nameOf(x)} placeholder={inp(x).placeholder} required={req(x)} autocomplete="name">
+                  </div>
+                );
+              }
+              case 'select': return (
+                <div class="f">
+                  <label class={hid} for={fid(x)}>{x.label}</label>
+                  <select id={fid(x)} name={nameOf(x)} required={req(x)}>
+                    <option value="">{x.placeholder ?? 'SELECTEAZĂ'}</option>
+                    {(x.options ?? []).map((o: string) => <option value={o}>{o}</option>)}
+                  </select>
+                </div>
+              );
+              case 'radio': return (
+                <fieldset class="f">
+                  <legend class="lab">{x.label}</legend>
+                  <div class="opts">
+                    {(x.options ?? []).map((o: string, i: number) => (
+                      <label class="opt"><input type="radio" name={nameOf(x)} value={o} required={req(x) && i === 0 ? true : undefined}><span>{o}</span></label>
+                    ))}
+                  </div>
+                </fieldset>
+              );
+              case 'checkbox': case 'gdpr-checkbox': return (
+                <fieldset class="f">
+                  <legend class={short(x.options) ? 'lab' : 'lab sr-only'}>{x.label}</legend>
+                  <div class="opts">
+                    {(x.options ?? []).map((o: string) => (
+                      <label class="opt"><input type="checkbox" name={`${nameOf(x)}[]`} value={o} required={req(x)}><span>{o}</span></label>
+                    ))}
+                  </div>
+                </fieldset>
+              );
+              case 'textarea': return (
+                <div class="f">
+                  <label class={hid} for={fid(x)}>{x.label}</label>
+                  <textarea id={fid(x)} name={nameOf(x)} placeholder={inp(x).placeholder} required={req(x)} rows="5"></textarea>
+                </div>
+              );
+              case 'content': return (
+                <div class="f">
+                  <div class="scroll" tabindex="0" role="region" aria-label={regionName(x.text ?? '')}>
+                    {paras(x.text ?? '').map((p) => <p>{p}</p>)}
+                  </div>
+                </div>
+              );
+              case 'signature': return (
+                <div class="f">
+                  <p class="lab" id={fid(x, '-l')}>{x.label}<span class="req" aria-hidden="true"> *</span></p>
+                  <div class="sig">
+                    <canvas role="img" aria-labelledby={fid(x, '-l')} aria-describedby={fid(x, '-d')}></canvas>
+                    <button class="sig-clear" type="button">Șterge</button>
+                    <input class="sig-input" type="text" name={nameOf(x)} required={req(x)} tabindex="-1" aria-hidden="true">
+                  </div>
+                  <p class="desc" id={fid(x, '-d')}>Semnează cu degetul sau cu mouse-ul în căsuța de mai sus.</p>
+                </div>
+              );
+              case 'hidden': return (
+                <input type="hidden" name={nameOf(x)} value={inp(x).value ?? ''} data-price-base={x.id === 70 ? true : undefined}>
+              );
+              default: return null;
+            }
+          })}
+        </div>
+      );
+    })}
+    <div class="submit">
+      <button class="btn btn-primary" type="submit" data-alt={submit.altText}><span>{submit.text}</span></button>
+    </div>
+    <p class="test-note">Test local: ce trimiți aici se salvează doar pe acest calculator, în <code>test-inbox/</code>, și nu pleacă nicăieri.</p>
+  </form>
+</div>

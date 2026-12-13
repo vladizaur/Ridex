@@ -1,0 +1,179 @@
+---
+// Home in look A: the red route draws from the headline to the Zărnești pin, then the numbers,
+// the welcome, the courses and tours as route sheets, the videos, the team, the news and partners.
+import Base from '../layouts/Base.astro';
+import CourseSheet from '../components/CourseSheet.astro';
+import VideoGrid from '../components/VideoGrid.astro';
+import Team from '../components/Team.astro';
+import PostCard from '../components/PostCard.astro';
+import { page, home, posts, partners, course } from '../lib/content';
+import { parse, para, inline, type Block } from '../lib/md';
+
+const doc = page('home');
+const h = home as any;
+const blocks = parse(doc.body);
+type P = Extract<Block, { t: 'p' }>;
+const isP = (b: Block): b is P => b.t === 'p';
+const text = (b: P) => b.lines.map((l) => l.trim()).join(' ');
+const pStarting = (prefix: string) => {
+  const b = blocks.find((x) => isP(x) && text(x).startsWith(prefix)) as P | undefined;
+  if (!b) throw new Error(`home.md: no paragraph starting "${prefix}"`);
+  return b;
+};
+const pAfter = (heading: string) => {
+  const i = blocks.findIndex((x) => x.t === 'h' && x.text === heading);
+  const b = blocks.slice(i + 1).find(isP);
+  if (i < 0 || !b) throw new Error(`home.md: no paragraph after "${heading}"`);
+  return b;
+};
+
+// The three pillars sit between the "# Bine ai venit" and "## Bine ai venit" headings, in pairs.
+const h1At = blocks.findIndex((b) => b.t === 'h' && b.level === 1);
+const h2At = blocks.findIndex((b, i) => i > h1At && b.t === 'h' && b.level === 2);
+const pillarLines = blocks.slice(h1At + 1, h2At).filter(isP).map(text);
+const pillars = Array.from({ length: pillarLines.length / 2 }, (_, i) => ({ t: pillarLines[i * 2], s: pillarLines[i * 2 + 1] }));
+
+const intro = pStarting('Școala RideX');
+// One paragraph in home.md: the welcome text, then the tagline on its own line.
+const lede = inline(intro.lines[0].trim());
+const tagline = intro.lines.slice(1).map((l) => l.trim()).join(' ');
+const why = ['Experiență. Calificare. Siguranță', 'Pentru toate nivelurile', 'Comunitatea RideX'].map((t) => ({ t, p: para(pAfter(t).lines) }));
+const nClass: Record<string, string> = { '10': 'n10', '1500+': 'n1500', '6': 'n6' };
+
+const imgOf = (slug: string) => {
+  const d = page(slug).data;
+  const src = d.featuredImage?.src ?? d.seo?.ogImage;
+  return src ? { src, alt: d.title } : undefined;
+};
+const sheet = (slug: string, desc: string) => {
+  const c = course(slug);
+  return { c, desc: para(pStarting(desc).lines), image: imgOf(slug) };
+};
+const off = sheet('off-road-camp', 'RideX Off-Road Camp este');
+const cor = sheet('cornering-experience', 'RideX Cornering Experience');
+const cla = sheet('classic-tour', 'RideX Classic Tour este');
+const tra = sheet('ridex-transylvania-tour', 'RideX Transylvania Tour este');
+const classicRange = text(pStarting('1.990 - 2.450 RON'));
+const classicNote = text(pStarting('în funcție de tipul'));
+const classicAvail = text(pStarting('locuri epuizate'));
+const placesOf = (s: string) => s.replace(/^max\b/i, 'MAX');
+const actions = (slug: string) => [
+  { href: `/${slug}/`, text: 'Vezi detalii', primary: true },
+  { href: `/${slug}/#inscriere`, text: 'Înscrie-te' },
+];
+---
+<Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
+  <section class="hero" id="hero">
+    <div class="contours" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="kicker"><span class="kdot" aria-hidden="true"></span>{h.hero[0].title}</p>
+      <h1>Cu cât ești mai bun în șa, cu atât te bucuri mai mult de drum.</h1>
+      <p class="lede" set:html={lede} />
+      <div class="actions">
+        <a class="btn btn-primary" href="/off-road-camp/#inscriere"><span>Înscrie-te</span></a>
+        <a class="btn btn-ghost" href="#course"><span>Cursuri moto</span></a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src={h.heroImages[0]} alt="Cursanți RideX Off-Road Camp pe traseu" width="1600" height="1067" fetchpriority="high" decoding="async">
+      <div class="pin"><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">{off.c.location}</span></div>
+    </figure>
+    <svg class="route" aria-hidden="true" focusable="false"><circle class="route-origin" r="5" cx="0" cy="0"></circle><path class="route-line" pathLength="1" d=""></path></svg>
+  </section>
+
+  <section class="legend" data-reveal aria-label="RideX în cifre">
+    <dl>
+      {h.stats.map((s: any) => (
+        <div class="stat">
+          <dt>{s.label}</dt>
+          <dd class:list={['n', nClass[s.value]]}><span class="sr-only">{s.value}</span></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section" aria-label="RideX pe scurt">
+    <div class="wrap">
+      <ul class="slides" data-reveal>
+        {h.hero.map((s: any) => <li><strong>{s.title}</strong><span>{s.subtitle}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="despre" aria-labelledby="despre-title">
+    <div class="wrap">
+      <ul class="pillars" data-reveal>
+        {pillars.map((p) => <li><strong>{p.t}</strong><span>{p.s}</span></li>)}
+      </ul>
+      <div class="intro" data-reveal>
+        <div>
+          <h2 id="despre-title">Bine ai venit la RideX</h2>
+          <div class="badges">
+            {h.badges.map((b: any) => <img src={b.src} alt="Insignă BMW Motorrad" width="300" height="300" loading="lazy" decoding="async">)}
+          </div>
+        </div>
+        <div>
+          <p set:html={lede} />
+          <p><strong>{tagline}</strong></p>
+        </div>
+      </div>
+      <div class="why" data-reveal>
+        {why.map((w) => <div><h3>{w.t}</h3><p set:html={w.p} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cursuri-title">
+    <div class="wrap section-title" data-reveal>
+      <p class="label">RideX</p>
+      <h2 id="cursuri-title">cursuri</h2>
+    </div>
+    <CourseSheet id="course" title="Off-Road Camp" desc={off.desc} image={off.image} calendar={off.c.calendar}
+      prices={`<strong>${inline(off.c.prices[0])}</strong>`} places={placesOf(off.c.places[0])} location={off.c.location}
+      actions={actions('off-road-camp')} />
+    <CourseSheet id="cornering" title="Cornering Experience" desc={cor.desc} image={cor.image} calendar={cor.c.calendar}
+      prices={`<strong>${inline(cor.c.prices[0])}</strong>`} places={cor.c.places[0]} location={cor.c.location}
+      actions={actions('cornering-experience')} />
+  </section>
+
+  <VideoGrid />
+
+  <section class="section" aria-labelledby="tururi-title">
+    <div class="wrap section-title" data-reveal>
+      <p class="label">RideX</p>
+      <h2 id="tururi-title">tururi</h2>
+    </div>
+    <CourseSheet id="classic" title="Classic Tour" desc={cla.desc} image={cla.image} calendar={cla.c.calendar}
+      prices={`<strong>${classicRange}</strong>`} extra={classicNote} availability={classicAvail}
+      actions={actions('classic-tour')} />
+    <CourseSheet id="transylvania" title="Transylvania Tour" desc={tra.desc} image={tra.image} calendar={tra.c.calendar}
+      prices={`<strong>${inline(tra.c.prices[0])}</strong>`} places={tra.c.places[0]}
+      actions={actions('ridex-transylvania-tour')} />
+  </section>
+
+  <Team />
+
+  <section class="section band" id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-title" data-reveal>
+        <p class="label">RideX</p>
+        <h2 id="news-title">news</h2>
+      </div>
+      <ul class="cards">
+        {posts.map((p) => <PostCard p={p} dateKey="modified" />)}
+      </ul>
+      <p class="more-link"><a class="btn btn-ghost" href="/news/"><span>Toate articolele</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="partners-title">
+    <div class="wrap">
+      <h2 class="section-title-sm" id="partners-title">Parteneri</h2>
+      <ul class="partners">
+        {(partners as any[]).map((p) => (
+          <li><a href={p.href} rel="noopener" target="_blank"><img src={p.logo.src} alt={p.logo.alt || p.name} loading="lazy" decoding="async"></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

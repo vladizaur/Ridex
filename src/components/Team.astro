@@ -1,0 +1,21 @@
+---
+import { team } from '../lib/content';
+---
+<section class="section" id="echipa" data-reveal aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="section-title">
+      <p class="label">RideX</p>
+      <h2 id="team-title">team</h2>
+    </div>
+    <ul class="team">
+      {(team as any[]).map((p) => (
+        <li>
+          <figure>
+            <img src={p.photo.src} alt={p.photo.alt || p.name} loading="lazy" decoding="async" width="400" height="400">
+            <figcaption><strong>{p.name}</strong><span>{p.role}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

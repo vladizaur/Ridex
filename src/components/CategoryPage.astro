@@ -1,0 +1,35 @@
+---
+// A news category (/generale/, /cursuri/, /tururi/): its own articles first, then the rest, so no
+// article is ever out of reach (TURURI has none yet).
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import PostCard from './PostCard.astro';
+import { page, posts, categories } from '../lib/content';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const doc = page(`category-${slug}`);
+const all = (categories as any).categories as any[];
+const cat = all.find((c) => c.slug === slug);
+const own = posts.filter((p) => cat.posts.includes(p.data.slug));
+const other = posts.filter((p) => !cat.posts.includes(p.data.slug));
+---
+<Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
+  <PageHead title={cat.name} kicker="RideX news">
+    <ul class="chips" aria-label="Categorii">
+      {all.map((c) => <li><a href={`/${c.slug}/`} aria-current={c.slug === slug ? 'page' : undefined}>{c.name}</a></li>)}
+    </ul>
+  </PageHead>
+  <section class="section" aria-labelledby="cat-list">
+    <div class="wrap">
+      <h2 class="section-title-sm" id="cat-list">{own.length ? `Articole în ${cat.name}` : `Încă nu avem articole în ${cat.name}`}</h2>
+      {own.length > 0 && <ul class="cards">{own.map((p) => <PostCard p={p} dateKey="modified" />)}</ul>}
+      {other.length > 0 && (
+        <>
+          <h2 class="section-title-sm">{own.length ? 'Alte articole' : 'Toate articolele'}</h2>
+          <ul class="cards">{other.map((p) => <PostCard p={p} dateKey="modified" />)}</ul>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

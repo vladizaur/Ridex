@@ -1,0 +1,24 @@
+---
+// A stand-alone sign-up page (the old /formular-inscriere-*/ pages): heading, the course's key
+// facts as a reminder, and the same form the course page carries at #inscriere.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import WpForm from './WpForm.astro';
+import { page, courses } from '../lib/content';
+
+interface Props { name: string }
+const { name } = Astro.props;
+const doc = page(name);
+const c = (courses as any[]).find((x) => x.signupPage === `/${name}/`);
+if (!c) throw new Error(`no course has signupPage /${name}/`);
+---
+<Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
+  <PageHead title={doc.data.title} kicker={c.title} lede={`${c.duration}. Completează formularul de mai jos; câmpurile cu * sunt obligatorii.`}>
+    <p class="phead-links"><a href={c.path}>Vezi detaliile despre {c.title}</a></p>
+  </PageHead>
+  <section class="section" aria-label="Formular de înscriere">
+    <div class="wrap">
+      <WpForm id={c.formId} page={`/${name}/`} />
+    </div>
+  </section>
+</Base>

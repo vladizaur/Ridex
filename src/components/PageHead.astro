@@ -1,0 +1,18 @@
+---
+// Page title band in look A: contour lines, kicker, title and a short red route that draws itself.
+interface Props { title: string; kicker?: string; lede?: string; id?: string }
+const { title, kicker, lede, id } = Astro.props;
+---
+<section class="phead" id={id}>
+  <div class="contours" aria-hidden="true"></div>
+  <div class="wrap">
+    {kicker && <p class="label kicker"><span class="kdot" aria-hidden="true"></span>{kicker}</p>}
+    <h1 set:html={title} />
+    <svg class="route-mark" viewBox="0 0 320 18" width="320" height="18" aria-hidden="true" focusable="false">
+      <path d="M4 12 C 60 2, 110 18, 170 9 S 270 3, 306 9" pathLength="1" />
+      <circle cx="308" cy="9" r="5" />
+    </svg>
+    {lede && <p class="lede" set:html={lede} />}
+    <slot />
+  </div>
+</section>

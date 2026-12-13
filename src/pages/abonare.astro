@@ -1,0 +1,16 @@
+---
+// /abonare/: the old subscribe page with its form (wpforms-365); the newsletter band follows.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import WpForm from '../components/WpForm.astro';
+import { page } from '../lib/content';
+const doc = page('abonare');
+---
+<Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
+  <PageHead title={doc.data.title} kicker="RideX" lede="și te vom ține la curent cu toate informațiile despre activitatea noastră." />
+  <section class="section" aria-label="Formular de abonare">
+    <div class="wrap">
+      <WpForm id="wpforms-365" page="/abonare/" />
+    </div>
+  </section>
+</Base>

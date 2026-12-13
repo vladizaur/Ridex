@@ -1,0 +1,141 @@
+---
+// The frame every page shares: head, top bar with the menu, the newsletter band and the footer.
+// Stage 4 fills <slot name="head"/> with SEO tags; nothing here sets robots, canonical or JSON-LD.
+import '../styles/global.css';
+import { site, forms } from '../lib/content';
+
+interface Props { title: string; seoTitle?: string; description?: string; newsletter?: boolean }
+const { title, seoTitle, description, newsletter = true } = Astro.props;
+const path = Astro.url.pathname;
+const nl = (forms as any).newsletter;
+const company = (site as any).company;
+
+const labelOf = (l: string) => l.charAt(0) + l.slice(1).toLowerCase();
+const nav = (site as any).nav.map((n: any) => ({
+  ...n,
+  label: labelOf(n.label),
+  href: n.label === 'DESPRE' ? '/#despre' : n.href,
+}));
+const isHere = (href: string) => href !== '#' && href !== '/#despre' && (href === '/' ? path === '/' : path.startsWith(href));
+const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/.test(u) ? 'Instagram' : 'YouTube');
+---
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <title>{seoTitle ?? title}</title>
+  <meta name="description" content={description ?? (site as any).description}>
+  <link rel="icon" href={(site as any).icons[0]} type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Source+Serif+4:opsz,wght@8..60,300..900&display=swap">
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Sari la conținut</a>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="RideX, acasă">
+      <img src={(site as any).logo.src} width="650" height="254" alt="RideX">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Principal">
+      <ul>
+        {nav.map((n: any, i: number) => n.children ? (
+          <li class="has-sub">
+            <button class="sub-btn" type="button" aria-expanded="false" aria-controls={`sub-${i}`}>
+              {n.label}
+              <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+            <ul class="sub" id={`sub-${i}`}>
+              {n.children.map((c: any) => (
+                <li><a href={c.href} aria-current={isHere(c.href) ? 'page' : undefined}>{c.label}</a></li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li><a href={n.href} aria-current={isHere(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Deschide meniul">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  {newsletter && (
+    <section class="newsletter" aria-labelledby="nl-title">
+      <div class="contours" aria-hidden="true"></div>
+      <div class="wrap">
+        <div>
+          <h2 id="nl-title">Abonează-te la RideX Newsletter</h2>
+          <p>și te vom ține la curent cu toate informațiile despre activitatea noastră.</p>
+        </div>
+        <form class="nl" method="post" action="/api/inbox/" data-form="newsletter" aria-label={nl.title}>
+          <input type="hidden" name="_form" value="newsletter">
+          <input type="hidden" name="_page" value={path}>
+          {nl.fields.filter((f: any) => f.type !== 'checkbox').map((f: any) => (
+            <label class="f">
+              <span class="sr-only">{f.placeholder}</span>
+              <input type={f.name === 'EMAIL' ? 'email' : 'text'} name={f.name} placeholder={f.placeholder}
+                autocomplete={f.name === 'EMAIL' ? 'email' : f.name === 'FIRSTNAME' ? 'given-name' : 'family-name'} required>
+            </label>
+          ))}
+          <label class="opt">
+            <input type="checkbox" name="OPT_IN" value="1" required>
+            <span>{nl.texts[2]} <a href="/termeni-si-conditii/">{nl.texts[3]}</a>{nl.texts[4] ?? '.'}</span>
+          </label>
+          <button class="btn btn-primary" type="submit" data-alt="procesare..."><span>{nl.submit}</span></button>
+          <p class="test-note">Test local: abonarea se salvează doar pe acest calculator, nu pleacă nicăieri.</p>
+        </form>
+      </div>
+    </section>
+  )}
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <img class="brandline" src={(site as any).logo.src} width="650" height="254" alt="RideX">
+        <p>{(site as any).description}</p>
+        <p>O inițiativă a lui Matei Albulescu, realizată prin societatea comercială {company.name.replace(/\.$/, '')}.</p>
+        <p>CUI: {company.cui} | NR.REG.: {company.registry}</p>
+        <p>Paradisul Verde, Strada Cerului 2, 077066, Ilfov, România</p>
+      </div>
+      <div>
+        <h2>Vino la RideX Training</h2>
+        <ul>
+          <li><a href="/off-road-camp/">Off-Road Camp powered by Honda</a></li>
+          <li><a href="/cornering-experience/">Cornering Experience</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Înscrie-te la RideX Tours</h2>
+        <ul>
+          <li><a href="/ridex-transylvania-tour/">Transilvania Tour</a></li>
+          <li><a href="/classic-tour/">Classic Tour</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:office@ridex.ro">office@ridex.ro</a></li>
+          {(site as any).social.map((u: string) => (
+            <li><a href={u} rel="noopener" target="_blank">{socialName(u)}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <p>© RideX · {company.name.replace(/\.$/, '')}</p>
+      <p><a href="/gdpr/">GDPR</a> · <a href="/termeni-si-conditii/">Termeni și condiții</a></p>
+    </div>
+  </footer>
+
+  <script>import '../scripts/site.ts';</script>
+</body>
+</html>

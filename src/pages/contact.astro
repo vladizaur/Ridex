@@ -1,0 +1,28 @@
+---
+// /contact/: the company details and social links from the old page, and the message form.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import WpForm from '../components/WpForm.astro';
+import { page } from '../lib/content';
+import { parse, render, sections, stripTail } from '../lib/md';
+const doc = page('contact');
+const parts = sections(stripTail(parse(doc.body)), 4);
+const info = parts.filter((s) => s.title === 'COMPANIA' || s.title === 'SOCIAL MEDIA');
+const formPart = parts.find((s) => /MESAJ/.test(s.title));
+---
+<Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
+  <PageHead title={doc.data.title} kicker="RideX" lede="RideX • Motorcycle Riding Experience" />
+  <section class="section" aria-label="Date de contact și formular">
+    <div class="wrap contact-grid">
+      <div class="contact-info" data-reveal>
+        {info.map((s) => (
+          <div class="contact-block">
+            <h2>{s.title}</h2>
+            <div class="prose" set:html={render(s.blocks)} />
+          </div>
+        ))}
+      </div>
+      <WpForm id="wpforms-262" page="/contact/" heading={formPart?.title ?? 'LASĂ-NE UN MESAJ'} />
+    </div>
+  </section>
+</Base>

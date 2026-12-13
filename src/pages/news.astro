@@ -1,0 +1,27 @@
+---
+// /news/: every article as a card, then the old page's subscribe form (wpforms-365).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PostCard from '../components/PostCard.astro';
+import WpForm from '../components/WpForm.astro';
+import { page, posts, categories } from '../lib/content';
+const doc = page('news');
+---
+<Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
+  <PageHead title="news" kicker="RideX">
+    <ul class="chips" aria-label="Categorii">
+      {(categories as any).categories.map((c: any) => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}
+    </ul>
+  </PageHead>
+  <section class="section" aria-label="Articole">
+    <div class="wrap">
+      <ul class="cards">{posts.map((p) => <PostCard p={p} tag="h2" dateKey="modified" />)}</ul>
+    </div>
+  </section>
+  <section class="section band" id="abonare" aria-labelledby="abonare-title">
+    <div class="wrap">
+      <WpForm id="wpforms-365" page="/news/" heading={'<span id="abonare-title">Abonează-te la RideX Newsletter</span>'}
+        sub="și te vom ține la curent cu toate informațiile despre activitatea noastră." />
+    </div>
+  </section>
+</Base>
