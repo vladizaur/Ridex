@@ -1,0 +1,714 @@
+{
+  "when": "2026-12-14T09:05:26.075Z",
+  "frameMs": 50,
+  "clsMax": 0.05,
+  "pass": true,
+  "rows": [
+    {
+      "dir": "a",
+      "page": "home",
+      "view": "375",
+      "mode": "motion",
+      "scrollPx": 10350,
+      "scrolled": 10350,
+      "frames": 560,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 33.4,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0.0011,
+      "clsTrace": 0.0011,
+      "shifts": [
+        {
+          "value": 0.001,
+          "at": 2332,
+          "from": [
+            "#text"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 3078,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 3528,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 4411,
+          "from": [
+            "hud-bar"
+          ]
+        }
+      ],
+      "trace": {
+        "found": true,
+        "tasks": 3324,
+        "longTasks": [],
+        "maxTaskMs": 10.4,
+        "cls": 0.0011
+      },
+      "animations": 1,
+      "transitions": 47,
+      "reveals": 14,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "560 frames, p95 16.8 ms, max 33.4 ms, longest task 10.4 ms, CLS 0.0011/0.0011, 14 reveals"
+    },
+    {
+      "dir": "a",
+      "page": "home",
+      "view": "375",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 14,
+      "waiting": [],
+      "cls": 0,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 14 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "a",
+      "page": "home",
+      "view": "1440",
+      "mode": "motion",
+      "scrollPx": 8320,
+      "scrolled": 8320,
+      "frames": 548,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 33.4,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0,
+      "clsTrace": 0,
+      "shifts": [
+        {
+          "value": 0,
+          "at": 3194,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 3709,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 4692,
+          "from": [
+            "hud-bar"
+          ]
+        }
+      ],
+      "trace": {
+        "found": true,
+        "tasks": 2806,
+        "longTasks": [],
+        "maxTaskMs": 10.1,
+        "cls": 0
+      },
+      "animations": 1,
+      "transitions": 47,
+      "reveals": 14,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "548 frames, p95 16.7 ms, max 33.4 ms, longest task 10.1 ms, CLS 0/0, 14 reveals"
+    },
+    {
+      "dir": "a",
+      "page": "home",
+      "view": "1440",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 14,
+      "waiting": [],
+      "cls": 0.0057,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 14 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "a",
+      "page": "camp",
+      "view": "375",
+      "mode": "motion",
+      "scrollPx": 6772,
+      "scrolled": 6772,
+      "frames": 442,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 33.4,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0,
+      "clsTrace": 0,
+      "shifts": [],
+      "trace": {
+        "found": true,
+        "tasks": 1949,
+        "longTasks": [],
+        "maxTaskMs": 25,
+        "cls": 0
+      },
+      "animations": 0,
+      "transitions": 56,
+      "reveals": 26,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "442 frames, p95 16.7 ms, max 33.4 ms, longest task 25 ms, CLS 0/0, 26 reveals"
+    },
+    {
+      "dir": "a",
+      "page": "camp",
+      "view": "375",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 26,
+      "waiting": [],
+      "cls": 0,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 26 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "a",
+      "page": "camp",
+      "view": "1440",
+      "mode": "motion",
+      "scrollPx": 5584,
+      "scrolled": 5584,
+      "frames": 456,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 33.4,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0.0036,
+      "clsTrace": 0.0036,
+      "shifts": [
+        {
+          "value": 0.0035,
+          "at": 51,
+          "from": [
+            "#text",
+            "nav"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 2697,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 2780,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 2847,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 2914,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 2996,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 3064,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 3147,
+          "from": [
+            "hud-bar"
+          ]
+        },
+        {
+          "value": 0,
+          "at": 3214,
+          "from": [
+            "hud-bar"
+          ]
+        }
+      ],
+      "trace": {
+        "found": true,
+        "tasks": 1899,
+        "longTasks": [],
+        "maxTaskMs": 18.7,
+        "cls": 0.0036
+      },
+      "animations": 0,
+      "transitions": 56,
+      "reveals": 26,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "456 frames, p95 16.8 ms, max 33.4 ms, longest task 18.7 ms, CLS 0.0036/0.0036, 26 reveals"
+    },
+    {
+      "dir": "a",
+      "page": "camp",
+      "view": "1440",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 26,
+      "waiting": [],
+      "cls": 0.0035,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 26 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "b",
+      "page": "home",
+      "view": "375",
+      "mode": "motion",
+      "scrollPx": 4807,
+      "scrolled": 4807,
+      "frames": 375,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 33.3,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0,
+      "clsTrace": 0,
+      "shifts": [],
+      "trace": {
+        "found": true,
+        "tasks": 1534,
+        "longTasks": [],
+        "maxTaskMs": 10.3,
+        "cls": 0
+      },
+      "animations": 0,
+      "transitions": 12,
+      "reveals": 6,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "375 frames, p95 16.8 ms, max 33.3 ms, longest task 10.3 ms, CLS 0/0, 6 reveals"
+    },
+    {
+      "dir": "b",
+      "page": "home",
+      "view": "375",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 6,
+      "waiting": [],
+      "cls": 0,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 6 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "b",
+      "page": "home",
+      "view": "1440",
+      "mode": "motion",
+      "scrollPx": 3434,
+      "scrolled": 3434,
+      "frames": 385,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 33.4,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0.0047,
+      "clsTrace": 0.0047,
+      "shifts": [
+        {
+          "value": 0.0047,
+          "at": 33,
+          "from": [
+            "#text",
+            "nav"
+          ]
+        }
+      ],
+      "trace": {
+        "found": true,
+        "tasks": 1509,
+        "longTasks": [],
+        "maxTaskMs": 9.6,
+        "cls": 0.0047
+      },
+      "animations": 0,
+      "transitions": 12,
+      "reveals": 6,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "385 frames, p95 16.8 ms, max 33.4 ms, longest task 9.6 ms, CLS 0.0047/0.0047, 6 reveals"
+    },
+    {
+      "dir": "b",
+      "page": "home",
+      "view": "1440",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 6,
+      "waiting": [],
+      "cls": 0.0047,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 6 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "b",
+      "page": "camp",
+      "view": "375",
+      "mode": "motion",
+      "scrollPx": 6092,
+      "scrolled": 6092,
+      "frames": 419,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 33.4,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0,
+      "clsTrace": 0,
+      "shifts": [],
+      "trace": {
+        "found": true,
+        "tasks": 1689,
+        "longTasks": [],
+        "maxTaskMs": 22.6,
+        "cls": 0
+      },
+      "animations": 0,
+      "transitions": 18,
+      "reveals": 9,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "419 frames, p95 16.7 ms, max 33.4 ms, longest task 22.6 ms, CLS 0/0, 9 reveals"
+    },
+    {
+      "dir": "b",
+      "page": "camp",
+      "view": "375",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 9,
+      "waiting": [],
+      "cls": 0,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 9 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "b",
+      "page": "camp",
+      "view": "1440",
+      "mode": "motion",
+      "scrollPx": 4728,
+      "scrolled": 4728,
+      "frames": 427,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 33.3,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0.0024,
+      "clsTrace": 0.0024,
+      "shifts": [
+        {
+          "value": 0.0024,
+          "at": 48,
+          "from": [
+            "#text",
+            "nav"
+          ]
+        }
+      ],
+      "trace": {
+        "found": true,
+        "tasks": 1683,
+        "longTasks": [],
+        "maxTaskMs": 23,
+        "cls": 0.0024
+      },
+      "animations": 0,
+      "transitions": 18,
+      "reveals": 9,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "427 frames, p95 16.7 ms, max 33.3 ms, longest task 23 ms, CLS 0.0024/0.0024, 9 reveals"
+    },
+    {
+      "dir": "b",
+      "page": "camp",
+      "view": "1440",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 9,
+      "waiting": [],
+      "cls": 0.0024,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 9 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "c",
+      "page": "home",
+      "view": "375",
+      "mode": "motion",
+      "scrollPx": 5294,
+      "scrolled": 5294,
+      "frames": 392,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 33.3,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0,
+      "clsTrace": 0,
+      "shifts": [],
+      "trace": {
+        "found": true,
+        "tasks": 1882,
+        "longTasks": [],
+        "maxTaskMs": 9.6,
+        "cls": 0
+      },
+      "animations": 0,
+      "transitions": 40,
+      "reveals": 20,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "392 frames, p95 16.8 ms, max 33.3 ms, longest task 9.6 ms, CLS 0/0, 20 reveals"
+    },
+    {
+      "dir": "c",
+      "page": "home",
+      "view": "375",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 20,
+      "waiting": [],
+      "cls": 0,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 20 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "c",
+      "page": "home",
+      "view": "1440",
+      "mode": "motion",
+      "scrollPx": 3914,
+      "scrolled": 3914,
+      "frames": 400,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 33.4,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0.009,
+      "clsTrace": 0.009,
+      "shifts": [
+        {
+          "value": 0.009,
+          "at": 34,
+          "from": [
+            "#text",
+            "#text",
+            "nav"
+          ]
+        }
+      ],
+      "trace": {
+        "found": true,
+        "tasks": 1689,
+        "longTasks": [],
+        "maxTaskMs": 9.9,
+        "cls": 0.009
+      },
+      "animations": 0,
+      "transitions": 40,
+      "reveals": 20,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "400 frames, p95 16.8 ms, max 33.4 ms, longest task 9.9 ms, CLS 0.009/0.009, 20 reveals"
+    },
+    {
+      "dir": "c",
+      "page": "home",
+      "view": "1440",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 20,
+      "waiting": [],
+      "cls": 0,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 20 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "c",
+      "page": "camp",
+      "view": "375",
+      "mode": "motion",
+      "scrollPx": 8874,
+      "scrolled": 8874,
+      "frames": 511,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.8,
+      "frameMaxMs": 33.3,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0,
+      "clsTrace": 0,
+      "shifts": [],
+      "trace": {
+        "found": true,
+        "tasks": 2451,
+        "longTasks": [],
+        "maxTaskMs": 10.7,
+        "cls": 0
+      },
+      "animations": 0,
+      "transitions": 30,
+      "reveals": 15,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "511 frames, p95 16.8 ms, max 33.3 ms, longest task 10.7 ms, CLS 0/0, 15 reveals"
+    },
+    {
+      "dir": "c",
+      "page": "camp",
+      "view": "375",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 15,
+      "waiting": [],
+      "cls": 0,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 15 reveals shown at once, scroll auto"
+    },
+    {
+      "dir": "c",
+      "page": "camp",
+      "view": "1440",
+      "mode": "motion",
+      "scrollPx": 7949,
+      "scrolled": 7949,
+      "frames": 534,
+      "frameP50Ms": 16.7,
+      "frameP95Ms": 16.7,
+      "frameMaxMs": 33.4,
+      "framesOver50": 0,
+      "loaf": [],
+      "clsObserver": 0.0058,
+      "clsTrace": 0.0058,
+      "shifts": [
+        {
+          "value": 0.0058,
+          "at": 36,
+          "from": [
+            "#text",
+            "nav",
+            "#text"
+          ]
+        }
+      ],
+      "trace": {
+        "found": true,
+        "tasks": 2368,
+        "longTasks": [],
+        "maxTaskMs": 10.4,
+        "cls": 0.0058
+      },
+      "animations": 0,
+      "transitions": 30,
+      "reveals": 15,
+      "hiddenReveals": [],
+      "ok": true,
+      "note": "534 frames, p95 16.7 ms, max 33.4 ms, longest task 10.4 ms, CLS 0.0058/0.0058, 15 reveals"
+    },
+    {
+      "dir": "c",
+      "page": "camp",
+      "view": "1440",
+      "mode": "reduced",
+      "animations": [],
+      "transitions": [],
+      "liveAnimations": 0,
+      "atLoad": 0,
+      "reveals": 15,
+      "waiting": [],
+      "cls": 0.0058,
+      "scroll": "auto",
+      "ok": true,
+      "note": "0 animations, 0 transitions, 15 reveals shown at once, scroll auto"
+    }
+  ]
+}
