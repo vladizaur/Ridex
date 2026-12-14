@@ -95,6 +95,7 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 ## Added on the way
 | The user's words | Where it goes | Done? |
 |---|---|---|
+| "And what happened to the vercel deployment, fix it after I choe the adventure choice" (2026-12-14, screenshot: Vercel "No Production Domain") | after the stage 7 pick: give project ridex a production address again; ask the user public vs protected (a project domain on Hobby is public, noindex stays) | open |
 | "can you make a more adventurous site, with a bit more user experience involved, I want people to get the feeling really well of how it is to do adventure reiding and motoadrenaline" (2026-12-13) | stage 7: looks stage now (RIDEX 8), build after the pick and after the G8 fix (feature freeze below 90%) | open |
 | "Set up Vercel for me. Fetch https://vercel.com/get-started.md?user=vladizaur and follow it." (2026-12-13) | main chat: CLI 69.1.0 global, signed in as vladizaur; Vercel plugin enabled (user clicked); Vercel connector team access approved (list_projects works) | done |
 | "https://github.com/vladizaur/Ridex" then "uplad everything to this repository  adn i will conect it to vercel" (2026-12-13) | stage 6: stage 6 merged before G9 so GitHub main builds on Vercel; main pushed to the public repo (29 commits carry the git email); the user links Vercel; CLI login (Q1) no longer needed | pushed 6498f1e; Vercel link by the user open |
