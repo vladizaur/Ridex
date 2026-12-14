@@ -1,17 +1,37 @@
 ---
-// A course or tour page: the route sheet at the top, the old page's notes and sections as a
-// roadbook, and the sign-up form at #inscriere (the old site opened it in a popup).
+// A course or tour page in the adventure look (stage 7), the camp pattern for all four:
+// the photo hero with the dates and facts (camp: a level switch), what the course is about,
+// the lessons or the route as a swipe row, the day's program (cornering), the requirements
+// that fill a tank as you tick them, the safety band, what the price holds, the questions
+// and the sign-up form at #inscriere. Every sentence comes from the old page's markdown;
+// the build stops if a part of it would be left out. Without JS everything still reads in
+// order and the level switch and the tick boxes work with CSS alone.
 import Base from '../layouts/Base.astro';
-import CourseSheet from './CourseSheet.astro';
 import WpForm from './WpForm.astro';
 import { page, course } from '../lib/content';
-import { parse, para, render, sections, stripTail, inline, type Block } from '../lib/md';
+import { parse, para, inline, stripTail, sections, type Block } from '../lib/md';
+import { courseArt, pic } from '../lib/photos';
+import { calendarGroups, facts, placesText } from '../lib/course-facts';
 
 interface Props { slug: string }
 const { slug } = Astro.props;
 const doc = page(slug);
-const c = course(slug);
+const c = course(slug) as any;
 if (!c) throw new Error(`course ${slug} is missing from courses.json`);
+
+// Design headings only; the facts all come from the content.
+const COPY: Record<string, { accent?: string; row?: string; ready: string; prog?: string }> = {
+  'off-road-camp': { row: 'lecții, pe teren', ready: 'Ești gata de teren?' },
+  'cornering-experience': { accent: 'Tu, motocicleta și virajul.', row: 'lecții, pe circuit', prog: 'O zi pe circuit', ready: 'Ești gata de circuit?' },
+  'classic-tour': { accent: 'Numai asfalt, în ritmul tău.', row: 'zile, pe drum', ready: 'Ești gata de drum?' },
+  'ridex-transylvania-tour': { ready: 'Ești gata de munte?' },
+};
+const copy = COPY[slug];
+if (!copy) throw new Error(`CoursePage: no headings for ${slug}`);
+
+type P = Extract<Block, { t: 'p' }>;
+const isP = (b: Block): b is P => b.t === 'p';
+const text = (b: P) => b.lines.map((l) => l.trim()).join(' ');
 
 const blocks = parse(doc.body);
 const open = blocks.findIndex((b) => b.t === 'marker' && b.kind === 'popup');
@@ -19,53 +39,268 @@ const close = blocks.findIndex((b) => b.t === 'marker' && b.kind === '/popup');
 const head = blocks.slice(0, open);
 const popup = blocks[open] as Extract<Block, { t: 'marker' }>;
 const rest = stripTail(blocks.slice(close + 1));
+const desc = head.filter((b): b is P => isP(b) && /^RideX /.test(b.lines[0])).map((b) => para(b.lines))[0] ?? c.summary;
 
-const desc = head.filter((b) => b.t === 'p' && /^RideX /.test(b.lines[0])).map((b) => para((b as any).lines))[0] ?? c.summary;
+// Each list line of the markdown is its own list: put neighbours back together.
+const merged: Block[] = [];
+for (const b of rest) {
+  const last = merged[merged.length - 1];
+  if (b.t === 'ul' && last?.t === 'ul') merged[merged.length - 1] = { t: 'ul', items: [...last.items, ...b.items] };
+  else merged.push(b);
+}
+const parts = sections(merged, 4);
+const part = (re: RegExp) => parts.find((s) => re.test(s.title))?.blocks ?? [];
+const known = [/^Informații/, /^Cerințe/, /^Precizări/];
+for (const s of parts) if (s.title && !known.some((re) => re.test(s.title))) throw new Error(`${slug}: unknown part "${s.title}"`);
+const notes = parts.find((s) => !s.title)?.blocks.flatMap((b) => (b.t === 'ul' ? b.items : isP(b) ? [text(b)] : [])) ?? [];
 
-const priceHtml = (c.prices as string[])
-  .map((p) => {
-    const [amount, per] = p.split(/\s*\/\s*/);
-    return `<strong>${inline(amount)}${per ? ` <small>/ ${inline(per)}</small>` : ''}</strong>`;
-  })
-  .join('');
+// "Pe ce punem accent? Mersul ..." -> a label and its text
+const splitQ = (bs: Block[]) => bs.flatMap((b): Block[] => {
+  const m = isP(b) ? text(b).match(/^([^.?!]{3,40}\?)\s+(.+)$/) : null;
+  return m ? [{ t: 'p', lines: [m[1]] }, { t: 'p', lines: [m[2]] }] : [b];
+});
+// A one-line paragraph ending in ':' or '?' labels the blocks after it.
+type Chunk = { label: string; blocks: Block[]; used?: boolean };
+const isLabel = (b: Block) => isP(b) && b.lines.length === 1 && b.lines[0].trim().length < 60 && /[:?]$/.test(b.lines[0].trim());
+const chunks = (bs: Block[]) => {
+  const out: Chunk[] = [{ label: '', blocks: [] }];
+  for (const b of bs) {
+    if (isLabel(b)) out.push({ label: text(b as P).replace(/:$/, ''), blocks: [] });
+    else out[out.length - 1].blocks.push(b);
+  }
+  return out.filter((x) => x.label || x.blocks.length);
+};
+const info = chunks(part(/^Informații/));
+const all = [...info, ...chunks(splitQ(part(/^Precizări/)))];
+const take = (re: RegExp) => { const x = all.find((k) => !k.used && re.test(k.label)); if (x) x.used = true; return x; };
+const ps = (k?: Chunk) => (k?.blocks ?? []).filter(isP).map(text);
+const items = (k?: Chunk) => (k?.blocks ?? []).flatMap((b) => (b.t === 'ul' ? b.items : []));
+const sents = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-ZĂÂÎȘȚ])/);
+const two = (n: number) => String(n).padStart(2, '0');
 
-const parts = sections(rest, 4);
-const notes = parts.find((s) => !s.title);
-const chapters = parts.filter((s) => s.title);
-const extra = c.duration;
-const img: string | undefined = doc.data.featuredImage?.src ?? doc.data.seo?.ogImage;
+// what the course is about: a heading, the text, and the closing shout
+const infoLoose = info.find((k) => !k.label);
+let accentK = take(/^Pe ce punem accent/);
+let accentLabel = 'Pe ce punem accent?';
+if (!accentK && infoLoose && ps(infoLoose).some((p) => p.length > 120)) { accentK = infoLoose; accentK.used = true; accentLabel = 'Despre tur'; }
+let accent: { h2: string; bigs: string[]; shout: string[] } | undefined;
+if (accentK) {
+  const s = ps(accentK).map(sents);
+  let h2 = copy.accent ?? '';
+  const first = s[0]?.[0] ?? '';
+  if (first.length <= 80 && s.flat().length > 1) { h2 = first; s[0] = s[0].slice(1); }
+  if (!h2) throw new Error(`${slug}: the accent needs a heading`);
+  const last = s[s.length - 1] ?? [];
+  const shout: string[] = [];
+  while (last.length > 1 && /!$/.test(last[last.length - 1])) shout.unshift(last.pop()!);
+  accent = { h2, bigs: s.filter((x) => x.length).map((x) => x.join(' ')), shout };
+}
+
+// the swipe row: the lessons, or the tour's days
+const lessonsK = take(/^Despre ce vorbim/);
+const routeK = lessonsK ? undefined : take(/^Traseu/);
+const row = lessonsK
+  ? { label: lessonsK.label, items: items(lessonsK).map((t, i) => ({ n: two(i + 1), t: t.replace(/;\s*$/, '') })), day: false }
+  : routeK
+    ? { label: 'Traseu', items: ps(routeK).map((t) => { const m = t.match(/^([^:]+):\s*(.+)$/); return { n: m ? m[1].trim() : '', t: m ? m[2] : t }; }), day: true }
+    : undefined;
+if (row && !copy.row) throw new Error(`${slug}: the row needs a heading`);
+
+// cornering: the day's program, time and what happens
+const progK = take(/^Program/);
+const prog: { t: string; x: string[] }[] = [];
+for (const it of items(progK)) {
+  if (/^\d{1,2}:\d{2}/.test(it)) prog.push({ t: it, x: [] });
+  else if (prog.length) prog[prog.length - 1].x.push(it.replace(/;\s*$/, ''));
+  else throw new Error(`${slug}: the program starts without a time`);
+}
+
+// the requirements, ticked one by one
+const needBlocks = part(/^Cerințe/);
+const needs = needBlocks.flatMap((b) => (b.t === 'ul' ? b.items : isP(b) ? [text(b)] : []));
+const dates = calendarGroups(c).flatMap((g) => g.dates).filter((d) => d !== 'în curând');
+const orList = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} sau ${xs[xs.length - 1]}` : xs[0] ?? '');
+const readyMsg = `<b>Totul bifat.</b> Mai rămâne înscrierea${dates.length ? `: ${orList(dates)}` : ''}${c.location ? `, ${c.location}` : ''}.`;
+
+// the safety band
+const safeK = take(/^Alte precizări/);
+const safe = safeK ? ps(safeK).flatMap(sents) : [];
+
+// what the price holds
+const incK = take(/^(?!.*\bnu include).*inclu/i);
+const excK = take(/\bnu include/i);
+const loose = [
+  ...(infoLoose && !infoLoose.used ? ((infoLoose.used = true), ps(infoLoose)) : []),
+  ...[incK, excK].flatMap((k) => ps(k)),
+];
+const termsK = take(/^IMPORTANT/);
+const left = all.filter((k) => !k.used);
+if (left.length) throw new Error(`${slug}: parts left out: ${left.map((k) => k.label || '(no label)').join(', ')}`);
+
+const groups = calendarGroups(c);
+const levels = groups.some((g) => g.level);
+const heroFacts = facts(c).filter(([k]) => k !== 'Calendar');
+const name = String(doc.data.title).replace(/^RideX\s+/, '');
+const hero = await pic(courseArt[slug].hero, '100vw');
+const band = await pic(courseArt[slug].card, '100vw', 1600);
 ---
 <Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
-  <CourseSheet
-    id={slug}
-    titleTag="h1"
-    title={doc.data.title.replace(/^RideX\s+/, '')}
-    desc={desc}
-    image={img ? { src: img, alt: doc.data.title } : undefined}
-    calendar={c.calendar}
-    prices={priceHtml}
-    places={c.places?.[0]}
-    availability={c.availability ? `disponibilitate: ${c.availability}` : undefined}
-    location={c.location ?? undefined}
-    extra={extra}
-    actions={[
-      { href: '#inscriere', text: 'Înscrie-te', primary: true },
-      { href: '#detalii', text: 'Detalii' },
-    ]}
-  />
+  <link slot="head" rel="preload" as="image" imagesrcset={hero.srcset} imagesizes="100vw" fetchpriority="high">
 
-  <section class="section" id="detalii" aria-label="Detalii">
-    <div class="wrap">
-      {notes && <div class="notes prose" set:html={render(notes.blocks)} />}
-      <ol class="roadbook">
-        {chapters.map((s) => (
-          <li data-reveal>
-            <h2 set:html={inline(s.title)} />
-            <div class="prose" set:html={render(s.blocks, { shift: -1 })} />
-          </li>
-        ))}
-      </ol>
+  <section class="scene chero" aria-labelledby="h1">
+    <div class="sc-top on-dark">
+      <div class="sc-ph" aria-hidden="true">
+        <img class="sc on" src={hero.src} srcset={hero.srcset} sizes="100vw" width={hero.width} height={hero.height} alt="" fetchpriority="high" decoding="async">
+      </div>
+      <div class="sc-lines" aria-hidden="true"></div>
+      <div class="sc-shade" aria-hidden="true"></div>
+      <div class="sc-copy wrap">
+        <p class="label">{c.location ?? 'Tur moto'}</p>
+        <h1 id="h1">{/^RideX\s/.test(doc.data.title) && <><span class="ln"><span>RideX</span></span>{' '}</>}<span class="ln"><span>{name}</span></span></h1>
+        <p class="lead" set:html={desc} />
+      </div>
     </div>
+    <div class="tps wrap">
+      <div class="tp on">
+        {levels ? (
+          <>
+            <fieldset class="lvl">
+              <legend class="sw-l">Alege nivelul</legend>
+              <div class="seg">
+                {groups.map((g, i) => (
+                  <>
+                    <input type="radio" name="lvl" id={`lvl${i + 1}`} checked={i === 0}>
+                    <label for={`lvl${i + 1}`}>{g.level}</label>
+                  </>
+                ))}
+                <i class="sw-ind" aria-hidden="true"></i>
+              </div>
+            </fieldset>
+            {groups.map((g, i) => (
+              <div class={`lvl-p lvl-p${i + 1}`}>
+                <ul class="dates" aria-label={`Date ${g.level}`}>{g.dates.map((d) => <li>{d}</li>)}</ul>
+              </div>
+            ))}
+          </>
+        ) : (
+          <>
+            <p class="sw-l">Calendar</p>
+            <ul class="dates">{groups.flatMap((g) => g.dates).map((d) => <li>{d}</li>)}</ul>
+          </>
+        )}
+        <dl class="facts">{heroFacts.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>
+        <div class="actions r-actions">
+          <a class="btn btn-primary" href="#inscriere">Înscrie-te <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#gata">Ești gata?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {accent && (
+    <section class="accent wrap" aria-labelledby="h-acc">
+      <p class="label">{accentLabel}</p>
+      <h2 id="h-acc" set:html={inline(accent.h2)} />
+      {accent.bigs.map((b) => <p class:list={['big', { long: b.length > 220 }]} data-reveal set:html={inline(b)} />)}
+      {accent.shout.length > 0 && (
+        <p class="shout" data-reveal><Fragment set:html={inline(accent.shout[0])} />{accent.shout.length > 1 && <>{' '}<span set:html={inline(accent.shout.slice(1).join(' '))} /></>}</p>
+      )}
+    </section>
+  )}
+
+  {row && (
+    <section class="row-s" id="lectii" aria-labelledby="h-row">
+      <div class="wrap row-h">
+        <div>
+          <p class="label">{row.label}</p>
+          <h2 id="h-row">{row.items.length} {copy.row}</h2>
+        </div>
+        <div class="row-nav">
+          <p class="row-c" aria-hidden="true"><b>01</b> / {two(row.items.length)}</p>
+          <button type="button" class="prev" aria-label={row.day ? 'Ziua anterioară' : 'Lecția anterioară'}>←</button>
+          <button type="button" class="next" aria-label={row.day ? 'Ziua următoare' : 'Lecția următoare'}>→</button>
+        </div>
+      </div>
+      <div class="row-k">
+        <ol class="les lean" tabindex="0" aria-label={row.day ? 'Zilele turului' : 'Lecțiile cursului'}>
+          {row.items.map((it, i) => (
+            <li class={`lc lc-${i % 3}`}>
+              <span class:list={['lc-n', { d: row.day }]}>{it.n}</span>
+              <p set:html={inline(it.t)} />
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="wrap"><i class="row-bar" aria-hidden="true"><b></b></i></div>
+    </section>
+  )}
+
+  {prog.length > 0 && (
+    <section class="prog wrap" aria-labelledby="h-prog">
+      <p class="label">{progK!.label}</p>
+      <h2 id="h-prog">{copy.prog}</h2>
+      <ol>{prog.map((p) => <li data-reveal><b>{p.t}</b><span set:html={inline(p.x.join(' '))} /></li>)}</ol>
+    </section>
+  )}
+
+  <section class="ready" id="gata" aria-labelledby="h-gata">
+    <div class="wrap ready-in">
+      <div>
+        <p class="label">Cerințe</p>
+        <h2 id="h-gata">{copy.ready}</h2>
+        <p class="ready-p">Bifează ce ai. Rezervorul se umple.</p>
+        <div class="tank" aria-hidden="true">
+          <span class="tank-g"><i class="tank-f"></i></span>
+          <span class="tank-n"><b>0</b>/{needs.length}</span>
+        </div>
+      </div>
+      <div>
+        <ul class="needs">
+          {needs.map((n, i) => (
+            <li><label><input type="checkbox" id={`need-${i + 1}`}><span set:html={inline(n)} /></label></li>
+          ))}
+        </ul>
+        <div class="ready-live" aria-live="polite">
+          <div class="ready-ok">
+            <p class="ready-msg" set:html={readyMsg} />
+            <a class="btn btn-primary" href="#inscriere">Înscrie-te <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {safe.length > 0 && (
+    <section class="ph-band on-dark" aria-labelledby="h-safe">
+      <div class="ph-band-ph" aria-hidden="true">
+        <img src={band.src} srcset={band.srcset} sizes="100vw" width={band.width} height={band.height} alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="wrap ph-band-in">
+        <h2 id="h-safe" set:html={inline(safe[0])} />
+        {safe.length > 1 && <ul>{safe.slice(1).map((s) => <li data-reveal set:html={inline(s)} />)}</ul>}
+      </div>
+    </section>
+  )}
+
+  <section class="price wrap" aria-labelledby="h-price">
+    <p class="label">{c.prices.join(' · ')} · {placesText(c)}</p>
+    <h2 id="h-price">Ce plătești, ce primești</h2>
+    <div class:list={['price-in', { one: !excK }]}>
+      {incK && (
+        <div data-reveal>
+          <h3 set:html={inline(incK.label)} />
+          <ul class="yes">{items(incK).map((t) => <li set:html={inline(t.replace(/;\s*$/, ''))} />)}</ul>
+        </div>
+      )}
+      {excK && (
+        <div data-reveal>
+          <h3 set:html={inline(excK.label)} />
+          <ul class="no">{items(excK).map((t) => <li set:html={inline(t.replace(/;\s*$/, ''))} />)}</ul>
+        </div>
+      )}
+    </div>
+    <ul class="notes">{[...loose, ...notes].map((t) => <li set:html={inline(t)} />)}</ul>
+    {termsK && <p class="terms"><b>{termsK.label}:</b> <Fragment set:html={ps(termsK).map(inline).join(' ')} /></p>}
   </section>
 
   <slot />

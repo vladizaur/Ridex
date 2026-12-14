@@ -5,6 +5,7 @@
 // The site CSS is written into every page's head, not linked: a linked file costs one more network
 // round trip before the first paint on a cold visit, and that wait made one long first frame on Vercel.
 import siteCss from '../styles/global.css?inline';
+import rideCss from '../styles/adventure.css?inline';
 import { site, forms } from '../lib/content';
 import Seo from '../components/seo/Seo.astro';
 import contoursUrl from '../styles/contours.svg?url';
@@ -35,7 +36,7 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script is:inline>document.documentElement.classList.add('js')</script>
+  <script is:inline>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: no-preference)').matches)d.classList.add('motion')})(document.documentElement)</script>
   <Seo title={title} seoTitle={seoTitle} description={description} />
   <link rel="icon" href={(site as any).icons[0]} type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +44,7 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
   <link rel="preload" as="style" href={fonts} onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href={fonts}></noscript>
   <link rel="preload" as="image" href={contoursUrl} type="image/svg+xml">
-  <style is:inline set:html={siteCss}></style>
+  <style is:inline set:html={siteCss + rideCss}></style>
   <slot name="head" />
 </head>
 <body>
@@ -149,6 +150,9 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
     </div>
   </footer>
 
+  {/* the rev bar and the tunnel: scroll speed drives them (src/motion/ride.ts); decoration only */}
+  <div class="dash" aria-hidden="true"><span class="tach"><b class="tach-g">N</b><span class="tach-bar"><i class="tach-f"></i></span><span class="tach-k">turație</span></span></div>
+  <div class="tunnel" aria-hidden="true"></div>
   <script>import '../scripts/site.ts';</script>
 </body>
 </html>

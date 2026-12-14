@@ -1,14 +1,18 @@
 ---
-// Home in look A: the red route draws from the headline to the Zărnești pin, then the numbers,
-// the welcome, the courses and tours as route sheets, the videos, the team, the news and partners.
+// Home in the adventure look (stage 7): B's structure with C's motion.
+// Pick a terrain and the photo and the course panel change; two questions find your course; a swipe row
+// holds every course and tour; then the numbers, the videos, the team, the news, the questions, the partners
+// and the camp call. Without JS every panel shows one under the other and the finder still works (CSS :has).
+// src/motion/ride.ts adds the switch, the swipe counter and the motion.
 import Base from '../layouts/Base.astro';
-import CourseSheet from '../components/CourseSheet.astro';
 import VideoGrid from '../components/VideoGrid.astro';
 import Team from '../components/Team.astro';
 import PostCard from '../components/PostCard.astro';
 import Faq from '../components/seo/Faq.astro';
 import { page, home, posts, partners, course } from '../lib/content';
 import { parse, para, inline, type Block } from '../lib/md';
+import { photo, badges, courseArt, pic, later } from '../lib/photos';
+import { calendarText, facts, placesText } from '../lib/course-facts';
 
 const doc = page('home');
 const h = home as any;
@@ -28,129 +32,177 @@ const pAfter = (heading: string) => {
   return b;
 };
 
-// The three pillars sit between the "# Bine ai venit" and "## Bine ai venit" headings, in pairs.
-const h1At = blocks.findIndex((b) => b.t === 'h' && b.level === 1);
-const h2At = blocks.findIndex((b, i) => i > h1At && b.t === 'h' && b.level === 2);
-const pillarLines = blocks.slice(h1At + 1, h2At).filter(isP).map(text);
-const pillars = Array.from({ length: pillarLines.length / 2 }, (_, i) => ({ t: pillarLines[i * 2], s: pillarLines[i * 2 + 1] }));
-
 const intro = pStarting('Școala RideX');
 // One paragraph in home.md: the welcome text, then the tagline on its own line.
 const lede = inline(intro.lines[0].trim());
 const tagline = intro.lines.slice(1).map((l) => l.trim()).join(' ');
 const why = ['Experiență. Calificare. Siguranță', 'Pentru toate nivelurile', 'Comunitatea RideX'].map((t) => ({ t, p: para(pAfter(t).lines) }));
-const nClass: Record<string, string> = { '10': 'n10', '1500+': 'n1500', '6': 'n6' };
 
-const imgOf = (slug: string) => {
-  const d = page(slug).data;
-  const src = d.featuredImage?.src ?? d.seo?.ogImage;
-  return src ? { src, alt: d.title } : undefined;
-};
-const sheet = (slug: string, desc: string) => {
-  const c = course(slug);
-  return { c, desc: para(pStarting(desc).lines), image: imgOf(slug) };
-};
-const off = sheet('off-road-camp', 'RideX Off-Road Camp este');
-const cor = sheet('cornering-experience', 'RideX Cornering Experience');
-const cla = sheet('classic-tour', 'RideX Classic Tour este');
-const tra = sheet('ridex-transylvania-tour', 'RideX Transylvania Tour este');
-const classicRange = text(pStarting('1.990 - 2.450 RON'));
-const classicNote = text(pStarting('în funcție de tipul'));
-const classicAvail = text(pStarting('locuri epuizate'));
-const placesOf = (s: string) => s.replace(/^max\b/i, 'MAX');
-const actions = (slug: string) => [
-  { href: `/${slug}/`, text: 'Vezi detalii', primary: true },
-  { href: `/${slug}/#inscriere`, text: 'Înscrie-te' },
-];
+// the four courses and tours, each with the paragraph home.md gives it
+const one = (slug: string, descPrefix: string, name: string) => ({ slug, name, c: course(slug) as any, desc: para(pStarting(descPrefix).lines) });
+const off = one('off-road-camp', 'RideX Off-Road Camp este', 'Off-Road Camp');
+const cor = one('cornering-experience', 'RideX Cornering Experience', 'Cornering Experience');
+const cla = one('classic-tour', 'RideX Classic Tour este', 'Classic Tour');
+const tra = one('ridex-transylvania-tour', 'RideX Transylvania Tour este', 'Transylvania Tour');
+const all = [off, cor, cla, tra];
+const firstSentence = (html: string) => html.replace(/<[^>]+>/g, '').split(/(?<=\.)\s/)[0];
+const two = (n: number) => String(n).padStart(2, '0');
+
+// The scene photos: off-road shows at once; circuit and tour are fetched when a visitor reaches for the switch.
+const s0wide = await pic(photo.valleyRoad, '100vw');
+const s0 = await pic(photo.welcome, '100vw', 1280);
+const s1 = await later(photo.cornering, '100vw');
+const s2 = await later(photo.tourRoad, '100vw');
+const resImg: Record<string, Awaited<ReturnType<typeof pic>>> = {};
+const cardImg: Record<string, Awaited<ReturnType<typeof pic>>> = {};
+for (const x of all) {
+  resImg[x.slug] = await pic(courseArt[x.slug].card, '(min-width: 1000px) 520px, 100vw', 1280);
+  cardImg[x.slug] = await pic(courseArt[x.slug].card, '(min-width: 1000px) 25vw, 80vw', 960);
+}
+const badgeImg = await Promise.all(badges.map(async (b) => ({ ...(await pic(b.src, '304px', 640, 80)), alt: b.alt })));
+const results: [string, typeof off][] = [['r-teren', off], ['r-circuit', cor], ['r-tt', tra], ['r-ct', cla]];
 ---
 <Base title={doc.data.title} seoTitle={doc.data.seo?.title} description={doc.data.seo?.description}>
-  <section class="hero" id="hero">
-    <div class="contours" aria-hidden="true"></div>
-    <div class="hero-text">
-      <p class="kicker"><span class="kdot" aria-hidden="true"></span>{h.hero[0].title}</p>
-      <h1>Cu cât ești mai bun în șa, cu atât te bucuri mai mult de drum.</h1>
-      <p class="lede" set:html={lede} />
-      <div class="actions">
-        <a class="btn btn-primary" href="/off-road-camp/#inscriere"><span>Înscrie-te</span></a>
-        <a class="btn btn-ghost" href="#course"><span>Cursuri moto</span></a>
+  <link slot="head" rel="preload" as="image" imagesrcset={s0.srcset} imagesizes="100vw" media="(max-width: 699px)" fetchpriority="high">
+  <link slot="head" rel="preload" as="image" imagesrcset={s0wide.srcset} imagesizes="100vw" media="(min-width: 700px)" fetchpriority="high">
+
+  <section class="scene" aria-labelledby="h1">
+    <div class="sc-top on-dark">
+      <div class="sc-ph" aria-hidden="true">
+        <picture class="sc on" data-t="0">
+          <source media="(min-width: 700px)" srcset={s0wide.srcset} sizes="100vw" width={s0wide.width} height={s0wide.height}>
+          <img src={s0.src} srcset={s0.srcset} sizes="100vw" width={s0.width} height={s0.height} alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <img class="sc" data-t="1" {...s1} alt="" decoding="async">
+        <img class="sc" data-t="2" {...s2} alt="" decoding="async">
       </div>
-    </div>
-    <figure class="hero-photo">
-      <img src={h.heroImages[0]} alt="Cursanți RideX Off-Road Camp pe traseu" width="1600" height="1067" fetchpriority="high" decoding="async">
-      <div class="pin"><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">{off.c.location}</span></div>
-    </figure>
-    <svg class="route" aria-hidden="true" focusable="false"><circle class="route-origin" r="5" cx="0" cy="0"></circle><path class="route-line" pathLength="1" d=""></path></svg>
-  </section>
-
-  <section class="legend" data-reveal aria-label="RideX în cifre">
-    <dl>
-      {h.stats.map((s: any) => (
-        <div class="stat">
-          <dt>{s.label}</dt>
-          <dd class:list={['n', nClass[s.value]]}><span class="sr-only">{s.value}</span></dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section class="section" aria-label="RideX pe scurt">
-    <div class="wrap">
-      <ul class="slides" data-reveal="stagger">
-        {h.hero.map((s: any) => <li><strong>{s.title}</strong><span>{s.subtitle}</span></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="despre" aria-labelledby="despre-title">
-    <div class="wrap">
-      <ul class="pillars" data-reveal="stagger">
-        {pillars.map((p) => <li><strong>{p.t}</strong><span>{p.s}</span></li>)}
-      </ul>
-      <div class="intro" data-reveal>
-        <div>
-          <h2 id="despre-title">Bine ai venit la RideX</h2>
-          <div class="badges">
-            {h.badges.map((b: any) => <img src={b.src} alt="Insignă BMW Motorrad" width="300" height="300" loading="lazy" decoding="async">)}
+      <div class="sc-lines" aria-hidden="true"></div>
+      <div class="sc-shade" aria-hidden="true"></div>
+      <div class="sc-copy wrap">
+        <p class="label">{h.hero[0].title} · {h.hero[0].subtitle}</p>
+        <h1 id="h1"><span class="ln"><span>Cu cât ești mai bun în șa,</span></span> <span class="ln"><span>cu atât te bucuri mai mult de drum.</span></span></h1>
+        <div class="sw" role="group" aria-labelledby="sw-l">
+          <p class="sw-l" id="sw-l">Alege terenul</p>
+          <div class="sw-b">
+            <button type="button" data-t="0" aria-pressed="true" aria-controls="tp-0"><small>01</small>Off-road</button>
+            <button type="button" data-t="1" aria-pressed="false" aria-controls="tp-1"><small>02</small>Circuit</button>
+            <button type="button" data-t="2" aria-pressed="false" aria-controls="tp-2"><small>03</small>Tururi</button>
+            <i class="sw-ind" aria-hidden="true"></i>
           </div>
         </div>
-        <div>
-          <p set:html={lede} />
-          <p><strong>{tagline}</strong></p>
-        </div>
       </div>
-      <div class="why" data-reveal="stagger">
-        {why.map((w) => <div><h3>{w.t}</h3><p set:html={w.p} /></div>)}
+    </div>
+    <div class="tps wrap">
+      {[off, cor].map((x, i) => (
+        <article class:list={['tp', { on: i === 0 }]} id={`tp-${i}`} data-t={i}>
+          <p class="label">{i === 0 ? 'Off-road' : 'Circuit'} · {x.c.location}</p>
+          <h2>{x.c.title}</h2>
+          <p class="tp-p">{firstSentence(x.desc)}</p>
+          <dl class="facts">{facts(x.c).map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>
+          <div class="actions">
+            <a class="btn btn-primary" href={x.c.signupPage}>Înscrie-te <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href={`/${x.slug}/`}>Vezi cursul</a>
+          </div>
+        </article>
+      ))}
+      <article class="tp" id="tp-2" data-t="2">
+        <p class="label">Tururi · mai multe zile</p>
+        <h2>Classic Tour și Transylvania Tour</h2>
+        <ul class="tp-tours">
+          {[cla, tra].map((x) => (
+            <li><a href={`/${x.slug}/`}>
+              <b>{x.c.title}</b><span>{x.c.duration}</span><span>{x.c.prices.join(' · ')}</span><span>{calendarText(x.c)}</span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a></li>
+          ))}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="pick" id="potrivit" aria-labelledby="h-pick">
+    <div class="wrap">
+      <p class="label">Două întrebări</p>
+      <h2 id="h-pick">Ce curs ți se potrivește?</h2>
+      <div class="pick-in">
+        <div class="qs">
+          <fieldset class="q q1"><legend><span>01</span>Unde vrei să mergi cu motocicleta?</legend>
+            <label class="opt"><input type="radio" name="q1" id="q1-teren" value="teren"><span>În off-road, pe teren</span></label>
+            <label class="opt"><input type="radio" name="q1" id="q1-circuit" value="circuit"><span>Pe circuit, să virez mai bine</span></label>
+            <label class="opt"><input type="radio" name="q1" id="q1-drum" value="drum"><span>La drum lung, mai multe zile</span></label>
+          </fieldset>
+          <fieldset class="q q2"><legend><span>02</span>Cât off-road vrei pe traseu?</legend>
+            <label class="opt"><input type="radio" name="q2" id="q2-tt" value="tt"><span>Peste 50%, am o motocicletă Adventure</span></label>
+            <label class="opt"><input type="radio" name="q2" id="q2-ct" value="ct"><span>Relaxat, peisaje în ritmul meu</span></label>
+          </fieldset>
+        </div>
+        <div class="rs" aria-live="polite">
+          <p class="hint hint-1">Alege un răspuns și îți arătăm cursul.</p>
+          <p class="hint hint-2">Încă o întrebare.</p>
+          {results.map(([id, x]) => (
+            <article class="res" id={id}>
+              <figure><img {...resImg[x.slug]} alt={courseArt[x.slug].alt} loading="lazy" decoding="async"></figure>
+              <div class="res-b">
+                <p class="label">Ți se potrivește</p>
+                <h3>{x.c.title}</h3>
+                <p set:html={x.desc} />
+                <dl class="facts">{facts(x.c).map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>
+                {x === tra && <p class="res-note">Pentru a parcurge cât mai ușor traseele RideX TT vă recomandăm cursurile RideX Off-Road Camp. <a href="/off-road-camp/">Vezi Off-Road Camp</a></p>}
+                <div class="actions">
+                  <a class="btn btn-primary" href={x.c.signupPage}>Înscrie-te <span class="arr" aria-hidden="true">→</span></a>
+                  <a class="btn btn-ghost" href={`/${x.slug}/`}>{x.c.group === 'TURURI' ? 'Vezi turul' : 'Vezi cursul'}</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="cursuri-title">
-    <div class="wrap section-title" data-reveal>
-      <p class="label">RideX</p>
-      <h2 id="cursuri-title">cursuri</h2>
+  <section class="row-s" id="trasee" aria-labelledby="h-tc">
+    <div class="wrap row-h">
+      <div><p class="label">Cursuri și tururi</p><h2 id="h-tc">Toate traseele</h2></div>
+      <div class="row-nav">
+        <p class="row-c" aria-hidden="true"><b>01</b> / {two(all.length)}</p>
+        <button type="button" class="prev" aria-label="Traseul anterior"><span aria-hidden="true">←</span></button>
+        <button type="button" class="next" aria-label="Traseul următor"><span aria-hidden="true">→</span></button>
+      </div>
     </div>
-    <CourseSheet id="course" title="Off-Road Camp" desc={off.desc} image={off.image} calendar={off.c.calendar}
-      prices={`<strong>${inline(off.c.prices[0])}</strong>`} places={placesOf(off.c.places[0])} location={off.c.location}
-      actions={actions('off-road-camp')} />
-    <CourseSheet id="cornering" title="Cornering Experience" desc={cor.desc} image={cor.image} calendar={cor.c.calendar}
-      prices={`<strong>${inline(cor.c.prices[0])}</strong>`} places={cor.c.places[0]} location={cor.c.location}
-      actions={actions('cornering-experience')} />
+    <div class="row-k">
+      <ol class="tcs lean" tabindex="0" aria-label="Cursuri și tururi">
+        {all.map((x, i) => (
+          <li class="tc"><a href={`/${x.slug}/`}>
+            <figure><img {...cardImg[x.slug]} alt={courseArt[x.slug].alt} loading="lazy" decoding="async"><span class="tc-n" aria-hidden="true">{two(i + 1)}</span></figure>
+            <div class="tc-b">
+              <h3>{x.name}</h3>
+              <p>{x.c.duration}</p>
+              <p class="tc-pr">{x.c.prices.join(' · ')}</p>
+              <p class="tc-d">{calendarText(x.c)}</p>
+              <span class="tc-go">Vezi <span class="arr" aria-hidden="true">→</span></span>
+            </div>
+          </a></li>
+        ))}
+      </ol>
+    </div>
+    <div class="wrap"><i class="row-bar" aria-hidden="true"><b></b></i></div>
+  </section>
+
+  <section class="nums" id="despre" aria-labelledby="h-nums">
+    <div class="wrap">
+      <p class="label">{h.hero[0].subtitle}</p>
+      <h2 id="h-nums">Bine ai venit la RideX</h2>
+      <p class="nums-lede" set:html={lede} />
+      <p class="nums-tag">{tagline}</p>
+      <dl class="stats">{h.stats.map((s: any) => <div data-reveal><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+      <ol class="why">{why.map((w, i) => <li data-reveal><span>{two(i + 1)}</span><h3>{w.t}</h3><p set:html={w.p} /></li>)}</ol>
+      <ul class="badges" aria-label="Instructori certificați BMW Motorrad">
+        {badgeImg.map((b) => <li><img src={b.src} srcset={b.srcset} sizes={b.sizes} width={b.width} height={b.height} alt={b.alt} loading="lazy" decoding="async"></li>)}
+      </ul>
+    </div>
   </section>
 
   <VideoGrid />
-
-  <section class="section" aria-labelledby="tururi-title">
-    <div class="wrap section-title" data-reveal>
-      <p class="label">RideX</p>
-      <h2 id="tururi-title">tururi</h2>
-    </div>
-    <CourseSheet id="classic" title="Classic Tour" desc={cla.desc} image={cla.image} calendar={cla.c.calendar}
-      prices={`<strong>${classicRange}</strong>`} extra={classicNote} availability={classicAvail}
-      actions={actions('classic-tour')} />
-    <CourseSheet id="transylvania" title="Transylvania Tour" desc={tra.desc} image={tra.image} calendar={tra.c.calendar}
-      prices={`<strong>${inline(tra.c.prices[0])}</strong>`} places={tra.c.places[0]}
-      actions={actions('ridex-transylvania-tour')} />
-  </section>
 
   <Team />
 
@@ -177,6 +229,16 @@ const actions = (slug: string) => [
           <li><a href={p.href} rel="noopener" target="_blank"><img src={p.logo.src} alt={p.logo.alt || p.name} loading="lazy" decoding="async"></a></li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="cta on-dark" id="inscriere" aria-labelledby="h-cta">
+    <div class="wrap">
+      <p class="label">{off.c.location}</p>
+      <h2 id="h-cta">{off.c.title}</h2>
+      <p class="cta-p">{off.c.prices[0]} · {placesText(off.c)} · {off.c.duration}</p>
+      <ul class="cta-d">{off.c.dates.map((d: string) => <li>{d}</li>)}</ul>
+      <div class="actions"><a class="btn btn-primary" href={off.c.signupPage}>Înscrie-te <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 </Base>

@@ -1,6 +1,6 @@
 // Site script: the menu, the sign-up forms and the video cards.
-// The hero route and the scroll reveals live in src/motion/motion.ts (stage 5).
-import '../motion/motion';
+// The scroll engine, the reveals, the terrain switch, the swipe rows and the rev bar live in src/motion/ride.ts.
+import '../motion/ride';
 
 const root = document.documentElement;
 root.classList.add('js');
