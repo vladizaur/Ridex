@@ -1,0 +1,232 @@
+/* Direction A, "O zi pe traseu": look A's light trail map, turned into a ride you scroll.
+   Phone first. Every moving part is listed under .motion and moves by transform or opacity only. */
+
+h2 { font-size: clamp(2.25rem, 7vw, 4.5rem); }
+.label + h2, .pin + .label + h2 { margin-top: 8px; }
+
+/* ---------- hero: photo, contour lines and words move at different depths ---------- */
+.hero { position: relative; height: calc(100svh - var(--nav-h)); min-height: 560px; max-height: 980px; overflow: hidden; display: flex; background: var(--spruce); color: #fff; }
+.hero-ph, .hero-lines, .hero-shade { position: absolute; inset: 0; }
+.hero-ph img { width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { background: linear-gradient(180deg, rgba(18, 38, 30, .45) 0%, rgba(18, 38, 30, .05) 34%, rgba(18, 38, 30, .88) 100%); }
+.hero-lines { inset: -12% 0; background: url(../shared/contours.svg) center / cover no-repeat; opacity: .32; }
+/* The headline hangs from the top and the buttons stand on the bottom, so when the web font
+   arrives late and the words rewrap, nothing above or below them moves (no layout shift). */
+.hero-copy { position: relative; display: flex; flex-direction: column; padding-top: clamp(32px, 18svh, 190px); padding-bottom: clamp(92px, 13vh, 132px); }
+.hero-copy > .actions { margin-top: auto; }
+.hero .label { color: #E4EADB; }
+.hero h1 { font-size: clamp(2.5rem, 8.6vw, 6.25rem); font-stretch: 72%; line-height: .98; max-width: 15ch; margin: 12px 0 26px; }
+.hero .lead { font-size: 1.1875rem; line-height: 1.5; max-width: 22em; margin: -8px 0 26px; }
+.cue { position: absolute; right: var(--pad); bottom: 22px; display: flex; align-items: center; gap: 12px; font-family: var(--label); font-stretch: 80%; font-weight: 600; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; }
+.cue i { position: relative; display: block; width: 2px; height: 44px; overflow: hidden; background: rgba(255, 255, 255, .35); }
+.cue i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: translateY(-100%); }
+.motion .hero-ph { transform: scale(1.08); }
+.motion .hero-ph, .motion .hero-lines, .motion .hero-copy { will-change: transform; }
+.motion .cue i::after { animation: cue 2.4s var(--ease) infinite; }
+@keyframes cue { 0% { transform: translateY(-100%); } 55% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+
+/* ---------- the page-long route: dashed plan, red ridden part, a dot where you are ---------- */
+.ride { position: relative; }
+.ride { --x: max(9px, calc((100% - var(--max)) / 2 - 44px)); }
+.trail { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--x); width: 2px; pointer-events: none; }
+.trail-plan, .trail-done { position: absolute; inset: 0; }
+.trail-plan { background: repeating-linear-gradient(to bottom, var(--olive) 0 8px, transparent 8px 16px); }
+.trail-done { background: var(--red); transform-origin: top; transform: scaleY(0); }
+.trail-dot { position: absolute; left: -7px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px rgba(224, 48, 30, .22); }
+.trail-done, .trail-dot { display: none; }
+.motion .trail-done, .motion .trail-dot { display: block; will-change: transform; }
+/* a stop on the route at the start of each section (static position, so it sits where the section starts) */
+.pin { position: absolute; z-index: 4; left: calc(var(--x) - 6px); margin-top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--fog); border: 3px solid var(--spruce); }
+
+/* ---------- welcome + odometer ---------- */
+.intro { padding: 76px 0 60px; }
+.big { margin-top: 14px; max-width: 34ch; font-size: clamp(1.375rem, 3.4vw, 2.25rem); line-height: 1.35; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 44px 0 0; padding-top: 18px; border-top: 1.5px solid var(--spruce); }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
+.stats dt { font-size: .9375rem; line-height: 1.3; }
+.stats dd { margin: 0; font-family: var(--label); font-stretch: 72%; font-weight: 700; font-size: clamp(2.5rem, 9vw, 5.5rem); line-height: 1; color: var(--red-deep); }
+.odo { display: inline-flex; height: 1em; overflow: hidden; }
+.odo .col { display: block; height: 1em; overflow: hidden; }
+.odo .strip { display: flex; flex-direction: column; transform: translateY(calc(var(--d) * -1em)); }
+.odo .strip span, .odo .sym { display: block; height: 1em; line-height: 1; }
+.motion .odo .strip { transition: transform 1.9s var(--out) calc(var(--i) * .16s + .25s); }
+.motion .stats:not(.in) .strip { transform: translateY(0); }
+
+/* ---------- a day on the trail: five legs over one photo that changes ---------- */
+.story { padding-top: 76px; }
+.story-head { padding-bottom: 36px; }
+.story-head h2 { margin-bottom: 14px; }
+.story-head p:not(.label) { max-width: 52ch; font-size: 1.1875rem; }
+.story-body { position: relative; }
+.stage { display: none; }
+.legs { display: grid; gap: 40px; }
+.leg { position: relative; z-index: 1; padding: 0 var(--pad); }
+.leg-ph { margin: 0 calc(var(--pad) * -1); }
+.leg-ph img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card { position: relative; max-width: 520px; margin-top: -36px; padding: 20px 22px 24px; background: var(--paper); border-left: 4px solid var(--red); }
+.card h3 { font-size: clamp(1.625rem, 4.6vw, 2.25rem); margin: 6px 0 10px; }
+.story-end { padding: 48px 0 8px; }
+
+.motion .story-body { display: grid; }
+/* stage and legs share one grid cell: the sticky stage stays inside the story and leaves with its last leg */
+.motion .stage { display: block; grid-area: 1 / 1; align-self: start; position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.motion .legs { grid-area: 1 / 1; position: relative; }
+.motion .sc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity 1s var(--ease); will-change: transform, opacity; }
+.motion .sc.on { opacity: 1; }
+.stage-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 38, 30, .1) 30%, rgba(18, 38, 30, .6) 100%); }
+.motion .legs { gap: 0; }
+.motion .leg { min-height: 100svh; display: flex; align-items: flex-end; padding-bottom: 14svh; }
+.motion .leg-ph { display: none; }
+.motion .card { margin-top: 0; box-shadow: 0 18px 40px rgba(18, 38, 30, .28); }
+
+/* progress pill: only while you ride a section */
+.hud { display: none; }
+.motion .hud { position: fixed; z-index: 10; left: 50%; bottom: 16px; display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 999px; background: rgba(18, 38, 30, .94); color: #fff; font-family: var(--label); font-stretch: 80%; font-weight: 600; font-size: .9375rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 24px); transition: opacity .35s, transform .5s var(--out); }
+.motion .hud.show { opacity: 1; transform: translate(-50%, 0); }
+.hud-k { color: #C9D3BB; }
+.hud-n b { color: #fff; }
+.hud-bar { position: relative; display: block; width: 56px; height: 3px; overflow: hidden; background: rgba(255, 255, 255, .25); }
+.hud-bar b { position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(0); will-change: transform; }
+
+/* ---------- pick a route: course cards lean in as they arrive ---------- */
+.routes { padding: 88px 0 72px; }
+.rcs { display: grid; gap: 20px; margin-top: 32px; }
+.rc a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--paper); border: 1.5px solid var(--spruce); }
+.rc a:hover { border-color: var(--red); }
+.rc figure { position: relative; margin: 0; overflow: hidden; }
+.rc figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.rc-n { position: absolute; left: 12px; top: 12px; padding: 4px 9px; background: var(--spruce); color: #fff; font-family: var(--label); font-weight: 700; font-size: .9375rem; }
+.rc-b { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 20px; }
+.rc h3 { font-size: 1.875rem; }
+.rc-d { font-style: italic; color: var(--spruce-2); }
+.rc dl { display: grid; gap: 8px; margin: 0; font-size: .9375rem; }
+.rc dl div { display: grid; grid-template-columns: 5.6em 1fr; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(18, 38, 30, .2); }
+.rc dt { font-family: var(--label); font-stretch: 80%; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--olive-ink); }
+.rc dd { margin: 0; }
+.rc-go { margin-top: auto; padding-top: 6px; font-family: var(--label); font-stretch: 80%; font-weight: 700; font-size: 1.1875rem; color: var(--red-deep); }
+.motion .rc figure img { transition: transform .9s var(--out); }
+.motion .rc a:hover figure img { transform: scale(1.05); }
+.motion .rc .arr { transition: transform .45s var(--out); }
+.motion .rc a:hover .arr { transform: translateX(5px); }
+.motion .rc[data-reveal] { transform: translateY(56px) rotate(var(--tilt)); transform-origin: 50% 100%; transition: opacity .7s var(--out), transform 1.1s var(--out); }
+.motion .rc[data-reveal].in { transform: none; }
+.motion .rc:nth-child(2) { transition-delay: .08s; }
+.motion .rc:nth-child(3) { transition-delay: .16s; }
+.motion .rc:nth-child(4) { transition-delay: .24s; }
+
+/* ---------- why RideX ---------- */
+.why { padding: 72px 0; }
+.why ol { display: grid; gap: 28px; }
+.why li { padding-top: 16px; border-top: 1.5px solid var(--spruce); }
+.km { font-family: var(--label); font-stretch: 72%; font-weight: 700; font-size: 1.125rem; letter-spacing: .04em; color: var(--red-deep); }
+.why h3 { font-size: 1.75rem; margin: 6px 0 10px; }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 28px; margin-top: 44px; padding: 22px; background: var(--spruce); }
+.badges img { height: 64px; width: auto; }
+
+.faqs { padding: 56px 0 88px; }
+.faqs h2 { margin-bottom: 22px; }
+
+/* ---------- sign up ---------- */
+.cta { position: relative; overflow: hidden; padding: 84px 0; background: var(--spruce); color: #fff; }
+.cta::before { content: ""; position: absolute; inset: 0; background: url(../shared/contours.svg) center / cover no-repeat; opacity: .16; }
+.cta .wrap { position: relative; }
+.cta .label { color: #C9D3BB; }
+.cta h2 { font-size: clamp(2.5rem, 8vw, 5rem); margin: 8px 0 24px; }
+.cta-dates { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.cta-dates li { padding: 8px 14px; border: 1.5px solid rgba(255, 255, 255, .6); font-family: var(--label); font-stretch: 80%; font-weight: 600; font-size: 1.125rem; }
+.cta-dates .lvl { border-color: var(--red); background: var(--red); }
+.cta-p { margin-bottom: 28px; font-size: 1.125rem; }
+
+/* ---------- Off-Road Camp page ---------- */
+.trip-wrap { padding-top: 32px; }
+.trip { display: grid; grid-template-columns: 1fr 1fr; margin: 0; background: var(--paper); border: 1.5px solid var(--spruce); }
+.trip div { padding: 14px 16px; border-bottom: 1px solid rgba(18, 38, 30, .2); }
+.trip div:nth-child(odd) { border-right: 1px solid rgba(18, 38, 30, .2); }
+.trip dt { font-family: var(--label); font-stretch: 80%; font-weight: 600; font-size: .9375rem; letter-spacing: .04em; text-transform: uppercase; color: var(--olive-ink); }
+.trip dd { margin: 4px 0 0; font-family: var(--label); font-stretch: 80%; font-weight: 600; font-size: 1.375rem; line-height: 1.2; }
+
+/* the nine lessons as stops on a winding route; a rider follows it as you scroll */
+.topics-sec { padding: 64px 0 56px; }
+.topics { position: relative; margin-top: 28px; }
+.topics ol { display: grid; grid-auto-rows: minmax(124px, 1fr); }
+.topics li { display: flex; align-items: center; padding: 10px 0 10px 62px; }
+.topics li > div { width: 100%; max-width: 440px; padding: 16px 18px; background: var(--paper); border-left: 4px solid var(--red); }
+.topics h3 { font-size: 1.375rem; line-height: 1.15; margin-top: 4px; }
+/* clip up and down only: the sliding mask waits above the trail, out of sight, so a late font that
+   changes the section height never counts as a layout shift; the margin keeps the end dots whole */
+.tr { position: absolute; top: 0; bottom: 0; left: 0; width: 46px; overflow-x: visible; overflow-y: clip; overflow-clip-margin: 16px; }
+.tr svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tr path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.tr-plan path { stroke: var(--olive); stroke-dasharray: 7 8; }
+.tr-done path { stroke: var(--red); }
+.tr-mask, .tr-in { position: absolute; inset: 0; }
+.tr-mask { overflow: hidden; display: none; }
+.tr-stop { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--fog); border: 3px solid var(--spruce); }
+.tr-rider { display: none; position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 6px rgba(224, 48, 30, .22); }
+.motion .tr-mask { display: block; transform: translateY(-100%); will-change: transform; }
+.motion .tr-in { transform: translateY(100%); will-change: transform; }
+.motion .tr-rider { display: block; will-change: transform; }
+
+/* safety, over a slow photo */
+.band { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 72svh; padding: 112px 0; background: var(--spruce); color: #fff; }
+.band-ph { position: absolute; inset: -14% 0; }
+.band-ph img { width: 100%; height: 100%; object-fit: cover; }
+.band-shade { position: absolute; inset: 0; background: rgba(18, 38, 30, .62); }
+.band blockquote { position: relative; margin: 0 auto; }
+.band h2 { max-width: 16ch; margin-bottom: 18px; }
+.band p { max-width: 52ch; font-size: 1.1875rem; }
+.motion .band-ph { will-change: transform; }
+
+.cal { padding: 72px 0 48px; }
+.cal h2 { margin-bottom: 24px; }
+.cal-route { display: grid; gap: 16px; }
+.cal-lvl { padding: 20px; background: var(--paper); border: 1.5px solid var(--spruce); }
+.cal-lvl h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.cal-lvl li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-top: 1px solid rgba(18, 38, 30, .2); }
+.cal-lvl li span { font-family: var(--label); font-stretch: 78%; font-weight: 700; font-size: 1.875rem; line-height: 1.1; }
+.cal-lvl small { font-size: .9375rem; color: var(--spruce-2); }
+.cal-lvl.soon { border-style: dashed; }
+.notes { display: grid; gap: 8px; max-width: 70ch; margin-top: 20px; font-size: .9375rem; color: var(--spruce-2); }
+
+.needs, .price { padding: 48px 0; }
+.needs h2, .price h2 { margin-bottom: 20px; }
+.checks { display: grid; gap: 10px; margin-bottom: 30px; }
+.checks li { position: relative; padding: 14px 16px 14px 50px; background: var(--paper); border: 1px solid rgba(18, 38, 30, .2); }
+.checks li::before { content: ""; position: absolute; left: 17px; top: 19px; width: 17px; height: 9px; border-left: 3px solid var(--red); border-bottom: 3px solid var(--red); transform: rotate(-45deg); }
+.gear { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gear li { padding: 8px 14px; border: 1.5px solid var(--spruce); border-radius: 999px; font-family: var(--label); font-stretch: 82%; font-weight: 600; }
+.inout { display: grid; gap: 16px; }
+.inout > div { padding: 20px; background: var(--paper); border-top: 4px solid var(--olive); }
+.inout > div:first-child { border-top-color: var(--red); }
+.inout h3 { margin-bottom: 8px; }
+.inout li { position: relative; padding: 9px 0 9px 26px; border-bottom: 1px solid rgba(18, 38, 30, .12); }
+.inout li::before { content: "+"; position: absolute; left: 2px; font-family: var(--label); font-weight: 700; color: var(--red-deep); }
+.inout .no li::before { content: "–"; color: var(--olive-ink); }
+
+/* tilted cards may poke past the sides on a phone: clip them so the page never scrolls sideways */
+main { overflow-x: clip; }
+
+/* ---------- wider screens ---------- */
+@media (min-width: 700px) {
+  .rcs { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .hero-copy { padding-bottom: 120px; }
+  .why ol { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .legs { gap: 64px; }
+  .leg { padding: 0 max(var(--pad), calc((100% - var(--max)) / 2)); }
+  .leg-ph { margin: 0; }
+  .trip { grid-template-columns: repeat(4, 1fr); }
+  .trip div { border-bottom: 0; border-right: 1px solid rgba(18, 38, 30, .2); }
+  .trip div:last-child { border-right: 0; }
+  .tr { left: 50%; width: 240px; margin-left: -120px; }
+  .topics li { padding: 10px 0; }
+  .topics li.l { justify-content: flex-end; padding-right: calc(50% + 92px); }
+  .topics li.r { padding-left: calc(50% + 92px); }
+  .cal-route { grid-template-columns: 2fr 1fr; }
+  .checks, .inout { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) {
+  .rcs { grid-template-columns: repeat(4, 1fr); }
+}
+.hud-t { max-width: 44vw; overflow: hidden; text-overflow: ellipsis; }

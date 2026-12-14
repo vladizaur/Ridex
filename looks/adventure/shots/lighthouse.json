@@ -1,0 +1,85 @@
+{
+  "when": "2026-12-14T09:03:04.723Z",
+  "lighthouse": "mobile default",
+  "pass": true,
+  "rows": [
+    {
+      "dir": "a",
+      "page": "home",
+      "perf": 99,
+      "a11y": 100,
+      "fcpMs": 901,
+      "lcpMs": 2251,
+      "tbtMs": 0,
+      "cls": 0.0334,
+      "siMs": 901,
+      "bytes": 868701,
+      "a11yFails": []
+    },
+    {
+      "dir": "a",
+      "page": "camp",
+      "perf": 92,
+      "a11y": 100,
+      "fcpMs": 901,
+      "lcpMs": 3376,
+      "tbtMs": 18,
+      "cls": 0,
+      "siMs": 901,
+      "bytes": 1011962,
+      "a11yFails": []
+    },
+    {
+      "dir": "b",
+      "page": "home",
+      "perf": 99,
+      "a11y": 100,
+      "fcpMs": 901,
+      "lcpMs": 2252,
+      "tbtMs": 0,
+      "cls": 0,
+      "siMs": 901,
+      "bytes": 708426,
+      "a11yFails": []
+    },
+    {
+      "dir": "b",
+      "page": "camp",
+      "perf": 99,
+      "a11y": 100,
+      "fcpMs": 906,
+      "lcpMs": 2101,
+      "tbtMs": 0,
+      "cls": 0,
+      "siMs": 906,
+      "bytes": 829899,
+      "a11yFails": []
+    },
+    {
+      "dir": "c",
+      "page": "home",
+      "perf": 98,
+      "a11y": 100,
+      "fcpMs": 901,
+      "lcpMs": 2401,
+      "tbtMs": 0,
+      "cls": 0,
+      "siMs": 901,
+      "bytes": 947887,
+      "a11yFails": []
+    },
+    {
+      "dir": "c",
+      "page": "camp",
+      "perf": 100,
+      "a11y": 100,
+      "fcpMs": 901,
+      "lcpMs": 1727,
+      "tbtMs": 0,
+      "cls": 0,
+      "siMs": 901,
+      "bytes": 568488,
+      "a11yFails": []
+    }
+  ]
+}
