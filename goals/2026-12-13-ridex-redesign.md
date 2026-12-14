@@ -83,7 +83,7 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | RIDEX 7 · G8 frame fix (done) | local_fab2f0f4-5d9e-4081-a885-13ba360a9367 | G8 fix round | claude/ridex-7-spare-902e09 | merged, archived |
 | RIDEX 8 · adventure looks (done) | local_ef7414a9-6c41-495c-aeb0-19bfb3916062 | stage 7 looks (3 directions) | claude/ridex-8-spare-2845bd | merged d0dd1e1, archived |
 | RIDEX 9 · G8 on Vercel (done) | local_6bc91d4c-e85a-4b11-afbb-504a2739dbe7 | G8 re-run on Vercel with one temp key | claude/ridex-9-spare-f5ccb6 (no commits) | done, archived |
-| RIDEX 10 · adventure build | local_02cc8835-734e-41a0-bee4-761396f2e53e | stage 7 build (B + C motion) into src/ | claude/ridex-10-spare-732fbd | building |
+| RIDEX 10 · adventure build (done) | local_02cc8835-734e-41a0-bee4-761396f2e53e | stage 7 build (B + C motion) into src/ | claude/ridex-10-spare-732fbd | merged f926895 |
 | RIDEX 11 · spare | local_6bd4f60e-cf33-40a7-a888-2bf89e1ebcd1 | spare | claude/ridex-11-spare-51df3d | waiting |
 | RIDEX 12 · spare | local_1e9e6fb6-d7ba-4c7f-a493-357490bed13d | spare | claude/ridex-12-spare-4ef66e | waiting |
 | RIDEX 13 · spare | local_90772612-5582-438b-97a1-538479c8295d | spare | claude/ridex-13-spare-16f25b | waiting |
@@ -143,3 +143,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 2026-12-14: G8 on Vercel (RIDEX 9, https://ridex-vladizaur.vercel.app/, build d7c4d71 with the CSS fix): 60/60 on 3 of 3 runs, max frame 50 / 33.3 / 49.9 ms (all on / at 1440, right at the line), CLS <= 0.011; G9 without a key 101/101 go to sign-in. Key revoked: main chat read 0 bypass keys on ridex, both URLs 302. Score: 9/9 golden asks pass on stages 1-6; stage 7 (adventure) looks with RIDEX 8.
 2026-12-14: stage 7 looks done (RIDEX 8): 3 directions, Lighthouse mobile 6/6 pass (Perf 92-100, A11y 100), G8-style 24/24 runs pass (max frame 33.4 ms, CLS <= 0.009, reduced motion 0 animations). Shown to the user as clips + shots; user picked B + C's motion. Merged into main d0dd1e1. Build to RIDEX 10.
 2026-12-14: Vercel production address: user picked "Yes, ridex-moto (Recommended)" (public, noindex). Main chat added ridex-moto.vercel.app to project ridex: /, /off-road-camp/, /robots.txt answer 200, X-Robots-Tag noindex + meta noindex, canonical www.ridex.ro; protected aliases still 302. Added row closed.
+2026-12-14: stage 7 build (RIDEX 10, 1f4fb01): main chat re-ran on a fresh copy: npm ci 0, VERCEL=1 build 0, build 0; G2 442/442, G3 27/27, G4 9/9, G5 home 99/100/100/100, camp 98, transylvania 99, article 100; G6 0 errors; G7 12/12; G8 60/60. Merged f926895, pushed. Known: on a phone the fixed rev bar covers a little body text bottom-left (as in prototype C).
