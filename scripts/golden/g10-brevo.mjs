@@ -5,7 +5,8 @@
 //     fake key and BREVO_API_BASE pointing at the mock (or with no key, for the old paths).
 // It fills the real forms from the built pages the way a browser posts them and prints what
 // Brevo would have received. It also posts what an attacker would: a 1 MB body of repeated
-// keys, extra keys, a fake or oversized signature, a flood past the rate limit. It makes Brevo
+// keys, extra keys, keys named like built-ins (__proto__, constructor, prototype), a fake or
+// oversized signature, a flood past the rate limit. It makes Brevo
 // slow (one 8 s wait) and unreachable, to see the "maybe it went" page.
 // Any test-inbox/ entry it causes is removed again.
 // Run after a local `npm run build` (not VERCEL=1):  node scripts/golden/g10-brevo.mjs
@@ -294,6 +295,25 @@ try {
   check('extra keys (evil, field 999, a nested one) -> sent, but none of them is in the e-mail', r.to === '/inscriere-trimisa/'
     && extra && !/INJECTED|evil|999/.test(extra.textContent + extra.htmlContent + extra.subject), `${r.status} ${r.to}`);
 
+  // 8d. Keys named like JavaScript built-ins, sent first and repeated, change nothing.
+  const BUILTINS = [['__proto__', 'PROTO-X'], ['constructor', 'CTOR-X'], ['prototype', 'PROTOTYPE-X'], ['constructor', 'CTOR-Y'],
+    ['toString', 'TOSTRING-X'], ['hasOwnProperty', 'HASOWN-X']];
+  const builtinLeak = (b) => /PROTO|CTOR|TOSTRING|HASOWN/.test(JSON.stringify(b));
+  n = calls.length;
+  r = await post(A, [...BUILTINS, ...signup, ...BUILTINS]);
+  const bi = calls[n]?.body;
+  const biMissing = bi ? signup.filter(([k, v]) => v && !k.startsWith('_') && k !== 'wpforms[fields][25]' && k !== 'wpforms[fields][70]')
+    .filter(([, v]) => !bi.textContent.includes(v)) : ['no e-mail'];
+  check('__proto__ / constructor / prototype / toString keys -> sent once, every real field intact, none of them in the e-mail',
+    r.to === '/inscriere-trimisa/' && calls.length === n + 1 && biMissing.length === 0 && !builtinLeak(bi)
+    && bi.attachment?.[0]?.content === PNG && /^Înscriere nouă · .+ · Ion Popescu$/.test(bi.subject), `${r.status} ${r.to}`);
+  n = calls.length;
+  r = await post(A, [...BUILTINS, ...fill('newsletter', ion), ...BUILTINS]);
+  const biContact = calls[n]?.body;
+  check('same keys on the newsletter -> one contact, only email/names/list, none of them in it', r.to === '/abonare-trimisa/'
+    && calls.length === n + 1 && biContact?.email === ion.email && !builtinLeak(biContact)
+    && Object.keys(biContact.attributes ?? {}).every((k) => k === 'FIRSTNAME' || k === 'LASTNAME'), `${r.status} ${r.to}`);
+
   // 8c. Signature: only a real PNG data URL up to 300 KB is attached; anything else is noted.
   const pngBytes = Buffer.from(PNG, 'base64');
   const bigPng = Buffer.concat([pngBytes.subarray(0, 33), Buffer.alloc(310_000, 7)]).toString('base64'); // a PNG header, then 310 KB
@@ -353,6 +373,16 @@ try {
   const saved = fresh.length === 1 ? JSON.parse(readFileSync(join(INBOX, fresh[0]), 'utf8')) : null;
   check('no key, local -> /inscriere-trimisa/, saved to test-inbox/, nothing sent', r.to === '/inscriere-trimisa/' && calls.length === n
     && saved?.form === SIGNUP_FORM && saved.fields['wpforms[fields][5]'] === ion.email && !('website' in saved.fields), fresh.join(', '));
+  // 11b. The same built-in names in the saved copy: plain text only, never mixed with a built-in
+  // (with a plain {} the old code saved constructor as [null, "CTOR-X", "CTOR-Y"]).
+  const before3 = new Set(readdirSync(INBOX));
+  r = await post(C, [...BUILTINS, ...signup]);
+  const fresh3 = readdirSync(INBOX).filter((f) => !before3.has(f));
+  const sf = fresh3.length === 1 ? JSON.parse(readFileSync(join(INBOX, fresh3[0]), 'utf8')).fields : null;
+  check('no key, local + built-in names -> saved as plain text (constructor = 2 strings), __proto__ dropped, real fields intact',
+    r.to === '/inscriere-trimisa/' && sf && JSON.stringify(sf.constructor) === '["CTOR-X","CTOR-Y"]'
+    && sf.toString === 'TOSTRING-X' && sf.prototype === 'PROTOTYPE-X' && !Object.keys(sf).includes('__proto__')
+    && sf['wpforms[fields][5]'] === ion.email, sf ? JSON.stringify({ constructor: sf.constructor, toString: sf.toString }) : fresh3.join(', '));
   stop(C);
 
   // 12. No key on Vercel: discarded and logged, nothing saved, nothing sent.

@@ -65,7 +65,8 @@ export const POST: APIRoute = async (ctx) => {
   if ((params.get(TRAP) ?? '') !== '') { log(form, 'trap-filled, dropped'); return redirect(spec.next, 303); }
   if (tooMany(ipOf(ctx))) { log(form, 'rate-limited'); return redirect(FAILED, 303); }
 
-  const fields: Fields = {};
+  // No prototype: a visitor's key such as constructor or toString is only ever a plain field.
+  const fields: Fields = Object.create(null);
   for (const [k, v] of params) {
     if (k.startsWith('_') || k === TRAP) continue;
     const had = fields[k];
@@ -159,7 +160,7 @@ async function brevo(base: string, route: string, key: string, body: unknown): P
 
 // Field labels and order from the form data, so the e-mail reads like the form.
 type Label = { key: string; label: string; signature?: boolean };
-const LABELS: Record<string, Label[]> = {};
+const LABELS: Record<string, Label[]> = Object.create(null);
 for (const f of (formsData as any).wpforms) {
   const out: Label[] = [];
   for (const x of f.fields) {
@@ -181,7 +182,7 @@ for (const f of (formsData as any).wpforms) {
   }
   LABELS[f.id] = out;
 }
-const COURSE: Record<string, string> = {};
+const COURSE: Record<string, string> = Object.create(null);
 for (const c of coursesData as any[]) if (c.formId) COURSE[c.formId] = c.title;
 
 function letter(form: string, fields: Fields, page: string, what: string, who: string) {
