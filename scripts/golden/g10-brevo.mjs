@@ -4,7 +4,10 @@
 //   - the built site (dist/server/entry.mjs) several times, each on its own free port, with a
 //     fake key and BREVO_API_BASE pointing at the mock (or with no key, for the old paths).
 // It fills the real forms from the built pages the way a browser posts them and prints what
-// Brevo would have received. Any test-inbox/ entry it causes is removed again.
+// Brevo would have received. It also posts what an attacker would: a 1 MB body of repeated
+// keys, extra keys, a fake or oversized signature, a flood past the rate limit. It makes Brevo
+// slow (one 8 s wait) and unreachable, to see the "maybe it went" page.
+// Any test-inbox/ entry it causes is removed again.
 // Run after a local `npm run build` (not VERCEL=1):  node scripts/golden/g10-brevo.mjs
 import { createServer } from 'node:http';
 import { createServer as netServer } from 'node:net';
@@ -28,6 +31,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
 // ---------- the mock Brevo ----------
 const calls = [];
 const fail = {}; // path -> status the mock answers with instead of success
+const delay = {}; // path -> ms the mock waits before it answers (it has the request already)
 const mock = createServer((req, res) => {
   let data = '';
   req.setEncoding('utf8');
@@ -40,9 +44,13 @@ const mock = createServer((req, res) => {
       contentType: req.headers['content-type'], body,
     });
     const status = fail[req.url] ?? (req.url === '/v3/smtp/email' || req.url === '/v3/contacts' ? 201 : 404);
-    res.writeHead(status, { 'content-type': 'application/json' });
-    res.end(status === 201 ? JSON.stringify(req.url.endsWith('email') ? { messageId: '<mock@local>' } : { id: 1 })
-      : JSON.stringify({ code: 'mock_error', message: 'the mock said no' }));
+    const answer = () => {
+      if (res.destroyed || req.socket.destroyed) return; // the site gave up waiting
+      res.writeHead(status, { 'content-type': 'application/json' });
+      res.end(status === 201 ? JSON.stringify(req.url.endsWith('email') ? { messageId: '<mock@local>' } : { id: 1 })
+        : JSON.stringify({ code: 'mock_error', message: 'the mock said no' }));
+    };
+    if (delay[req.url]) setTimeout(answer, delay[req.url]); else answer();
   });
 });
 
@@ -82,6 +90,17 @@ async function post(site, pairs) {
   });
   await res.arrayBuffer();
   return { status: res.status, to: res.headers.get('location') ?? '' };
+}
+/** A body sent exactly as given, timed. */
+async function postRaw(site, body) {
+  const t = performance.now();
+  const res = await fetch(site.base + '/api/inbox/', {
+    method: 'POST', redirect: 'manual', body,
+    headers: { 'content-type': 'application/x-www-form-urlencoded', origin: site.base },
+    signal: AbortSignal.timeout(60_000),
+  });
+  await res.arrayBuffer();
+  return { status: res.status, to: res.headers.get('location') ?? '', ms: Math.round(performance.now() - t) };
 }
 
 // ---------- the forms, read from the built pages ----------
@@ -184,6 +203,9 @@ try {
     check(`email: all ${typed.length} filled fields are in it`, missing.length === 0, missing.map(([k]) => k).join(', '));
     check('email: signature attached as semnatura.png', b.attachment?.[0]?.name === 'semnatura.png' && b.attachment[0].content === PNG);
     check('email: HTML escaped, line breaks kept', b.htmlContent.includes('&lt;b&gt;fără&lt;/b&gt;') && b.htmlContent.includes('<br>'));
+    const priced = b.textContent.split('\n').filter((l) => l.includes(' (calculat în browser, de verificat):'));
+    check('email: the 3 browser-made price fields (70, 105, 126) say "calculat în browser, de verificat"', priced.length === 3
+      && priced.some((l) => l.startsWith('PREȚ FINAL CU TVA (calculat în browser, de verificat): ')), priced.map((l) => l.split(' (')[0]).join(' | '));
     check('mock saw the key header and JSON', mail.apiKey === 'the fake test key' && /json/.test(mail.contentType));
   }
   shown.signup = mail;
@@ -234,13 +256,61 @@ try {
   const errHtml = await errPage.text();
   check('error page: 200, says nothing was saved, points to office@ridex.ro, noindex', errPage.status === 200
     && errHtml.includes('nu s-a înregistrat nimic') && errHtml.includes('mailto:office@ridex.ro')
-    && /<meta name="robots" content="noindex/.test(errHtml));
+    && /<meta name="robots" content="noindex/.test(errHtml) && !errHtml.includes('S-ar putea'));
 
-  // 8. Size cap and unknown form.
+  // 7b. Brevo gives no answer in time (it has the request, so it may have sent the e-mail):
+  // the visitor is told it may have arrived and to write before re-sending, never "nothing saved".
+  delay['/v3/smtp/email'] = 9_000;
+  n = calls.length;
+  r = await post(A, signup);
+  delete delay['/v3/smtp/email'];
+  check('Brevo times out (8 s) after getting the e-mail -> /trimitere-esuata/?motiv=neconfirmat',
+    r.to === '/trimitere-esuata/?motiv=neconfirmat' && calls.length === n + 1, `${r.status} ${r.to}`);
+  const unsurePage = await fetch(A.base + '/trimitere-esuata/?motiv=neconfirmat');
+  const unsureHtml = await unsurePage.text();
+  check('unsure page: 200, "s-ar putea să fi ajuns", write before re-sending, never "nu s-a înregistrat nimic", noindex',
+    unsurePage.status === 200 && unsureHtml.includes('Trimiterea nu a fost confirmată') && unsureHtml.includes('S-ar putea să fi ajuns')
+    && unsureHtml.includes('Înainte să-l retrimiți') && unsureHtml.includes('mailto:office@ridex.ro')
+    && !unsureHtml.includes('nu s-a înregistrat nimic') && /<meta name="robots" content="noindex/.test(unsureHtml));
+
+  // 8. Size cap, field-count cap and unknown form.
   r = await post(A, [['_form', 'newsletter'], ['EMAIL', 'x'.repeat(1_100_000)]]);
   check('body over 1 MB -> 413', r.status === 413, String(r.status));
+  n = calls.length;
+  const flood = '_form=newsletter&' + 'a&'.repeat(491_000); // 982 017 bytes: under the size cap, 491 001 fields
+  const fr = await postRaw(A, flood);
+  check(`1 MB body of repeated key a&a&a… -> 413 fast, nothing sent`, fr.status === 413 && fr.ms < 2_000 && calls.length === n,
+    `${fr.status} in ${fr.ms} ms, ${flood.length} bytes`);
+  const many = await postRaw(A, new URLSearchParams([...nl, ...Array.from({ length: 450 }, () => ['a', '1'])]).toString());
+  check('450 repeats of one key (under the 500-field cap) still go through, fast', many.to === '/abonare-trimisa/' && many.ms < 2_000,
+    `${many.status} ${many.to} in ${many.ms} ms`);
   r = await post(A, [['_form', 'no-such-form']]);
   check('unknown form -> 400', r.status === 400, String(r.status));
+
+  // 8b. Keys the form does not have stay out of the e-mail.
+  n = calls.length;
+  r = await post(A, [...signup, ['evil', 'INJECTED-XYZ'], ['wpforms[fields][999]', 'INJECTED-999'], ['wpforms[fields][3][x]', 'INJECTED-NEST']]);
+  const extra = calls[n]?.body;
+  check('extra keys (evil, field 999, a nested one) -> sent, but none of them is in the e-mail', r.to === '/inscriere-trimisa/'
+    && extra && !/INJECTED|evil|999/.test(extra.textContent + extra.htmlContent + extra.subject), `${r.status} ${r.to}`);
+
+  // 8c. Signature: only a real PNG data URL up to 300 KB is attached; anything else is noted.
+  const pngBytes = Buffer.from(PNG, 'base64');
+  const bigPng = Buffer.concat([pngBytes.subarray(0, 33), Buffer.alloc(310_000, 7)]).toString('base64'); // a PNG header, then 310 KB
+  const fakes = {
+    'a GIF sent as image/png': 'data:image/png;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+    'a PNG sent as image/jpeg': `data:image/jpeg;base64,${PNG}`,
+    'a PNG over 300 KB': `data:image/png;base64,${bigPng}`,
+    'not base64 at all': 'data:image/png;base64,<<not-base64>>',
+    'a PNG with junk after the padding': `data:image/png;base64,${PNG}AAAA`,
+  };
+  for (const [what, value] of Object.entries(fakes)) {
+    n = calls.length;
+    r = await post(A, withPair(signup, 'wpforms[fields][25]', value));
+    const b = calls[n]?.body;
+    check(`signature: ${what} -> sent without attachment, e-mail says "semnătură invalidă"`, r.to === '/inscriere-trimisa/'
+      && b && !b.attachment && b.textContent.includes('SEMNĂTURA: semnătură invalidă (neatașată)'), `${r.status} ${r.to}`);
+  }
 
   // 9. Logs: form id + status only, never field values or the key.
   await new Promise((res) => setTimeout(res, 200));
@@ -250,14 +320,29 @@ try {
   console.log(inboxLines.map((l) => `  log | ${l.trim()}`).join('\n'));
   stop(A);
 
-  // 10. Rate limit: 10 posts per IP per 10 minutes, the 11th fails and sends nothing.
+  // 10. Rate limit: 30 posts per IP per 10 minutes. Posts stopped by the size, field-count or
+  // trap checks are not counted, so they cannot use up a visitor's 30.
   const B = await startSite(keyed); sites.push(B);
   n = calls.length;
+  const junk = [];
+  for (let i = 0; i < 5; i++) junk.push((await post(B, withPair(nl, 'website', 'http://spam.example'))).status);
+  for (let i = 0; i < 5; i++) junk.push((await post(B, [['_form', 'newsletter'], ['EMAIL', 'x'.repeat(1_100_000)]])).status);
+  for (let i = 0; i < 5; i++) junk.push((await postRaw(B, '_form=newsletter&' + 'a&'.repeat(600))).status);
   const answers = [];
-  for (let i = 0; i < 11; i++) answers.push((await post(B, nl)).to);
-  check('rate limit: 10 go through, the 11th -> /trimitere-esuata/ and sends nothing',
-    answers.slice(0, 10).every((t) => t === '/abonare-trimisa/') && answers[10] === '/trimitere-esuata/' && calls.length === n + 10);
+  for (let i = 0; i < 31; i++) answers.push((await post(B, nl)).to);
+  check('rate limit: 15 trap/oversized posts not counted, then 30 go through, the 31st -> /trimitere-esuata/ and sends nothing',
+    junk.join(',') === '303,303,303,303,303,413,413,413,413,413,413,413,413,413,413'
+    && answers.slice(0, 30).every((t) => t === '/abonare-trimisa/') && answers[30] === '/trimitere-esuata/' && calls.length === n + 30,
+    `junk ${junk.join(',')}; ${answers.filter((t) => t === '/abonare-trimisa/').length} through`);
   stop(B);
+
+  // 10b. Brevo cannot be reached at all: same "maybe it went" page, since a dropped connection
+  // can come after Brevo has acted.
+  const closed = await freePort();
+  const E = await startSite({ ...keyed, BREVO_API_BASE: `http://127.0.0.1:${closed}/v3` }); sites.push(E);
+  r = await post(E, nl);
+  check('Brevo unreachable -> /trimitere-esuata/?motiv=neconfirmat', r.to === '/trimitere-esuata/?motiv=neconfirmat', `${r.status} ${r.to}`);
+  stop(E);
 
   // 11. No key, local build: exactly as before (test-inbox/), nothing sent to Brevo.
   const C = await startSite({ BREVO_API_BASE: MOCK, BREVO_LIST_ID: LIST_ID, FORM_NOTIFY_TO: NOTIFY_TO, FORM_SENDER_EMAIL: SENDER }); sites.push(C);
