@@ -86,8 +86,8 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | RIDEX 10 · adventure build (done) | local_02cc8835-734e-41a0-bee4-761396f2e53e | stage 7 build (B + C motion) into src/ | claude/ridex-10-spare-732fbd | merged f926895 |
 | RIDEX 11 · spare | local_6bd4f60e-cf33-40a7-a888-2bf89e1ebcd1 | spare | claude/ridex-11-spare-51df3d | waiting |
 | RIDEX 12 · spare | local_1e9e6fb6-d7ba-4c7f-a493-357490bed13d | spare | claude/ridex-12-spare-4ef66e | waiting |
-| RIDEX 13 · logo intro + motion | local_90772612-5582-438b-97a1-538479c8295d | stage 7 polish | claude/ridex-13-spare-16f25b | building |
-| RIDEX 14 · spare | local_31251ed2-0ee3-461f-a9a5-f6bcfe1544a1 | spare | claude/ridex-14-spare-8f4317 | waiting |
+| RIDEX 13 · logo intro + motion (done) | local_90772612-5582-438b-97a1-538479c8295d | stage 7 polish | claude/ridex-13-spare-16f25b | built 74c82ca+d03ecfb; fix round to RIDEX 14 |
+| RIDEX 14 · intro G8 fix | local_31251ed2-0ee3-461f-a9a5-f6bcfe1544a1 | G8 fix on the polish | claude/ridex-14-spare-8f4317 | waiting |
 | RIDEX 15 · spare | local_9ee7505c-1bf8-41c1-aa42-4deac446601f | spare | claude/ridex-15-spare-8ea02a | waiting |
 | RIDEX 16 · spare | local_a817185c-70a2-4fb9-8c35-8d2233080e77 | spare | claude/ridex-16-spare-554e25 | waiting |
 | RIDEX 17 · spare | local_00918370-fe9b-44b5-afd0-ac6ae1647a4f | spare | claude/ridex-17-spare-3557d3 | waiting |
@@ -147,3 +147,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 2026-12-14: stage 7 build (RIDEX 10, 1f4fb01): main chat re-ran on a fresh copy: npm ci 0, VERCEL=1 build 0, build 0; G2 442/442, G3 27/27, G4 9/9, G5 home 99/100/100/100, camp 98, transylvania 99, article 100; G6 0 errors; G7 12/12; G8 60/60. Merged f926895, pushed. Known: on a phone the fixed rev bar covers a little body text bottom-left (as in prototype C).
 2026-12-15: rev bar fix (RIDEX 11, f5e641f, user: "Yes, fix it"): at <=900px the bar sits in the sticky header; 375/390 cover nothing on home + 4 course pages. Main chat re-ran: builds 0, G2 442/442, G3 27/27, G4 9/9, G5 99/98/99/100 (all 100 A11y/BP/SEO), G6 0, G7 12/12, G8 60/60. Merged. Known, not fixed: at 320 home is 28px wider than the screen (.row-h .row-nav), so the bar touches the menu button there; at 1440 the bar still sits over some text bottom-left (old look).
 2026-12-15: fixes (RIDEX 12, 015a4a8, user: "Yes, fix both"): .row-h wraps at 320 (no sideways scroll at 320-1920); rev bar in the sticky header at every width, covers nothing (40 runs, 8 widths x 5 pages). Main chat re-ran: builds 0, G2 442/442, G3 27/27, G4 9/9, G5 99/98/99/100, G6 0, G7 12/12, G8 60/60. Merged.
+2026-12-15: polish (RIDEX 13): clips shown, user: "Da, publică". Main chat re-run on a fresh copy: builds 0, G2 442/442, G3 27/27, G4 9/9, G5 98/98/99/100, G6 0, G7 12/12, G8 59/60 FAIL (/off-road-camp/ 1440, one 51 ms frame at load, 0 blocking). Not merged; fix round to RIDEX 14 (on top of claude/ridex-13-spare-16f25b).
