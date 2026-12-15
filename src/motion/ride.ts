@@ -1,7 +1,9 @@
 // Motion for stage 7, the adventure look: B's terrain switch, course finder, swipe rows and camp tank,
 // with C's speed: how fast the page scrolls drives the tunnel and the headline lean.
 // One scroll listener for the page. Frames write only style.transform / style.opacity;
-// every size is read in a measure step, at start and on resize, never inside a frame.
+// every size is read in a measure step, after the first paint, on load and on resize, never inside a frame.
+// Nothing reads layout while the module runs: this script runs before the first frame, and a read there
+// (or in the load event, or a rAF, which can also come before it) lays the whole page out once more before it can paint.
 // Every part works without motion. Under prefers-reduced-motion the head script never sets .motion,
 // so nothing is registered and nothing moves. Without JS the CSS shows every panel and the finder still works.
 
@@ -19,10 +21,10 @@ const fx = (n: number, d = 1) => n.toFixed(d);
 
 /* ---------- the ride: one rAF loop that runs while the page scrolls and a little after ---------- */
 const frames: Frame[] = [];
-const measures: Measure[] = [];
-let vh = innerHeight, last = scrollY, queued = false, idle = 0;
+const sizes: (() => void)[] = []; // every layout read: run after the first paint, then on load and resize
+let vh = 0, last = 0, queued = false, idle = 0;
 const on = (fn: Frame) => { if (motion) frames.push(fn); };
-const measure = (fn: Measure) => { if (motion) { measures.push(fn); fn(vh); } };
+const measure = (fn: Measure) => { if (motion) sizes.push(() => fn(vh)); };
 // offset of an element from the top of the page (a layout read, so only in measure steps)
 const top = (el: HTMLElement) => { let t = 0; for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) t += n.offsetTop; return t; };
 const kick = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
@@ -104,7 +106,7 @@ function depth() {
   for (const sc of $$('.scene')) {
     const topEl = $('.sc-top', sc), ph = $('.sc-ph', sc), ln = $('.sc-lines', sc);
     if (!topEl || !ph || !ln) continue;
-    let h = 1, sy = scrollY, tx = 0, ty = 0, cx = 0, cy = 0, run = false, painted = -1;
+    let h = 1, sy = 0, tx = 0, ty = 0, cx = 0, cy = 0, run = false, painted = -1;
     measure(() => { h = topEl.offsetHeight; });
     const paint = () => {
       if (sy > h && painted > h && !run) return;
@@ -210,10 +212,7 @@ function rows() {
       paint();
     };
     list.addEventListener('scroll', rk, { passive: true });
-    let rz = 0;
-    addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(size, 120); });
-    addEventListener('load', size);
-    size();
+    sizes.push(size);
     const by = (d: number) => list.scrollBy({ left: d * step, behavior: motion ? 'smooth' : 'auto' });
     prev?.addEventListener('click', () => by(-1));
     next?.addEventListener('click', () => by(1));
@@ -276,16 +275,20 @@ rows();
 tilt();
 course();
 
+// measure, then let the frames catch up
+const remeasure = () => {
+  vh = innerHeight;
+  for (const s of sizes) s();
+  if (motion) { idle = 0; kick(); }
+};
+// re-measure when the window or the page height changes (load, fonts, images, an opened FAQ answer)
+let rz = 0;
+const again = () => { clearTimeout(rz); rz = window.setTimeout(remeasure, 120); };
+addEventListener('resize', again);
+addEventListener('load', again);
 if (motion) {
   addEventListener('scroll', kick, { passive: true });
-  // re-measure when the window or the page height changes (fonts, images, an opened FAQ answer)
-  let rz = 0;
-  const again = () => {
-    clearTimeout(rz);
-    rz = window.setTimeout(() => { vh = innerHeight; for (const m of measures) m(vh); idle = 0; kick(); }, 120);
-  };
-  addEventListener('resize', again);
   if ('ResizeObserver' in window) new ResizeObserver(again).observe(document.body);
-  addEventListener('load', () => { for (const m of measures) m(vh); kick(); });
-  kick();
 }
+// the first measure waits for the first paint: a rAF runs just before it, the task it queues just after it
+requestAnimationFrame(() => setTimeout(() => { last = scrollY; remeasure(); }));

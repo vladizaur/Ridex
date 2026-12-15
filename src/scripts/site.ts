@@ -151,8 +151,11 @@ function signature(form: HTMLFormElement) {
     ctx.clearRect(0, 0, canvas.width, canvas.height); marks = 0; input.value = '';
   });
   input.addEventListener('invalid', () => { input.setCustomValidity('Te rugăm să semnezi în căsuța de mai sus.'); box.scrollIntoView({ block: 'center' }); });
-  size();
-  addEventListener('resize', size);
+  // the canvas is sized after the first paint, and a moment after a resize: a layout read here or inside
+  // a resize event would lay the page out in the middle of a frame
+  requestAnimationFrame(() => setTimeout(size));
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(size, 120); });
 }
 
 function sending(form: HTMLFormElement) {
