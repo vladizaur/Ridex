@@ -1,5 +1,5 @@
 // Site script: the menu, the sign-up forms and the video cards.
-// The scroll engine, the reveals, the terrain switch, the swipe rows and the rev bar live in src/motion/ride.ts.
+// The scroll engine, the reveals, the terrain switch, and the swipe rows live in src/motion/ride.ts.
 import '../motion/ride';
 
 const root = document.documentElement;
@@ -151,8 +151,11 @@ function signature(form: HTMLFormElement) {
     ctx.clearRect(0, 0, canvas.width, canvas.height); marks = 0; input.value = '';
   });
   input.addEventListener('invalid', () => { input.setCustomValidity('Te rugăm să semnezi în căsuța de mai sus.'); box.scrollIntoView({ block: 'center' }); });
-  size();
-  addEventListener('resize', size);
+  // the canvas is sized after the first paint, and a moment after a resize: a layout read here or inside
+  // a resize event would lay the page out in the middle of a frame
+  requestAnimationFrame(() => setTimeout(size));
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(size, 120); });
 }
 
 function sending(form: HTMLFormElement) {

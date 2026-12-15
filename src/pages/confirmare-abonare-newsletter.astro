@@ -12,7 +12,7 @@ const blocks = parse(doc.body).filter((b) => b.t !== 'img');
   <div class="section">
     <div class="wrap">
       <div class="done-box prose" set:html={render(blocks)} />
-      <p class="more-link"><a class="btn btn-primary" href="/"><span>Înapoi acasă</span></a></p>
+      <p class="more-link" data-reveal><a class="btn btn-primary" href="/"><span>Înapoi acasă</span></a></p>
     </div>
   </div>
 </Base>

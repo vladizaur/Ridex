@@ -36,7 +36,8 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script is:inline>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: no-preference)').matches)d.classList.add('motion')})(document.documentElement)</script>
+  {/* .js, .motion when reduced motion is off, and .intro on the first page of a browser session (the logo opening) */}
+  <script is:inline>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;d.classList.add('motion');try{if(!sessionStorage.getItem('ridex-intro')){sessionStorage.setItem('ridex-intro','1');d.classList.add('intro')}}catch(e){}})(document.documentElement)</script>
   <Seo title={title} seoTitle={seoTitle} description={description} />
   <link rel="icon" href={(site as any).icons[0]} type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,11 +52,10 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
   <a class="skip" href="#main">Sari la conținut</a>
 
   <header class="top">
+    <div class="veil" aria-hidden="true"></div>
     <a class="brand" href="/" aria-label="RideX, acasă">
       <img src={(site as any).logo.src} width="650" height="254" alt="RideX">
     </a>
-    {/* the rev bar: scroll speed drives it (src/motion/ride.ts); decoration only, shown only with motion on */}
-    <div class="dash" aria-hidden="true"><span class="tach"><b class="tach-g">N</b><span class="tach-bar"><i class="tach-f"></i></span><span class="tach-k">turație</span></span></div>
     <nav class="nav" id="site-nav" aria-label="Principal">
       <ul>
         {nav.map((n: any, i: number) => n.children ? (
@@ -79,6 +79,23 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
       <span></span><span></span><span></span>
     </button>
   </header>
+  {/* the opening (only with .intro): the logo starts in the middle of the screen, then rises into its place in
+      the header while the fog veil folds up into the header and the page comes in under it. The page is drawn
+      under the veil from the start. A tap, scroll or key press plays the rest fast. Styles in adventure.css. */}
+  <script is:inline>(function(d){
+    if(!d.classList.contains('intro'))return;
+    var veil=document.querySelector('.top .veil'),img=document.querySelector('.top .brand img');
+    if(!veil||!img){d.classList.remove('intro');return}
+    var on=['pointerdown','touchstart','wheel','keydown','scroll'];
+    function off(){on.forEach(function(e){removeEventListener(e,skip,true)})}
+    function skip(){off();
+      var a=img.getAnimations()[0];
+      if(a&&a.currentTime<1000)d.style.setProperty('--io',Math.round(a.currentTime)+'ms');
+      document.getAnimations().forEach(function(x){if(/^intro-/.test(x.animationName))x.updatePlaybackRate(6)});
+    }
+    on.forEach(function(e){addEventListener(e,skip,{capture:true,passive:true})});
+    veil.addEventListener('animationend',function(){veil.remove();off()});
+  })(document.documentElement)</script>
 
   <main id="main">
     <slot />
@@ -152,7 +169,7 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
     </div>
   </footer>
 
-  {/* the tunnel: scroll speed drives it, like the rev bar in the header (src/motion/ride.ts); decoration only */}
+  {/* the tunnel: scroll speed drives it (src/motion/ride.ts); decoration only */}
   <div class="tunnel" aria-hidden="true"></div>
   <script>import '../scripts/site.ts';</script>
 </body>

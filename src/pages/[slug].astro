@@ -28,7 +28,7 @@ const body = render(stripTail(parse(p.body)), { shift: 0 });
         {tags.length > 0 && (
           <ul class="chips" aria-label="Etichete">{tags.map((t) => <li><span>#{t.name}</span></li>)}</ul>
         )}
-        <p class="more-link"><a class="btn btn-ghost" href="/news/"><span>Toate articolele</span></a></p>
+        <p class="more-link" data-reveal><a class="btn btn-ghost" href="/news/"><span>Toate articolele</span></a></p>
       </div>
     </div>
   </article>

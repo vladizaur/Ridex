@@ -48,7 +48,7 @@ const paras = (t: string) => t.split(/\s(?=\d+\.\s[A-ZĂÂÎȘȚ]{3,})|\s(?=\d+\
 const regionName = (t: string) => (/OBIECTUL|CONTRACT/.test(t.slice(0, 200)) ? 'Contractul de participare' : 'Nota de informare privind datele personale');
 const submit = f.submit ?? { text: 'TRIMITE', altText: 'se trimite...' };
 ---
-<div class="form-sheet">
+<div class="form-sheet" data-reveal>
   {heading && <h2 set:html={heading} />}
   {sub && <p class="form-sub" set:html={sub} />}
   <form class="wpf" method="post" action="/api/inbox/" data-form={id} data-price-from={num === '557' ? '133' : undefined} id={`form-${num}`}>

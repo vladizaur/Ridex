@@ -1,7 +1,9 @@
 // Motion for stage 7, the adventure look: B's terrain switch, course finder, swipe rows and camp tank,
-// with C's speed: how fast the page scrolls drives the rev bar, the tunnel and the headline lean.
-// One scroll listener for the page. Frames write only style.transform / style.opacity (and the gear digit
-// when it changes); every size is read in a measure step, at start and on resize, never inside a frame.
+// with C's speed: how fast the page scrolls drives the tunnel and the headline lean.
+// One scroll listener for the page. Frames write only style.transform / style.opacity;
+// every size is read in a measure step, after the first paint, on load and on resize, never inside a frame.
+// Nothing reads layout while the module runs: this script runs before the first frame, and a read there
+// (or in the load event, or a rAF, which can also come before it) lays the whole page out once more before it can paint.
 // Every part works without motion. Under prefers-reduced-motion the head script never sets .motion,
 // so nothing is registered and nothing moves. Without JS the CSS shows every panel and the finder still works.
 
@@ -19,10 +21,10 @@ const fx = (n: number, d = 1) => n.toFixed(d);
 
 /* ---------- the ride: one rAF loop that runs while the page scrolls and a little after ---------- */
 const frames: Frame[] = [];
-const measures: Measure[] = [];
-let vh = innerHeight, last = scrollY, queued = false, idle = 0;
+const sizes: (() => void)[] = []; // every layout read: run after the first paint, then on load and resize
+let vh = 0, last = 0, queued = false, idle = 0;
 const on = (fn: Frame) => { if (motion) frames.push(fn); };
-const measure = (fn: Measure) => { if (motion) { measures.push(fn); fn(vh); } };
+const measure = (fn: Measure) => { if (motion) sizes.push(() => fn(vh)); };
 // offset of an element from the top of the page (a layout read, so only in measure steps)
 const top = (el: HTMLElement) => { let t = 0; for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) t += n.offsetTop; return t; };
 const kick = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
@@ -38,15 +40,24 @@ function frame() {
 
 /* ---------- reveals: each [data-reveal] root comes in once, when it scrolls into view ----------
    A root is a [data-reveal] with no [data-reveal] above it; the CSS staggers what is inside it.
-   data-reveal="load" is above the fold and runs from the first paint, in CSS only. */
+   Roots that arrive together (a row of cards, the form beside the contact details) follow each
+   other by 70 ms through --d. While the logo intro's veil is up, nothing is watched yet: what sits above
+   the fold comes in once the veil has lifted, not behind it. data-reveal="load" runs from the first paint, in CSS only. */
 function reveals() {
   const roots = $$('[data-reveal]').filter((el) => el.dataset.reveal !== 'load' && !el.parentElement?.closest('[data-reveal]'));
   const show = (el: Element) => el.classList.add('in');
   if (!motion || !('IntersectionObserver' in window)) { roots.forEach(show); return; }
   const io = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    let n = 0;
+    for (const e of es) if (e.isIntersecting) {
+      (e.target as HTMLElement).style.setProperty('--d', `${Math.min(n++, 4) * 70}ms`);
+      show(e.target); io.unobserve(e.target);
+    }
   }, { rootMargin: '0px 0px -12% 0px' });
-  roots.forEach((el) => io.observe(el));
+  const watch = () => roots.forEach((el) => io.observe(el));
+  const veil = root.classList.contains('intro') ? $('.top .veil') : null;
+  if (veil) veil.addEventListener('animationend', watch, { once: true });
+  else watch();
 }
 
 /* ---------- photos: the hero's first scene is in the HTML; the other scenes load on the first touch,
@@ -95,7 +106,7 @@ function depth() {
   for (const sc of $$('.scene')) {
     const topEl = $('.sc-top', sc), ph = $('.sc-ph', sc), ln = $('.sc-lines', sc);
     if (!topEl || !ph || !ln) continue;
-    let h = 1, sy = scrollY, tx = 0, ty = 0, cx = 0, cy = 0, run = false, painted = -1;
+    let h = 1, sy = 0, tx = 0, ty = 0, cx = 0, cy = 0, run = false, painted = -1;
     measure(() => { h = topEl.offsetHeight; });
     const paint = () => {
       if (sy > h && painted > h && !run) return;
@@ -118,20 +129,17 @@ function depth() {
   }
 }
 
-/* ---------- speed (C): eased |v| and signed v drive the rev bar, the gear, the tunnel and the headline lean ---------- */
+/* ---------- speed (C): eased |v| and signed v drive the tunnel and the headline lean ---------- */
 function speed() {
   if (!motion) return;
   const FULL = 50; // px per frame that counts as full throttle
-  let s = 0, sv = 0, k = 0, gear = 'N';
-  const tf = $('.tach-f'), tg = $('.tach-g'), tun = $('.tunnel');
+  let s = 0, sv = 0, k = 0;
+  const tun = $('.tunnel');
   on((_y, v) => {
     s += (Math.abs(v) - s) * 0.15; sv += (v - sv) * 0.15;
     if (s < 0.3) s = 0;
     if (Math.abs(sv) < 0.3) sv = 0;
     k = Math.min(1, s / FULL);
-    if (tf) tf.style.transform = `scaleX(${fx(0.04 + k * 0.96, 3)})`;
-    const g = s < 0.5 ? 'N' : String(1 + Math.floor(k * 5.99));
-    if (g !== gear && tg) { gear = g; tg.textContent = g; }
     if (tun) tun.style.opacity = fx(k * 0.85, 3);
   });
   // the headline lines lean against the scroll; the inner span is the only writer (the line itself rises in CSS)
@@ -204,10 +212,7 @@ function rows() {
       paint();
     };
     list.addEventListener('scroll', rk, { passive: true });
-    let rz = 0;
-    addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(size, 120); });
-    addEventListener('load', size);
-    size();
+    sizes.push(size);
     const by = (d: number) => list.scrollBy({ left: d * step, behavior: motion ? 'smooth' : 'auto' });
     prev?.addEventListener('click', () => by(-1));
     next?.addEventListener('click', () => by(1));
@@ -270,16 +275,20 @@ rows();
 tilt();
 course();
 
+// measure, then let the frames catch up
+const remeasure = () => {
+  vh = innerHeight;
+  for (const s of sizes) s();
+  if (motion) { idle = 0; kick(); }
+};
+// re-measure when the window or the page height changes (load, fonts, images, an opened FAQ answer)
+let rz = 0;
+const again = () => { clearTimeout(rz); rz = window.setTimeout(remeasure, 120); };
+addEventListener('resize', again);
+addEventListener('load', again);
 if (motion) {
   addEventListener('scroll', kick, { passive: true });
-  // re-measure when the window or the page height changes (fonts, images, an opened FAQ answer)
-  let rz = 0;
-  const again = () => {
-    clearTimeout(rz);
-    rz = window.setTimeout(() => { vh = innerHeight; for (const m of measures) m(vh); idle = 0; kick(); }, 120);
-  };
-  addEventListener('resize', again);
   if ('ResizeObserver' in window) new ResizeObserver(again).observe(document.body);
-  addEventListener('load', () => { for (const m of measures) m(vh); kick(); });
-  kick();
 }
+// the first measure waits for the first paint: a rAF runs just before it, the task it queues just after it
+requestAnimationFrame(() => setTimeout(() => { last = scrollY; remeasure(); }));

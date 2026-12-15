@@ -12,11 +12,11 @@ const localTest = !process.env.VERCEL && process.env.RIDEX_LIVE !== '1';
   <PageHead title={title} kicker="RideX" />
   <div class="section">
     <div class="wrap">
-      <div class="done-box" role="status">
+      <div class="done-box" role="status" data-reveal>
         <p>{text}</p>
         {localTest && <p class="test-note">Test local: ce ai trimis s-a salvat doar pe acest calculator, în <code>test-inbox/</code>. Nimic nu a plecat spre e-mail, WordPress sau Brevo.</p>}
       </div>
-      <p class="more-link"><a class="btn btn-primary" href={back.href}><span>{back.text}</span></a></p>
+      <p class="more-link" data-reveal><a class="btn btn-primary" href={back.href}><span>{back.text}</span></a></p>
     </div>
   </div>
 </Base>
