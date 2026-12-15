@@ -86,10 +86,6 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
     if(!d.classList.contains('intro'))return;
     var veil=document.querySelector('.top .veil'),img=document.querySelector('.top .brand img');
     if(!veil||!img){d.classList.remove('intro');return}
-    var r=img.getBoundingClientRect(),w=innerWidth,h=innerHeight,s=Math.min(320,w*.64)/r.width;
-    d.style.setProperty('--ix',(w/2-r.left-r.width/2).toFixed(1)+'px');
-    d.style.setProperty('--iy',(h/2-r.top-r.height/2).toFixed(1)+'px');
-    d.style.setProperty('--is',s.toFixed(3));
     var on=['pointerdown','touchstart','wheel','keydown','scroll'];
     function off(){on.forEach(function(e){removeEventListener(e,skip,true)})}
     function skip(){off();

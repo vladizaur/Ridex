@@ -364,8 +364,9 @@ picture.sc img { width: 100%; height: 100%; object-fit: cover; }
 .motion .post-fig { animation: lift .9s var(--ease-out) calc(.3s + var(--io, 0s)) backwards; }
 
 /* the logo intro, first page of a session only (.intro is set in the head, see Base.astro): the mark fades in
-   at the middle of the screen (--ix, --iy, --is are measured before the first paint), holds, then rises into
-   its place in the header while the fog veil folds up into the header; the nav comes in last. ~1.6 s. */
+   at the middle of the screen, holds, then rises into its place in the header while the fog veil folds up into
+   the header; the nav comes in last. ~1.6 s. The start is worked out from the header sizes in look-a.css
+   (--pad, the logo clamp, --nav-h), so nothing is measured while the page loads. */
 @keyframes lift { from { transform: translateY(18px); } }
 @keyframes intro-logo {
   0% { opacity: 0; transform: translate(var(--ix), calc(var(--iy) + 14px)) scale(var(--is)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
@@ -377,10 +378,14 @@ picture.sc img { width: 100%; height: 100%; object-fit: cover; }
 .veil { display: none; }
 .intro .veil {
   display: block; position: fixed; inset: 0; z-index: -1; background: var(--fog);
-  border-bottom: 1px solid rgba(138, 154, 107, .35); will-change: transform;
+  border-bottom: 1px solid rgba(138, 154, 107, .35);
   animation: intro-veil .8s var(--ease) .72s both;
 }
-.intro .top .brand img { animation: intro-logo 1.5s linear backwards; }
+.intro .top .brand img {
+  --ix: calc(50vw - var(--pad) - clamp(118px, 11.5vw, 160px) / 2); --iy: calc(50svh - var(--nav-h) / 2); --is: 2;
+  animation: intro-logo 1.5s linear backwards;
+}
+@media (max-width: 359px) { .intro .top .brand img { --is: 1.75; } }
 .intro .top .burger { animation: intro-in .5s var(--ease-out) 1.1s backwards; }
 @media (min-width: 901px) { .intro .top .nav { animation: intro-in .5s var(--ease-out) 1.1s backwards; } }
 
