@@ -4,6 +4,7 @@
 // A page missing from the registry still gets its title and description from Base, but is
 // marked noindex and logged, so g5 catches it.
 import { entryFor, graphFor, urlOf, abs, ogImageOf, bucharest, ROBOTS_INDEX, ROBOTS_NOINDEX, SITE_NAME } from './registry';
+import { onVercel, siteLive } from '../../lib/env';
 
 interface Props { title: string; seoTitle?: string; description?: string }
 const p = Astro.props;
@@ -13,10 +14,10 @@ if (!e) console.warn(`[seo] ${Astro.url.pathname} is missing from src/components
 const title = e?.title ?? p.seoTitle ?? p.title;
 const description = e?.description ?? p.description ?? '';
 const canonical = e && e.kind !== '404' ? urlOf(e.path) : undefined;
-// Stage 6: a build on Vercel is a protected preview, never the real domain, so every page
-// says noindex there (vercel.json adds the X-Robots-Tag header too). RIDEX_LIVE=1 is for the
-// later build that serves www.ridex.ro itself.
-const preview = !!process.env.VERCEL && process.env.RIDEX_LIVE !== '1';
+// A build on Vercel is a preview until SITE_LIVE=1 is set for the build that serves www.ridex.ro,
+// so every page says noindex there. vercel.json adds an X-Robots-Tag noindex header on every
+// host except ridex.ro / www.ridex.ro, so ridex-moto.vercel.app stays out of search even then.
+const preview = onVercel && !siteLive;
 const robots = preview ? 'noindex, nofollow' : e?.index ? ROBOTS_INDEX : ROBOTS_NOINDEX;
 const image = e ? abs(ogImageOf(e)) : undefined;
 const alt = e?.image.alt || title;

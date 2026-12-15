@@ -140,6 +140,7 @@ function build(): Entry[] {
   done('/abonare-trimisa/', 'Abonare trimisă', 'Abonarea la newsletterul RideX a fost trimisă. Îți mulțumim! De acum vei fi la curent cu activitatea RideX.');
   done('/inscriere-trimisa/', 'Înscriere trimisă', 'Înscrierea ta la RideX a fost trimisă. Te contactăm pe e-mail cu pașii următori.');
   done('/mesaj-trimis/', 'Mesaj trimis', 'Mesajul tău către RideX a fost trimis. Îți răspundem cât de curând.');
+  done('/trimitere-esuata/', 'Trimiterea nu a reușit', 'Formularul nu a putut fi trimis către RideX. Încearcă din nou peste câteva minute sau scrie-ne la office@ridex.ro.');
   add({
     path: '/404/', name: '404', kind: '404', title: 'Pagina nu există • RideX',
     description: 'Pagina căutată nu există pe ridex.ro sau s-a mutat. Mergi la pagina principală RideX sau la articolele de pe blog.',

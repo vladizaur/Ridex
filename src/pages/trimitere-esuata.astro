@@ -1,0 +1,37 @@
+---
+// Where /api/inbox/ sends a visitor when a form could not be sent. Two cases, chosen by the server:
+//   plain                  -> Brevo said no, too many tries in a short time, or the newsletter box
+//                             was not ticked: nothing was registered, so trying again is safe.
+//   ?motiv=neconfirmat     -> Brevo did not answer in time: it may still have sent the e-mail or
+//                             added the contact, so the page says so and asks for a check first.
+// Rendered on each request (the text depends on the query), never cached as a static file.
+// Nothing here claims success. "Înapoi la formular" goes back one step, so the browser keeps what
+// was typed.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+export const prerender = false;
+const unsure = Astro.url.searchParams.get('motiv') === 'neconfirmat';
+const title = unsure ? 'Trimiterea nu a fost confirmată' : 'Trimiterea nu a reușit';
+---
+<Base title={title} seoTitle={`${title} • RideX`} newsletter={false}>
+  <PageHead title={title} kicker="RideX" />
+  <div class="section">
+    <div class="wrap">
+      <div class="done-box" role="alert" data-reveal>
+        {unsure ? (
+          <>
+            <p>Formularul a plecat, dar nu am primit confirmarea că a ajuns la noi. S-ar putea să fi ajuns, s-ar putea să nu fi ajuns.</p>
+            <p>Înainte să-l retrimiți, scrie-ne la <a href="mailto:office@ridex.ro">office@ridex.ro</a> și îți spunem dacă l-am primit, ca să nu ajungă de două ori.</p>
+          </>
+        ) : (
+          <>
+            <p>Ne pare rău, formularul nu a putut fi trimis acum și nu s-a înregistrat nimic. Încearcă din nou peste câteva minute.</p>
+            <p>Dacă tot nu merge, scrie-ne la <a href="mailto:office@ridex.ro">office@ridex.ro</a> și te ajutăm direct.</p>
+          </>
+        )}
+      </div>
+      <p class="more-link" data-reveal><a class="btn btn-primary" href="/contact/" data-back><span>Înapoi la formular</span></a></p>
+    </div>
+  </div>
+  <script is:inline>(function(a){var r=document.referrer;if(!a||!r||r.indexOf(location.origin+'/')!==0||history.length<2)return;a.addEventListener('click',function(e){e.preventDefault();history.back()})})(document.querySelector('[data-back]'))</script>
+</Base>
