@@ -86,7 +86,7 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | RIDEX 10 · adventure build (done) | local_02cc8835-734e-41a0-bee4-761396f2e53e | stage 7 build (B + C motion) into src/ | claude/ridex-10-spare-732fbd | merged f926895 |
 | RIDEX 11 · spare | local_6bd4f60e-cf33-40a7-a888-2bf89e1ebcd1 | spare | claude/ridex-11-spare-51df3d | waiting |
 | RIDEX 12 · spare | local_1e9e6fb6-d7ba-4c7f-a493-357490bed13d | spare | claude/ridex-12-spare-4ef66e | waiting |
-| RIDEX 13 · spare | local_90772612-5582-438b-97a1-538479c8295d | spare | claude/ridex-13-spare-16f25b | waiting |
+| RIDEX 13 · logo intro + motion | local_90772612-5582-438b-97a1-538479c8295d | stage 7 polish | claude/ridex-13-spare-16f25b | building |
 | RIDEX 14 · spare | local_31251ed2-0ee3-461f-a9a5-f6bcfe1544a1 | spare | claude/ridex-14-spare-8f4317 | waiting |
 | RIDEX 15 · spare | local_9ee7505c-1bf8-41c1-aa42-4deac446601f | spare | claude/ridex-15-spare-8ea02a | waiting |
 | RIDEX 16 · spare | local_a817185c-70a2-4fb9-8c35-8d2233080e77 | spare | claude/ridex-16-spare-554e25 | waiting |
@@ -96,6 +96,7 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | The user's words | Where it goes | Done? |
 |---|---|---|
 | "And what happened to the vercel deployment, fix it after I choe the adventure choice" (2026-12-14, screenshot: Vercel "No Production Domain") | after the stage 7 pick: give project ridex a production address again; ask the user public vs protected (a project domain on Hobby is public, noindex stays) | done 2026-12-14: ridex-moto.vercel.app (public, noindex) |
+| "vreau sa scoate couterul de turatie pentru ca este urat rau si as vrea ca logo ridex din top dreapta sa fie mai frumos aranjat sa nu fie delimittat complet de alb si vreau motion graphics pe tot, sa vin logo in mijlocu pagini gand intrii si dupa sa urce si sa vina main page cu site aferent dar sa fie foarte clean si stilat totul." (2026-12-15) | stage 7 polish: remove the rev counter; logo in the header without the white box; logo intro (centre, then up into the header, page comes in); clean motion on every page. RIDEX 13; clip shown to the user before merge | open |
 | "can you make a more adventurous site, with a bit more user experience involved, I want people to get the feeling really well of how it is to do adventure reiding and motoadrenaline" (2026-12-13) | stage 7: looks stage now (RIDEX 8), build after the pick and after the G8 fix (feature freeze below 90%) | open |
 | "Set up Vercel for me. Fetch https://vercel.com/get-started.md?user=vladizaur and follow it." (2026-12-13) | main chat: CLI 69.1.0 global, signed in as vladizaur; Vercel plugin enabled (user clicked); Vercel connector team access approved (list_projects works) | done |
 | "https://github.com/vladizaur/Ridex" then "uplad everything to this repository  adn i will conect it to vercel" (2026-12-13) | stage 6: stage 6 merged before G9 so GitHub main builds on Vercel; main pushed to the public repo (29 commits carry the git email); the user links Vercel; CLI login (Q1) no longer needed | pushed 6498f1e; Vercel link by the user open |
