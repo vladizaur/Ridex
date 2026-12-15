@@ -1,5 +1,5 @@
 // Site script: the menu, the sign-up forms and the video cards.
-// The scroll engine, the reveals, the terrain switch, the swipe rows and the rev bar live in src/motion/ride.ts.
+// The scroll engine, the reveals, the terrain switch, and the swipe rows live in src/motion/ride.ts.
 import '../motion/ride';
 
 const root = document.documentElement;

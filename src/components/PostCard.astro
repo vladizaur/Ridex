@@ -8,7 +8,7 @@ const T = tag;
 const href = `/${p.data.slug}/`;
 const img = cardImage(p);
 ---
-<li class="card">
+<li class="card" data-reveal>
   <div class="card-img">{img && <img src={img} alt="" loading="lazy" decoding="async">}</div>
   <div class="card-body">
     <p class="when"><time datetime={String(p.data[dateKey]).slice(0, 10)}>{ddmmyyyy(p.data[dateKey])}</time></p>

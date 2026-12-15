@@ -26,19 +26,15 @@ body {
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--spruce); outline-offset: 3px; border-radius: 2px; }
-.top :focus-visible, .foot :focus-visible { outline-color: #fff; }
+.foot :focus-visible { outline-color: #fff; }
 
-/* ---------- header ---------- */
+/* ---------- header: the mark sits straight on the fog, no band behind it ---------- */
 .top {
   position: relative; z-index: 6; height: var(--nav-h);
   display: flex; align-items: stretch; justify-content: space-between;
 }
-.brand {
-  display: flex; align-items: center; background: var(--spruce);
-  padding: 0 clamp(20px, 3vw, 40px) 0 var(--pad);
-  /* the band reaches off the left edge of the sheet */
-}
-.brand img { width: clamp(108px, 11vw, 156px); height: auto; }
+.brand { display: flex; align-items: center; padding-left: var(--pad); }
+.brand img { width: clamp(118px, 11.5vw, 160px); height: auto; }
 .nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 38px); padding: 0 var(--pad); }
 .nav a {
   position: relative; text-decoration: none; padding: 6px 0;
