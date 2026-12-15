@@ -22,7 +22,7 @@ Main chat: GOAL · RIDEX3D (this chat). The separate RIDEX site plan (goals/2026
 | # | What | Golden asks | Files | Waits on | Status | Tokens |
 |---|---|---|---|---|---|---|
 | 1 | Brief: 8 photos identified, 3 hero scenes, asset shortlist, realism rules, render settings | G1 | docs/3d-render-brief.md | none | done (main chat, while planning) | in planning |
-| 2 | Blender setup and assets. Create `~/Desktop/RideX-3D/{scenes,assets,renders,looks}`. Turn Poly Haven on and fetch the HDRIs and textures. Check the store pages in the browser and send the main chat a buy list with totals (the user buys and downloads). Import and check every asset. Write the render preset and the check scripts | G2 | scripts/blender/ (setup.py, render_preset.py, check_assets.py, check_scene.py), ~/Desktop/RideX-3D/assets | 1 | waiting for yes | |
+| 2 | Blender setup and assets. Create `~/Desktop/RideX-3D/{scenes,assets,renders,looks}`. Turn Poly Haven on and fetch the HDRIs and textures. Check the store pages in the browser and send the main chat a buy list with totals (the user buys and downloads). Import and check every asset. Write the render preset and the check scripts | G2 | scripts/blender/ (setup.py, render_preset.py, check_assets.py, check_scene.py), ~/Desktop/RideX-3D/assets | 1 | building (RIDEX3D 1), started 2026-12-15 | |
 | 3 | Looks. For each scene, 2 or 3 quick previews (1280 px, low samples) of camera, light and place. Also show the touring bike, GS livery and rider choices. The user picks, and the picks are written here | picks written below | scripts/blender/looks_*.py, ~/Desktop/RideX-3D/looks | 2 | | |
 | 4 | Off-road GS scene and final render | G3 | scripts/blender/scene_offroad_gs.py, scenes/offroad-gs.blend | 3 | | |
 | 5 | Touring scene and final render | G4 | scripts/blender/scene_touring.py, scenes/touring.blend | 4 (one Blender) | | |
@@ -65,6 +65,23 @@ Not done: the Blender MCP add-on update from 2.3 to 2.7. It needs Blender and th
 | Name | Id | Job | Branch | State |
 |---|---|---|---|---|
 | GOAL · RIDEX3D | local_9a69dd14-da83-4e49-b2a4-8ef999990744 | main chat | main | reporting |
+| RIDEX3D 1 · blender setup | local_5371a6d9-919a-42a0-a19b-26d7050f7c5e | stage 2 builder | ridex3d-1-blender-setup | building |
+| RIDEX3D 2 · spare | local_321b80c7-9f46-496a-a2cb-1f913e71fe44 | spare | ridex3d-2-spare | waiting |
+| RIDEX3D 3 · spare | local_18372c5e-e9c9-4cf7-b22e-c69ca488c78d | spare | ridex3d-3-spare | waiting |
+| RIDEX3D 4 · spare | local_df6c22ff-df1a-4d0e-a5b2-19bde4fa2434 | spare | ridex3d-4-spare | waiting |
+| RIDEX3D 5 · spare | local_b118dcc1-7892-4dec-bf73-65e325dfb8e6 | spare | ridex3d-5-spare | waiting |
+| RIDEX3D 6 · spare | local_1f152f3e-19a9-4a1b-a787-3e48f98c03f5 | spare | ridex3d-6-spare | waiting |
+| RIDEX3D 7 · spare | local_562e3108-2f99-4001-833a-cbc602328417 | spare | ridex3d-7-spare | waiting |
+| RIDEX3D 8 · spare | local_a1d3f3d8-7b10-4c1d-8db2-ec9270fa259f | spare | ridex3d-8-spare | waiting |
+| RIDEX3D 9 · spare | local_87f4e143-6528-4996-b156-0c1d49a213e0 | spare | ridex3d-9-spare | waiting |
+| RIDEX3D 10 · spare | local_5a0739f5-88d6-4810-a4ae-861fb3a3ebe2 | spare | ridex3d-10-spare | waiting |
+| RIDEX3D 11 · spare | local_0fb452e1-0812-4d6c-afe2-773f877ae892 | spare | ridex3d-11-spare | waiting |
+| RIDEX3D 12 · spare | local_e56c9e6f-9c65-4022-a304-4e9929c94e4c | spare | ridex3d-12-spare | waiting |
+| RIDEX3D 13 · spare | local_c5610a97-b654-410a-810b-67492a7889bc | spare | ridex3d-13-spare | waiting |
+| RIDEX3D 14 · spare | local_1be09c12-f473-449f-8be5-ebacb31ef081 | spare | ridex3d-14-spare | waiting |
+| RIDEX3D 15 · spare | local_5c38df76-54b5-464f-bdc3-bb5021d37631 | spare | ridex3d-15-spare | waiting |
+| RIDEX3D 16 · spare | local_2724ae4d-b2d3-4570-8dc3-875b296ee58e | spare | ridex3d-16-spare | waiting |
+(Branch names are the requested slugs; the app adds a prefix and suffix.)
 
 ## Added on the way
 | The user's words | Where it goes | Done? |
