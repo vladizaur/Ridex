@@ -1,0 +1,7 @@
+---
+// A trap field for bots: people never see it, skip it with Tab and leave it empty. A form sent
+// with it filled is dropped by /api/inbox/ (the sender still sees the normal "sent" page).
+---
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+  <label>Nu completa acest câmp <input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label>
+</div>

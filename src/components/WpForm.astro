@@ -1,16 +1,15 @@
 ---
 // One of the old WPForms forms, rebuilt from content/data/forms.json: same fields, labels,
-// placeholders and choices. It posts to the local test endpoint only (/api/inbox/).
+// placeholders and choices. It posts to /api/inbox/ (Brevo when BREVO_API_KEY is set, else test-inbox/).
 import { form as getForm } from '../lib/content';
+import { localTest } from '../lib/env';
+import Honeypot from './Honeypot.astro';
 
 interface Props { id: string; page: string; heading?: string; sub?: string }
 const { id, page, heading, sub } = Astro.props;
 const f = getForm(id);
 if (!f) throw new Error(`form ${id} is missing from content/data/forms.json`);
 const num = id.replace('wpforms-', '');
-// The test-inbox/ note is true only on the local build; on Vercel (preview) and the live build
-// (RIDEX_LIVE=1) the form shows no note.
-const localTest = !process.env.VERCEL && process.env.RIDEX_LIVE !== '1';
 
 type Rule = { field: number; op: 'includes' | 'filled' | 'checked'; value?: string };
 // When the old form showed each conditional row (WPForms conditional logic, rebuilt by hand).
@@ -161,6 +160,7 @@ const submit = f.submit ?? { text: 'TRIMITE', altText: 'se trimite...' };
         </div>
       );
     })}
+    <Honeypot />
     <div class="submit">
       <button class="btn btn-primary" type="submit" data-alt={submit.altText}><span>{submit.text}</span></button>
     </div>
