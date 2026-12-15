@@ -88,8 +88,8 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 | RIDEX 12 · spare | local_1e9e6fb6-d7ba-4c7f-a493-357490bed13d | spare | claude/ridex-12-spare-4ef66e | waiting |
 | RIDEX 13 · logo intro + motion (done) | local_90772612-5582-438b-97a1-538479c8295d | stage 7 polish | claude/ridex-13-spare-16f25b | built 74c82ca+d03ecfb; fix round to RIDEX 14 |
 | RIDEX 14 · intro G8 fix (done) | local_31251ed2-0ee3-461f-a9a5-f6bcfe1544a1 | G8 fix on the polish (merged) | claude/ridex-14-spare-8f4317 | waiting |
-| RIDEX 15 · spare | local_9ee7505c-1bf8-41c1-aa42-4deac446601f | spare | claude/ridex-15-spare-8ea02a | waiting |
-| RIDEX 16 · spare | local_a817185c-70a2-4fb9-8c35-8d2233080e77 | spare | claude/ridex-16-spare-554e25 | waiting |
+| RIDEX 15 · Brevo + switch prep (done) | local_9ee7505c-1bf8-41c1-aa42-4deac446601f | Brevo wiring + switch prep, b2bf509 | claude/ridex-15-spare-8ea02a | waiting |
+| RIDEX 16 · Brevo review fixes | local_a817185c-70a2-4fb9-8c35-8d2233080e77 | 9 review fixes on b2bf509 | claude/ridex-16-spare-554e25 | waiting |
 | RIDEX 17 · spare | local_00918370-fe9b-44b5-afd0-ac6ae1647a4f | spare | claude/ridex-17-spare-3557d3 | waiting |
 
 ## Added on the way
@@ -151,3 +151,4 @@ Never here: money, passwords and keys (incl. WP admin), permission edits, perman
 2026-12-15: G8 fix (RIDEX 14, 1e9569c): cause = layout reads before first paint + system font search for the check/cross marks; first frame on load now max 38.9 ms over 3 runs. Main chat re-ran on a fresh copy: builds 0, G2 442/442, G3 27/27, G4 9/9, G5 98/98/99/99 (A11y/BP/SEO 100), G6 0, G7 12/12, G8 60/60. Merged with the polish, pushed.
 2026-12-15: final run by main chat on the public https://ridex-moto.vercel.app/ (main 226a40b): G2 442/442, G3 27/27, G6 0 errors, G7 12/12, noindex header + meta on 14/14 sitemap pages; local fresh copy same commit: G4 9/9, G5 98-99/100/100/100, G8 60/60. Score 9/9. Tokens: 334M in 20 transcripts (incl. ~13M from the separate RIDEX3D goal), estimate was ~150M for stages 1-6; stage 7 and its fixes (added by the user) ~126M. Off-sheet batch asked: forms/newsletter wiring, ridex.ro switch, 10 missing facts.
 2026-12-15: end batch answered by the user: forms/newsletter: "nu am cheia brevo inca dar o voi avea"; ridex.ro: "Da, după formulare (Recommended)"; 10 missing facts: "Le lăsăm așa" (closed, site keeps what the old site had). Next: RIDEX 15 prepares Brevo wiring that stays off until the user puts the key in Vercel, plus the switch prep (meta noindex lifted only by an env flag on ridex.ro; header noindex stays on other hosts). Switch waits for the key.
+2026-12-15: Brevo prep (RIDEX 15, b2bf509): main chat re-ran: builds 0, G2-G8 PASS, G10 Brevo mock 24/24, SITE_LIVE build has index meta. Second reviewer (code that sends): 1 serious (quadratic CPU on repeated form keys), 8 smaller (DKIM/SPF/DMARC/CNAME advice in go-live.md, Brevo IP blocking, timeout wording, signature attachment check, unknown keys/price fields in the email, rate limit, CAA). Not merged; fix round to RIDEX 16.
