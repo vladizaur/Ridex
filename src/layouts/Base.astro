@@ -54,6 +54,8 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
     <a class="brand" href="/" aria-label="RideX, acasă">
       <img src={(site as any).logo.src} width="650" height="254" alt="RideX">
     </a>
+    {/* the rev bar: scroll speed drives it (src/motion/ride.ts); decoration only, shown only with motion on */}
+    <div class="dash" aria-hidden="true"><span class="tach"><b class="tach-g">N</b><span class="tach-bar"><i class="tach-f"></i></span><span class="tach-k">turație</span></span></div>
     <nav class="nav" id="site-nav" aria-label="Principal">
       <ul>
         {nav.map((n: any, i: number) => n.children ? (
@@ -150,8 +152,7 @@ const socialName = (u: string) => (/facebook/.test(u) ? 'Facebook' : /instagram/
     </div>
   </footer>
 
-  {/* the rev bar and the tunnel: scroll speed drives them (src/motion/ride.ts); decoration only */}
-  <div class="dash" aria-hidden="true"><span class="tach"><b class="tach-g">N</b><span class="tach-bar"><i class="tach-f"></i></span><span class="tach-k">turație</span></span></div>
+  {/* the tunnel: scroll speed drives it, like the rev bar in the header (src/motion/ride.ts); decoration only */}
   <div class="tunnel" aria-hidden="true"></div>
   <script>import '../scripts/site.ts';</script>
 </body>

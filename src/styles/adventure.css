@@ -153,10 +153,13 @@ picture.sc img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- swipe rows: cards lean like a bike when you swipe ---------- */
 .row-s { padding: 80px 0 72px; }
-.row-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; }
+/* the heading takes the room the controls leave; when even its longest word and the controls cannot share one line
+   (a 320px phone), the controls drop to their own line, at the right, instead of pushing the page wider than the screen */
+.row-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; }
+.row-h > :not(.row-nav) { flex: 1 1 0; }
 .row-c { font-family: var(--label); font-stretch: 80%; font-weight: 600; font-size: 1.25rem; white-space: nowrap; }
 .row-c b { font-size: 2.5rem; color: var(--red-deep); }
-.row-nav { display: none; align-items: center; gap: 10px; }
+.row-nav { display: none; align-items: center; gap: 10px; margin-left: auto; }
 .js .row-nav { display: flex; }
 .row-nav button { width: 48px; height: 48px; border: 1.5px solid var(--spruce); border-radius: 3px; background: transparent; color: var(--spruce); font-size: 1.375rem; cursor: pointer; }
 .row-nav button:hover { background: #fff; }
@@ -308,30 +311,26 @@ picture.sc img { width: 100%; height: 100%; object-fit: cover; }
 .ln { display: block; }
 .motion .ln { will-change: transform; }
 /* ---------- the dash: rev bar + gear, from C (motion only) ---------- */
-.dash { position: fixed; left: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+/* it rides in the sticky header (Base.astro), as a flex item in the free space between the logo band and the menu
+   (the nav links on desktop, the menu button on phones), so the header lays it out: it never sits on the page's words,
+   buttons or fields at any width or scroll point, and nothing moves when it shows; the rev bar gives up width first */
+.dash { flex: 1 1 0; min-width: 0; display: flex; align-items: center; padding: 0 24px; pointer-events: none; }
 .dash > * { pointer-events: auto; }
 .tach { height: 44px; border-radius: 999px; background: rgba(11, 22, 17, .92); border: 1px solid rgba(255, 255, 255, .2); color: #fff; }
-.tach { display: none; align-items: center; gap: 10px; padding: 0 16px 0 5px; }
+.tach { display: none; min-width: 0; align-items: center; gap: 10px; padding: 0 16px 0 5px; }
 .motion .tach { display: flex; }
-.tach-g { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); color: var(--spruce); font-family: var(--label); font-stretch: 70%; font-weight: 800; font-size: 1.125rem; }
-.tach-bar { display: block; width: 92px; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .18); }
+.tach-g { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); color: var(--spruce); font-family: var(--label); font-stretch: 70%; font-weight: 800; font-size: 1.125rem; }
+.tach-bar { display: block; flex: 0 1 auto; width: 92px; min-width: 24px; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .18); }
 .tach-f { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, var(--yellow) 55%, var(--red)); transform: scaleX(.04); transform-origin: left; will-change: transform; }
-.tach-k { display: none; font-family: var(--label); font-stretch: 80%; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.tach-k { flex: none; display: none; font-family: var(--label); font-stretch: 80%; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
 .tunnel { display: none; position: fixed; inset: 0; z-index: 25; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 70% 62% at 50% 50%, transparent 58%, rgba(0, 0, 0, .78) 100%); }
 .motion .tunnel { display: block; will-change: opacity; }
 @media (min-width: 420px) { .tach-k { display: block; } }
-/* phones and tablets (the burger header, look-a.css + global.css): the dash rides in the sticky header, in the empty
-   gap between the logo band (pad + 108px logo + band padding) and the menu button (48px, pad - 12px from the edge),
-   so it never sits on the page's words, buttons or fields; the rev bar gives up width first on narrow phones */
+/* phones and tablets (the burger header): centred between the logo band and the menu button, a size smaller */
 @media (max-width: 900px) {
-  .dash {
-    top: calc((var(--nav-h) - 36px) / 2); bottom: auto; justify-content: center;
-    left: calc(var(--pad) + 108px + clamp(20px, 3vw, 40px) + 10px); right: calc(var(--pad) + 36px + 10px);
-  }
-  .tach { min-width: 0; height: 36px; gap: 8px; padding: 0 12px 0 3px; }
-  .tach-g { flex: none; width: 28px; height: 28px; font-size: 1rem; }
-  .tach-bar { flex: 0 1 92px; min-width: 24px; }
-  .tach-k { flex: none; }
+  .dash { justify-content: center; padding: 0 10px; }
+  .tach { height: 36px; gap: 8px; padding: 0 12px 0 3px; }
+  .tach-g { width: 28px; height: 28px; font-size: 1rem; }
 }
 
 
